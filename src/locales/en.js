@@ -137,6 +137,17 @@ export default {
     readyText: "The lights go down and the music starts, with sound on. Check your volume first.",
     stopHintMouse: "Click the record whenever you want to stop. Ctrl + Shift + D brings you back here.",
     stopHintTouch: "Tap the record whenever you want to stop.",
+    wait: [
+      "Dusting off the record…",
+      "Warming up the amps…",
+      "Checking the lights…",
+      "Finding the right groove…",
+      "Letting the DJ in…"
+    ],
+    waitSlow: "Your connection is slow. Hang on, or come back in a moment.",
+    waitTap: "Tap to drop the needle",
+    waitStart: "The show is about to start.",
+    waitReady: "Here we go.",
     drop: "Drop the needle",
     notNow: "Not now",
     splash: "Paint with the cursor",

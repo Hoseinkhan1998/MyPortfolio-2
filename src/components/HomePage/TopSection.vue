@@ -2,6 +2,7 @@
 import { isDark } from "../../composables/useTheme";
 import ParticleText from "../ParticleText.vue";
 import { useI18n } from "vue-i18n";
+import { vSilent } from "../../composables/useMotion";
 import { useDjVideo } from "../../composables/useDjVideo";
 
 const emit = defineEmits(["handleDisplay"]);
@@ -16,7 +17,7 @@ const props = defineProps({
   showWelcomeAnimation: Boolean,
 });
 
-const { djVideo, isDjOn, onDjLoaded, onDjSeeked, onDjEnded, onDjError } = useDjVideo(() => props.showWelcomeAnimation);
+const { djVideo, djSource, isDjOn, onDjLoaded, onDjSeeked, onDjEnded, onDjError } = useDjVideo(() => props.showWelcomeAnimation);
 
 const { t, locale } = useI18n();
 </script>
@@ -90,8 +91,8 @@ const { t, locale } = useI18n();
           <div class="dj-stage" aria-hidden="true">
             <video
               ref="djVideo"
-              :src="activeTheme ? '/video/hoseindj.mp4' : undefined"
-              muted
+              :src="djSource"
+            v-silent
               playsinline
               preload="auto"
               controlsList="nodownload no-remote-playback noremoteplayback"

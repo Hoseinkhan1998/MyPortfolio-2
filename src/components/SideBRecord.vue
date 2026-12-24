@@ -1,10 +1,15 @@
 <script setup>
+import { computed } from "vue";
 import { TRACKS } from "../composables/useSideB";
 
-defineProps({
+const props = defineProps({
   found: { type: Array, default: () => [] },
   spinning: Boolean,
+  fill: { type: Number, default: null }, // 0 to 1: lights the rim up bit by bit, instead of `found`
 });
+
+const SEGMENT = 16.5;
+const lit = computed(() => (props.fill === null ? [] : TRACKS.map((_, i) => Math.min(Math.max(props.fill * TRACKS.length - i, 0), 1) * SEGMENT)));
 </script>
 
 <template>
@@ -21,6 +26,17 @@ defineProps({
         r="92"
         pathLength="100"
         :stroke-dashoffset="-(index * 20 + 1.75)" />
+      <template v-for="(length, index) in lit" :key="index">
+        <circle
+          v-if="length > 0"
+          class="record-segment is-found"
+          cx="100"
+          cy="100"
+          r="92"
+          pathLength="100"
+          :style="{ strokeDasharray: `${length} 100` }"
+          :stroke-dashoffset="-(index * 20 + 1.75)" />
+      </template>
       <g fill="none" stroke="#fff">
         <circle cx="100" cy="100" r="82" stroke-opacity=".16" />
         <circle v-for="r in [78, 74, 70, 62, 58, 54, 46, 42]" :key="r" cx="100" cy="100" :r="r" stroke-opacity=".08" />

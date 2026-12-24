@@ -1,6 +1,5 @@
 <script setup>
-import { defineAsyncComponent, ref, nextTick, onMounted, onUnmounted } from "vue";
-import { isDark } from "../../composables/useTheme";
+import { defineAsyncComponent, ref, onMounted, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
 import TopSection from "./TopSection.vue";
 import Header from "./Header.vue";
@@ -18,10 +17,10 @@ const ProjectsMob = defineAsyncComponent(() => import("../HomePageMob/ProjectsMo
 const ContactMeMob = defineAsyncComponent(() => import("../HomePageMob/ContactMeMob.vue"));
 import SectionTitle from "../SectionTitle.vue";
 import SideBDock from "../SideBDock.vue";
+import RecordStage from "../RecordStage.vue";
 import { DOCK_ID, useSideB } from "../../composables/useSideB";
-import { isSplashOn } from "../../composables/useSplash";
-import { prefersReducedMotion } from "../../composables/useMotion";
-import { startBeat, stopBeat } from "../../composables/useBeat";
+import { useClub } from "../../composables/useClub";
+import { prefersReducedMotion, vSilent } from "../../composables/useMotion";
 const SideBModal = defineAsyncComponent(() => import("../SideBModal.vue"));
 
 // One-shot timers that are cancelled when the page unmounts
@@ -114,29 +113,21 @@ const updateScrollState = () => {
 };
 
 // --- Side B: the club ---
-const { activeTheme, isUnlocked } = useSideB();
+const { activeTheme } = useSideB();
+const { stage, introVideo, audio, isIntroOn, isIntroShown, isRecordUp, enterClub, beginShow, retryIntro, exitClub, openClub, failIntro, onAudioError } = useClub();
 const isModalOpen = ref(false);
 const isModalLoaded = ref(false); // fetched on first open, then kept for its transitions
-const showWelcomeAnimation = ref(false);
-let savedUserTheme = null; // dark/light choice to restore after the club
-
-const welcomeVideoRef = ref(null);
-const audioRef = ref(null);
-
-let audioCtx = null;
-let analyser = null;
-let volume = null;
 
 const openModal = () => {
-  if (activeTheme.value) return;
+  if (stage.value) return;
   isModalLoaded.value = true;
   isModalOpen.value = true;
 };
 
 const handleKeyboardShortcut = (e) => {
-  if (e.code === "Escape" && activeTheme.value) {
+  if (e.code === "Escape" && stage.value) {
     e.preventDefault();
-    exitNightclub();
+    exitClub();
     return;
   }
 
@@ -146,98 +137,10 @@ const handleKeyboardShortcut = (e) => {
   }
 };
 
-// Runs inside the click handler: iOS only allows sound that starts from a gesture
-const enterClub = () => {
+// Must stay synchronous: phones only allow playback that starts inside the tap
+const play = () => {
   isModalOpen.value = false;
-  savedUserTheme = isDark.value;
-  activeTheme.value = "techno";
-  document.documentElement.classList.add("club");
-  startAudio();
-  playWelcomeAnimation();
-};
-
-const startAudio = () => {
-  const audio = audioRef.value;
-  if (!audio) return;
-  audio.src = `/audio/${activeTheme.value}.mp3`;
-
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 256;
-    volume = audioCtx.createGain();
-    audioCtx.createMediaElementSource(audio).connect(analyser).connect(volume).connect(audioCtx.destination);
-  }
-
-  audioCtx.resume();
-  setVolume(0.25); // quiet under the intro, full once the club opens
-  audio.play().catch(() => {}); // the visuals still work without sound
-};
-
-const setVolume = (level) => volume.gain.setTargetAtTime(level, audioCtx.currentTime, 0.3);
-
-const playWelcomeAnimation = async () => {
-  showWelcomeAnimation.value = true;
-  if (prefersReducedMotion()) {
-    window.scrollTo(0, 0);
-    return finishIntro();
-  }
-  window.scrollTo({ top: 0, behavior: scrollBehavior() });
-
-  await nextTick(); // the video gets its src with activeTheme
-  const video = welcomeVideoRef.value;
-  if (!video) return finishIntro();
-  // A stalled download must not leave the overlay up
-  introTimeout = later(finishIntro, 8000);
-  video.currentTime = 2;
-  video.play().then(clearIntroTimeout, finishIntro);
-};
-
-let introTimeout = null;
-const clearIntroTimeout = () => {
-  clearTimeout(introTimeout);
-  timers.delete(introTimeout);
-};
-
-// Runs once per intro: when it ends, fails to load, or can't be played
-const finishIntro = () => {
-  if (!showWelcomeAnimation.value) return;
-  stopIntro();
-  startNightclubExperience();
-};
-
-const stopIntro = () => {
-  clearIntroTimeout();
-  showWelcomeAnimation.value = false;
-  welcomeVideoRef.value?.pause();
-};
-
-const startNightclubExperience = () => {
-  isDark.value = true;
-  setVolume(1);
-  startBeat(analyser);
-};
-
-const exitNightclub = () => {
-  if (!activeTheme.value) return;
-
-  stopIntro();
-
-  if (audioRef.value) {
-    audioRef.value.pause();
-    audioRef.value.currentTime = 0;
-  }
-
-  stopBeat();
-
-  if (audioCtx?.state === "running") audioCtx.suspend();
-
-  if (savedUserTheme !== null) isDark.value = savedUserTheme;
-  savedUserTheme = null;
-
-  isSplashOn.value = false;
-  activeTheme.value = null;
-  document.documentElement.classList.remove("club");
+  enterClub();
 };
 
 // --- Lifecycle Hooks ---
@@ -250,17 +153,15 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener("scroll", handleScroll);
   window.removeEventListener("keydown", handleKeyboardShortcut);
-  exitNightclub();
   timers.forEach(clearTimeout);
   timers.clear();
   if (scrollFrame) cancelAnimationFrame(scrollFrame);
-  audioCtx?.close();
   desktopQuery.removeEventListener("change", updateLayout);
 });
 </script>
 
 <template>
-  <audio ref="audioRef" class="hidden" loop></audio>
+  <audio ref="audio" class="hidden" loop preload="none" @error="onAudioError"></audio>
 
   <template v-if="activeTheme">
     <div v-beat class="club-side club-pulse" aria-hidden="true"></div>
@@ -268,6 +169,7 @@ onUnmounted(() => {
   </template>
 
   <div
+    :inert="isIntroOn || undefined"
     :class="[
       'grid grid-cols-12 transition-colors duration-1000 relative z-20 overflow-x-clip',
       activeTheme ? 'bg-black/90 text-white' : 'bg-neutral-200 text-neutral-900 dark:text-neutral-100 dark:bg-black',
@@ -283,14 +185,14 @@ onUnmounted(() => {
       </div>
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden -mt-24">
-      <TopSection :activeTheme="activeTheme" :showWelcomeAnimation="showWelcomeAnimation" @handleDisplay="handleDisplay" />
+      <TopSection :activeTheme="activeTheme" :showWelcomeAnimation="isIntroOn" @handleDisplay="handleDisplay" />
     </div>
     <div v-if="!desktop" data-hero class="col-span-full lg:hidden block -mt-[12vh]" style="height: 80vh">
-      <TopSectionMob :showWelcomeAnimation="showWelcomeAnimation" @handleDisplay="handleDisplay" />
+      <TopSectionMob :showWelcomeAnimation="isIntroOn" @handleDisplay="handleDisplay" />
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden mt-24 mb-28 playtable" id="aboutMe">
       <SectionTitle track="about" :title="t('aboutMe.title')" :sys-title="t('aboutMe.sysTitle')" />
-      <AboutMe :activeTheme="activeTheme" @handleDisplay="handleDisplay" />
+      <AboutMe :activeTheme="activeTheme" :isIntroOn="isIntroOn" @handleDisplay="handleDisplay" />
     </div>
     <div v-if="!desktop" class="col-span-full lg:hidden block mt-24 playtable" id="aboutMeMob">
       <AboutMeMob :activeTheme="activeTheme" @handleDisplay="handleDisplay" />
@@ -334,16 +236,18 @@ onUnmounted(() => {
       <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
     </svg>
   </button>
-  <SideBDock :modal-open="isModalOpen" @open="openModal" @play="enterClub" @stop="exitNightclub" @goto="goToTrack" />
-  <SideBModal v-if="isModalLoaded" :open="isModalOpen" @close="isModalOpen = false" @play="enterClub" @goto="goToTrack" />
+  <SideBDock :modal-open="isModalOpen" :stage="stage" @open="openModal" @play="play" @stop="exitClub" @goto="goToTrack" />
+  <SideBModal v-if="isModalLoaded" :open="isModalOpen" @close="isModalOpen = false" @play="play" @goto="goToTrack" />
 
   <Teleport to="body">
-    <Transition name="image-fade">
-      <div v-show="showWelcomeAnimation" class="fixed inset-0 z-[200] flex items-center justify-center backdrop-blur-sm">
+    <Transition name="record-stage">
+      <RecordStage v-if="isRecordUp" :stage="stage" @ready="beginShow" @tap="retryIntro" />
+    </Transition>
+    <Transition name="intro">
+      <div v-show="stage === 'intro'" class="intro fixed inset-0 z-[206] flex items-center justify-center" :class="{ 'is-shown': isIntroShown }">
         <video
-          ref="welcomeVideoRef"
-          :src="activeTheme || (isModalOpen && isUnlocked) ? '/video/welcome2.mp4' : undefined"
-          muted
+          ref="introVideo"
+          v-silent
           playsinline
           preload="auto"
           controlsList="nodownload no-remote-playback noremoteplayback"
@@ -354,8 +258,8 @@ onUnmounted(() => {
           data-idm-disabled="true"
           idm-skip="true"
           @contextmenu.prevent
-          @ended="finishIntro"
-          @error="finishIntro"
+          @ended="openClub"
+          @error="failIntro"
           class="max-w-3xl w-full drop-shadow-[0_0_30px_rgba(99,102,241,0.8)] rounded-xl pointer-events-none"></video>
       </div>
     </Transition>
@@ -366,16 +270,38 @@ onUnmounted(() => {
 .playtable {
   scroll-margin-top: 16px;
 }
-.image-fade-enter-active,
-.image-fade-leave-active {
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
-}
-.image-fade-enter-from,
-.image-fade-leave-to {
+/* Invisible until its first frame has been drawn */
+.intro {
   opacity: 0;
+  pointer-events: none;
+}
+.intro.is-shown {
+  opacity: 1;
+  backdrop-filter: blur(4px);
+  transition: opacity 0.6s ease;
+}
+.intro video {
+  transition: transform 0.8s ease;
+}
+.intro:not(.is-shown) video,
+.intro-leave-to video {
   transform: scale(0.8) translateY(20px);
+}
+.intro-leave-active {
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+.intro-leave-to {
+  opacity: 0;
+}
+
+.record-stage-enter-active,
+.record-stage-leave-active {
+  transition: opacity 0.6s ease;
+}
+.record-stage-enter-from,
+.record-stage-leave-to {
+  opacity: 0;
 }
 
 .fade-enter-active,

@@ -17,6 +17,7 @@ function handleDisplay(item) {
 const props = defineProps({
   isMobile: Boolean,
   activeTheme: String,
+  isIntroOn: Boolean,
 });
 
 const aboutSection = ref(null);
@@ -77,7 +78,8 @@ onUnmounted(() => {
 
 <template>
   <section ref="aboutSection" class="relative isolate">
-    <div v-if="activeTheme" class="magic-rings-sticky sticky top-0 z-0 pointer-events-none" aria-hidden="true">
+    <!-- Setting up WebGL blocks the page for a moment, so it waits for the intro to end -->
+    <div v-if="activeTheme && !isIntroOn" class="magic-rings-sticky sticky top-0 z-0 pointer-events-none" aria-hidden="true">
       <div
         class="magic-rings-layer absolute left-1/2 top-0 h-full w-screen -translate-x-1/2 will-change-[opacity]"
         :style="{ opacity: ringOpacity }">

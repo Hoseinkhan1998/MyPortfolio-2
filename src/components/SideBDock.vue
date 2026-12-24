@@ -7,11 +7,12 @@ import { prefersReducedMotion } from "../composables/useMotion";
 
 const props = defineProps({
   modalOpen: Boolean,
+  stage: String,
 });
 const emit = defineEmits(["open", "play", "stop", "goto"]);
 
 const { t, n } = useI18n();
-const { found, hintSeen, activeTheme, isUnlocked, nextTrack, markHintSeen } = useSideB();
+const { found, hintSeen, isUnlocked, nextTrack, markHintSeen } = useSideB();
 
 const SHOW_AFTER = 1500;
 const HIDE_AFTER = 9000;
@@ -19,11 +20,12 @@ const HIDE_AFTER = 9000;
 const ready = ref(false);
 const bubble = ref(null); // "hint" | "progress" | "unlocked"
 const record = ref(null);
+const isRecordAway = computed(() => props.stage === "waiting" || props.stage === "blocked");
 const isHeroOn = ref(false); // below 1024px, while the hero is on screen
-const isTeaserOn = computed(() => isHeroOn.value && !hintSeen.value && !found.value.length && !props.modalOpen && !activeTheme.value);
+const isTeaserOn = computed(() => isHeroOn.value && !hintSeen.value && !found.value.length && !props.modalOpen && !props.stage);
 
 const counts = computed(() => ({ n: n(found.value.length), total: n(TRACKS.length) }));
-const label = computed(() => (activeTheme.value ? t("sideB.stopLabel") : t("sideB.open", counts.value)));
+const label = computed(() => (props.stage ? t("sideB.stopLabel") : t("sideB.open", counts.value)));
 
 let showTimer;
 let hideTimer;
@@ -53,7 +55,7 @@ const act = (event, ...args) => {
 };
 
 const showHint = () => {
-  if (props.modalOpen || activeTheme.value) return;
+  if (props.modalOpen || props.stage) return;
   heroObserver?.disconnect();
   if (hintSeen.value || found.value.length) return;
   open("hint");
@@ -92,13 +94,13 @@ watch(found, () => {
   }
 });
 
-watch([() => props.modalOpen, activeTheme], ([modalOpen, theme]) => {
-  if (modalOpen || theme) close();
+watch([() => props.modalOpen, () => props.stage], ([modalOpen, stage]) => {
+  if (modalOpen || stage) close();
 });
 </script>
 
 <template>
-  <div class="dock" :class="activeTheme ? 'z-[210]' : 'z-40'">
+  <div class="dock" :class="stage ? 'z-[210]' : 'z-40'">
     <div role="status">
       <Transition name="bubble" mode="out-in">
         <div
@@ -129,12 +131,14 @@ watch([() => props.modalOpen, activeTheme], ([modalOpen, theme]) => {
     </div>
 
     <Transition name="dock">
-      <button v-if="ready || activeTheme" :id="DOCK_ID" type="button" class="dock-button" :aria-label="label" @click="act(activeTheme ? 'stop' : 'open')">
-        <span ref="record" v-beat class="block rounded-full" :class="{ 'club-pulse dock-glow': activeTheme }">
-          <SideBRecord :found="found" :spinning="Boolean(activeTheme)" />
+      <button v-if="ready || stage" :id="DOCK_ID" type="button" class="dock-button" :aria-label="label" @click="act(stage ? 'stop' : 'open')">
+        <span ref="record" v-beat class="block rounded-full" :class="{ 'club-pulse dock-glow': stage === 'open' }">
+          <!-- The record itself is up on the big stage -->
+          <span v-if="isRecordAway" class="dock-empty"><span></span></span>
+          <SideBRecord v-else :found="found" :spinning="Boolean(stage)" />
         </span>
         <Transition name="bubble">
-          <span v-if="activeTheme || isTeaserOn" class="dock-pill" aria-hidden="true">{{ t(activeTheme ? 'sideB.stop' : 'sideB.teaser') }}</span>
+          <span v-if="stage || isTeaserOn" class="dock-pill" aria-hidden="true">{{ t(stage ? 'sideB.stop' : 'sideB.teaser') }}</span>
         </Transition>
       </button>
     </Transition>
@@ -161,6 +165,21 @@ watch([() => props.modalOpen, activeTheme], ([modalOpen, theme]) => {
 
 .dock-glow {
   --pulse-shadow: 0 0 26px 2px rgb(34 211 238 / 0.65);
+}
+
+.dock-empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 50%;
+  background: rgb(10 10 11 / 0.9);
+}
+.dock-empty span {
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #f5f5f5;
 }
 
 .dock-pill {
