@@ -28,7 +28,7 @@ const { t, locale } = useI18n();
       <div class="col-span-full bg-toplight h-[103vh] grid grid-cols-12"
         :class="activeTheme ? 'is-club text-neutral-100' : 'text-neutral-900'">
         <div class="col-span-6 flex items-center justify-center">
-          <div :class="['flex flex-col mt-10 w-full max-w-[460px]', locale === 'fa' ? 'items-end text-right' : 'items-start text-left']">
+          <div :class="['flex flex-col mt-10 w-full max-w-[460px]', locale === 'fa' ? 'items-end text-right pr-14 xl:pr-0' : 'items-start text-left']">
             <p class="font-semibold text-xl w-full" :class="locale === 'fa' ? 'text-right' : 'text-left'">{{ t('topSection.hi') }}</p>
             <div class="h-28 w-[460px] max-w-full relative" :class="locale === 'fa' ? '-mr-3' : '-ml-3'">
               <h1 class="sr-only">{{ t('topSection.name') }}</h1>
