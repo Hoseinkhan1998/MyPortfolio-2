@@ -52,7 +52,7 @@ onUnmounted(() => {
   <div class="grid grid-cols-12">
     <!-- Header Title -->
     <div class="col-span-full flex justify-center">
-      <div
+      <h2
         :class="[
           'uppercase px-14 py-3 text-xl font-semibold transition-all duration-500',
           activeTheme
@@ -60,7 +60,7 @@ onUnmounted(() => {
             : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
         ]">
         {{ activeTheme ? t('projects.sysTitle') : t('projects.title') }}
-      </div>
+      </h2>
     </div>
 
     <!-- Project Cards Grid -->
@@ -68,15 +68,15 @@ onUnmounted(() => {
       class="col-span-full mt-14 flex justify-center px-4 w-full"
       :class="{ 'nightclub-mode': activeTheme }"
       :style="activeTheme ? { '--glow-intensity': glowIntensity, '--theme-rgb': getThemeColor() } : {}">
-      <div class="w-full max-w-md flex flex-col gap-8 relative z-10">
+      <div class="w-full max-w-md md:max-w-4xl md:px-4 grid gap-8 md:gap-6 md:grid-cols-2 relative z-10">
         <div
           v-for="(project, index) in projects"
           :key="project.id"
           :ref="(el) => { if (el) cardRefs[index] = el; }"
-          class="mobile-project-card w-full rounded-2xl overflow-hidden bg-neutral-300/80 dark:bg-neutral-900/90 border border-neutral-400/50 dark:border-neutral-800 shadow-lg shadow-neutral-400/40 dark:shadow-neutral-950/80 flex flex-col"
+          class="mobile-project-card surface-card surface-card-lift w-full overflow-hidden flex flex-col"
           :class="[
             sectionVisibility[index] ? 'card-visible' : 'card-hidden',
-            activeTheme ? 'nightclub-project-border' : '',
+            activeTheme ? 'surface-card-club nightclub-project-border' : '',
           ]">
           <div v-if="activeTheme" class="scanlines pointer-events-none"></div>
 
@@ -100,7 +100,7 @@ onUnmounted(() => {
 <style scoped>
 .mobile-project-card {
   will-change: transform, opacity;
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), translate 0.3s ease-out, box-shadow 0.3s ease-out;
 }
 
 .card-hidden {

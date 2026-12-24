@@ -45,15 +45,15 @@ onUnmounted(() => {
 <template>
   <div class="grid grid-cols-12">
     <div class="col-span-full flex justify-center">
-      <div class="border-[6px] uppercase border-neutral-900 dark:border-neutral-100 border-solid px-16 py-3 text-xl font-semibold">{{ t('skills.title') }}</div>
+      <h2 class="border-[6px] uppercase border-neutral-900 dark:border-neutral-100 border-solid px-16 py-3 text-xl font-semibold">{{ t('skills.title') }}</h2>
     </div>
     <!-- skils -->
-    <div class="col-span-full flex mt-20 justify-center">
-      <div class="grid grid-cols-12 gap-x-8 gap-y-10">
+    <div class="col-span-full flex mt-20 mb-16 justify-center">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 w-full max-w-sm md:max-w-2xl px-4">
         <!-- Html -->
         <div
           :ref="(el) => (sectionRefs[0] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[0] }">
           <svg class="size-16" width="85" height="100" viewBox="0 0 85 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0.015625 0L7.68491 90L42.1215 100L76.546 90.0062L84.2273 0H0.015625Z" fill="#FF5722" />
@@ -66,7 +66,7 @@ onUnmounted(() => {
         <!-- Css -->
         <div
           :ref="(el) => (sectionRefs[1] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[1] }">
           <svg class="size-16" width="85" height="100" viewBox="0 0 85 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0.00976562 0L7.67267 90L42.0806 100L76.4765 90.0062L84.1514 0H0.00976562Z" fill="#2196F3" />
@@ -80,7 +80,7 @@ onUnmounted(() => {
         <!-- Vue -->
         <div
           :ref="(el) => (sectionRefs[2] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[2] }">
           <svg
             class="size-16"
@@ -106,7 +106,7 @@ onUnmounted(() => {
         <!-- java script -->
         <div
           :ref="(el) => (sectionRefs[3] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[3] }">
           <svg class="size-16" width="97" height="100" viewBox="0 0 97 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0 0H96.242V100H0V0Z" fill="#F7DF1E" />
@@ -123,7 +123,7 @@ onUnmounted(() => {
         <!-- REACT -->
         <div
           :ref="(el) => (sectionRefs[4] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[4] }">
           <svg class="size-16" width="106" height="100" viewBox="0 0 106 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -145,7 +145,7 @@ onUnmounted(() => {
         <!-- GIT -->
         <div
           :ref="(el) => (sectionRefs[5] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[5] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 48 48">
             <path
@@ -158,7 +158,7 @@ onUnmounted(() => {
         <!-- Next.js -->
         <div
           :ref="(el) => (sectionRefs[6] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[6] }">
           <svg class="size-16" fill="#000000" viewBox="-2.4 -2.4 28.80 28.80" role="img" xmlns="http://www.w3.org/2000/svg" stroke="#000000">
             <g id="SVGRepo_bgCarrier" stroke-width="0" transform="translate(1.92,1.92), scale(0.84)">
@@ -177,7 +177,7 @@ onUnmounted(() => {
         <!-- FIGMA -->
         <div
           :ref="(el) => (sectionRefs[7] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[7] }">
           <svg class="size-16" width="70" height="100" viewBox="0 0 70 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clip-path="url(#clip0_1_767)">
@@ -209,7 +209,7 @@ onUnmounted(() => {
         <!-- Tailwind Css -->
         <div
           :ref="(el) => (sectionRefs[8] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[8] }">
           <svg
             class="size-16 fill-neutral-900 dark:fill-neutral-100 stroke-neutral-900 dark:stroke-neutral-100"
@@ -231,7 +231,7 @@ onUnmounted(() => {
         <!-- Vuetify -->
         <div
           :ref="(el) => (sectionRefs[9] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[9] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="2.668 10.668 122.664 106.258" width="1em">
             <path d="m65.3 34.414-24.46 42.376 23.16 40.136 30.672-53.13 30.66-53.128h-46.332zm0 0" fill="#1697f6" />
@@ -245,7 +245,7 @@ onUnmounted(() => {
         <!-- Material Ui -->
         <div
           :ref="(el) => (sectionRefs[10] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[10] }">
           <svg
             class="size-16"
@@ -274,7 +274,7 @@ onUnmounted(() => {
         <!-- Swiper -->
         <div
           :ref="(el) => (sectionRefs[11] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[11] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" width="129" height="129" viewBox="0 0 129 129">
             <path
@@ -288,7 +288,7 @@ onUnmounted(() => {
         <!-- TypeScript -->
         <div
           :ref="(el) => (sectionRefs[12] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[12] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
             <path fill="#fff" d="M22.67 47h99.67v73.67H22.67z" />
@@ -303,7 +303,7 @@ onUnmounted(() => {
         <!-- Nuxt -->
         <div
           :ref="(el) => (sectionRefs[13] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[13] }">
           <svg class="size-16" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -322,7 +322,7 @@ onUnmounted(() => {
         <!-- Quasar -->
         <div
           :ref="(el) => (sectionRefs[14] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[14] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
             <path
@@ -337,7 +337,7 @@ onUnmounted(() => {
         <!-- Axios -->
         <div
           :ref="(el) => (sectionRefs[15] = el)"
-          class="lg:col-span-3 col-span-6 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[15] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
             <path

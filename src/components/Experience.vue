@@ -14,7 +14,7 @@ const jobs = [
     <h2 id="career-heading" class="w-fit mx-auto border-[6px] border-solid border-current uppercase px-8 sm:px-16 py-3 text-xl font-semibold mb-12">
       {{ t('career.title') }}
     </h2>
-    <article v-for="job in jobs" :key="job.id" class="career-row">
+    <article v-for="job in jobs" :key="job.id" class="career-row hairline-row">
       <div>
         <p class="font-semibold">
           <time :datetime="job.start">{{ t('career.' + job.id + '.start') }}</time>
@@ -29,7 +29,7 @@ const jobs = [
         <p class="mt-3 leading-7 opacity-90">{{ t('career.' + job.id + '.detail') }}</p>
       </div>
     </article>
-    <div class="career-row">
+    <div class="career-row hairline-row">
       <h3 class="font-semibold">{{ t('career.education') }}</h3>
       <p>{{ t('career.degree') }}</p>
     </div>
@@ -41,8 +41,6 @@ const jobs = [
   display: grid;
   gap: 1rem;
   padding-block: 1.65rem;
-  border-top: 1px solid currentColor;
-  border-color: color-mix(in srgb, currentColor 25%, transparent);
 }
 @media (min-width: 768px) {
   .career-row { grid-template-columns: 30% 1fr; }

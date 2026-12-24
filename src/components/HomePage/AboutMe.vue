@@ -178,7 +178,7 @@ onUnmounted(() => {
                 width="60px"
                 version="1.1"
                 class="fill-current"
-                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-15 text-neutral-950 dark:text-neutral-100']"
+                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                 :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}"
                 id="Layer_1"
                 viewBox="0 0 295.239 295.239"
@@ -233,7 +233,7 @@ onUnmounted(() => {
             <div class="flex items-center gap-2">
               <svg
                 class="size-12"
-                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-15 text-neutral-950 dark:text-neutral-100']"
+                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                 :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}"
                 xmlns="http://www.w3.org/2000/svg"
                 version="1.0"
@@ -267,7 +267,7 @@ onUnmounted(() => {
             <div class="flex items-center gap-2">
               <svg
                 class="size-12 fill-current"
-                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-15 text-neutral-950 dark:text-neutral-100']"
+                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                 :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}"
                 xmlns="http://www.w3.org/2000/svg"
                 x="0px"
@@ -299,7 +299,7 @@ onUnmounted(() => {
             <div class="flex items-center gap-2">
               <svg
                 class="fill-current"
-                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-15 text-neutral-950 dark:text-neutral-100']"
+                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                 :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="currentColor"
@@ -337,7 +337,7 @@ onUnmounted(() => {
                 stroke-width="1.5"
                 stroke="currentColor"
                 class="size-12"
-                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-15 text-neutral-950 dark:text-neutral-100']"
+                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                 :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}">
                 <path
                   stroke-linecap="round"
@@ -365,7 +365,7 @@ onUnmounted(() => {
               <div class="flex items-center gap-2">
                 <svg
                   class="size-12"
-                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400 fill-cyan-400' : 'fill-current opacity-15 text-neutral-950 dark:text-neutral-100']"
+                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400 fill-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                   :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}"
                   xmlns="http://www.w3.org/2000/svg"
                   x="0px"

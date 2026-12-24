@@ -193,11 +193,11 @@ const handlePhoneInput = (e) => {
         </div>
 
         <div class="flex justify-center items-center h-20 flex-col mt-4">
-          <div class="h-2/3 w-1/2">
+          <div class="h-2/3 w-max min-w-[50%]">
             <button
               type="submit"
               role="button"
-              class="button-send w-full"
+              class="button-send w-full whitespace-nowrap"
               :class="activeTheme ? 'terminal-btn' : '!text-neutral-900 dark:!text-neutral-100 !border-neutral-900 dark:!border-neutral-100'">
               {{ activeTheme ? t('contact.sysSend') : t('contact.send') }}
             </button>

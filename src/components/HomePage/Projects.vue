@@ -30,7 +30,7 @@ const handleScroll = () => {
 };
 
 onMounted(() => {
-  window.addEventListener("scroll", handleScroll);
+  window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll(); // بررسی اولیه
 });
 
@@ -51,11 +51,11 @@ const sectionVisibility = ref(projects.map(() => false));
         <div
           v-for="(project, index) in projects"
           :key="project.id"
-          class="project-card flex flex-col w-full rounded-[10px] bg-neutral-300 shadow-lg shadow-neutral-400 dark:shadow-neutral-800 dark:bg-neutral-800 relative overflow-hidden"
+          class="project-card flex flex-col surface-card surface-card-lift w-full overflow-hidden"
           :class="[
             index % 2 === 0 ? 'project-card-right' : 'project-card-left',
             sectionVisibility[index] ? 'project-card-visible' : '',
-            activeTheme ? 'nightclub-project-border' : '',
+            activeTheme ? 'surface-card-club nightclub-project-border' : '',
           ]">
           <div v-if="activeTheme" class="scanlines pointer-events-none"></div>
 
@@ -79,7 +79,9 @@ const sectionVisibility = ref(projects.map(() => false));
   opacity: 0;
   transition:
     opacity 0.9s ease,
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.3s ease-out,
+    box-shadow 0.3s ease-out;
   will-change: opacity, transform;
 }
 
@@ -103,30 +105,6 @@ const sectionVisibility = ref(projects.map(() => false));
   gap: 40px;
 }
 
-
-@media only screen and (max-width: 800px) {
-  .container {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .project-card-right,
-  .project-card-left {
-    transform: translateY(40px);
-  }
-
-  .project-card-visible {
-    transform: translateY(0);
-  }
-}
-
-@media only screen and (max-width: 1024px) and (min-width: 800px) {
-    .container {
-    display: flex;
-    padding: 0 10%;
-    flex-direction: column;
-  }
-}
 
 /* ========================================= */
 /* Nightclub Mode: Holographic CRT Monitors  */
@@ -159,7 +137,7 @@ const sectionVisibility = ref(projects.map(() => false));
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 10px;
+  border-radius: 1rem;
   padding: 4px;
   background: conic-gradient(from var(--border-angle), #ff007f, #00f3ff, #39ff14, #bd00ff, #ffe600, #ff007f);
   -webkit-mask:

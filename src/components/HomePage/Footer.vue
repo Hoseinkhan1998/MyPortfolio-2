@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { computed } from "vue";
 import { isDark } from "../../composables/useTheme";
 import { useI18n } from "vue-i18n";
 
@@ -15,8 +15,8 @@ const props = defineProps({
   glowIntensity: Number,
 });
 
-const year = new Date().getFullYear();
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const year = computed(() => new Intl.NumberFormat(locale.value, { useGrouping: false }).format(new Date().getFullYear()));
 
 // تابع دریافت رنگ تم
 const getThemeColor = () => {
@@ -30,7 +30,7 @@ const getThemeColor = () => {
 <template>
   <div
     :class="[
-      'h-[150px] flex flex-col justify-center items-center transition-all duration-1000 relative overflow-hidden',
+      'min-h-[150px] py-6 flex flex-col justify-center items-center transition-all duration-1000 relative overflow-hidden',
       activeTheme ? 'bg-black/95 text-white' : 'bg-neutral-900 dark:bg-neutral-200 text-neutral-100 dark:text-neutral-900',
     ]"
     :style="activeTheme ? { '--glow-intensity': glowIntensity, '--theme-rgb': getThemeColor() } : {}">
@@ -95,7 +95,7 @@ const getThemeColor = () => {
       </a>
     </div>
 
-    <div class="mt-6 relative z-10">
+    <div class="mt-6 px-4 text-center text-balance relative z-10">
       <p :class="['transition-all duration-500', activeTheme ? 'font-mono text-sm tracking-widest text-current neon-text' : 'font-semibold']">
         {{ t(activeTheme ? 'footer.sysCopyright' : 'footer.copyright', { year }) }}
       </p>

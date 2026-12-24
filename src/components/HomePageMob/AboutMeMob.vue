@@ -69,7 +69,7 @@ onUnmounted(() => {
     <!-- Header Title -->
     <div class="col-span-full">
       <div class="flex justify-center">
-        <div
+        <h2
           :class="[
             'uppercase py-3 px-14 text-xl font-semibold transition-all duration-500',
             activeTheme
@@ -77,7 +77,7 @@ onUnmounted(() => {
               : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
           ]">
           {{ activeTheme ? t('aboutMe.sysTitle') : t('aboutMe.title') }}
-        </div>
+        </h2>
       </div>
     </div>
 
@@ -113,7 +113,7 @@ onUnmounted(() => {
 
     <!-- 6 Core Pillars Cards -->
     <div class="col-span-full flex items-center justify-center mt-6">
-      <div class="w-full max-w-lg px-4 flex flex-col gap-6">
+      <div class="w-full max-w-lg md:max-w-4xl px-4 md:px-8 grid gap-6 md:grid-cols-2">
 
         <!-- 1. Front-End Architecture -->
         <div
@@ -121,7 +121,7 @@ onUnmounted(() => {
           class="animate-section"
           :class="{ visible: sectionVisibility[1] }">
           <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-5 rounded-2xl" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
-            <div class="flex flex-col items-start p-5 rounded-2xl bg-neutral-300/40 dark:bg-neutral-900/60 border border-neutral-400/30 dark:border-neutral-800/80 shadow-sm">
+            <div class="surface-card h-full flex flex-col items-start p-5" :class="{ 'surface-card-club': activeTheme }">
               <div class="flex items-center gap-3">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -130,7 +130,7 @@ onUnmounted(() => {
                   width="44px"
                   version="1.1"
                   class="fill-current flex-shrink-0"
-                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'opacity-25 text-neutral-950 dark:text-neutral-100']"
+                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                   :style="activeTheme ? { opacity: 0.2 + (glowIntensity || 0) * 0.8, filter: `drop-shadow(0 0 ${(glowIntensity || 0) * 15}px #06b6d4)` } : {}"
                   viewBox="0 0 295.239 295.239">
                   <path
@@ -155,11 +155,11 @@ onUnmounted(() => {
           class="animate-section"
           :class="{ visible: sectionVisibility[2] }">
           <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-5 rounded-2xl" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
-            <div class="flex flex-col items-start p-5 rounded-2xl bg-neutral-300/40 dark:bg-neutral-900/60 border border-neutral-400/30 dark:border-neutral-800/80 shadow-sm">
+            <div class="surface-card h-full flex flex-col items-start p-5" :class="{ 'surface-card-club': activeTheme }">
               <div class="flex items-center gap-3">
                 <svg
                   class="size-10 flex-shrink-0"
-                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-25 text-neutral-950 dark:text-neutral-100']"
+                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                   :style="activeTheme ? { opacity: 0.2 + (glowIntensity || 0) * 0.8, filter: `drop-shadow(0 0 ${(glowIntensity || 0) * 15}px #06b6d4)` } : {}"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 512 512">
@@ -186,11 +186,11 @@ onUnmounted(() => {
           class="animate-section"
           :class="{ visible: sectionVisibility[3] }">
           <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-5 rounded-2xl" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
-            <div class="flex flex-col items-start p-5 rounded-2xl bg-neutral-300/40 dark:bg-neutral-900/60 border border-neutral-400/30 dark:border-neutral-800/80 shadow-sm">
+            <div class="surface-card h-full flex flex-col items-start p-5" :class="{ 'surface-card-club': activeTheme }">
               <div class="flex items-center gap-3">
                 <svg
                   class="size-10 fill-current flex-shrink-0"
-                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'opacity-25 text-neutral-950 dark:text-neutral-100']"
+                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                   :style="activeTheme ? { opacity: 0.2 + (glowIntensity || 0) * 0.8, filter: `drop-shadow(0 0 ${(glowIntensity || 0) * 15}px #06b6d4)` } : {}"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 50 50">
@@ -215,11 +215,11 @@ onUnmounted(() => {
           class="animate-section"
           :class="{ visible: sectionVisibility[4] }">
           <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-5 rounded-2xl" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
-            <div class="flex flex-col items-start p-5 rounded-2xl bg-neutral-300/40 dark:bg-neutral-900/60 border border-neutral-400/30 dark:border-neutral-800/80 shadow-sm">
+            <div class="surface-card h-full flex flex-col items-start p-5" :class="{ 'surface-card-club': activeTheme }">
               <div class="flex items-center gap-3">
                 <svg
                   class="size-10 flex-shrink-0"
-                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-25 text-neutral-950 dark:text-neutral-100']"
+                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                   :style="activeTheme ? { opacity: 0.2 + (glowIntensity || 0) * 0.8, filter: `drop-shadow(0 0 ${(glowIntensity || 0) * 15}px #06b6d4)` } : {}"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="currentColor"
@@ -248,7 +248,7 @@ onUnmounted(() => {
           class="animate-section"
           :class="{ visible: sectionVisibility[5] }">
           <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-5 rounded-2xl" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
-            <div class="flex flex-col items-start p-5 rounded-2xl bg-neutral-300/40 dark:bg-neutral-900/60 border border-neutral-400/30 dark:border-neutral-800/80 shadow-sm">
+            <div class="surface-card h-full flex flex-col items-start p-5" :class="{ 'surface-card-club': activeTheme }">
               <div class="flex items-center gap-3">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -257,7 +257,7 @@ onUnmounted(() => {
                   stroke-width="1.5"
                   stroke="currentColor"
                   class="size-10 flex-shrink-0"
-                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'opacity-25 text-neutral-950 dark:text-neutral-100']"
+                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                   :style="activeTheme ? { opacity: 0.2 + (glowIntensity || 0) * 0.8, filter: `drop-shadow(0 0 ${(glowIntensity || 0) * 15}px #06b6d4)` } : {}">
                   <path
                     stroke-linecap="round"
@@ -283,11 +283,11 @@ onUnmounted(() => {
           class="animate-section"
           :class="{ visible: sectionVisibility[6] }">
           <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-5 rounded-2xl" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
-            <div class="flex flex-col items-start p-5 rounded-2xl bg-neutral-300/40 dark:bg-neutral-900/60 border border-neutral-400/30 dark:border-neutral-800/80 shadow-sm">
+            <div class="surface-card h-full flex flex-col items-start p-5" :class="{ 'surface-card-club': activeTheme }">
               <div class="flex items-center gap-3">
                 <svg
                   class="size-10 flex-shrink-0"
-                  :class="['transition-all duration-75', activeTheme ? 'text-purple-400 fill-purple-400' : 'fill-current opacity-25 text-neutral-950 dark:text-neutral-100']"
+                  :class="['transition-all duration-75', activeTheme ? 'text-purple-400 fill-purple-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                   :style="activeTheme ? { opacity: 0.2 + (glowIntensity || 0) * 0.8, filter: `drop-shadow(0 0 ${(glowIntensity || 0) * 15}px #a855f7)` } : {}"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 50 50">

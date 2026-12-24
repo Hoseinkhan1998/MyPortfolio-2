@@ -19,7 +19,7 @@ const { t } = useI18n();
     </div>
     <p class="text-sm leading-7 grow">{{ t('projects.items.' + project.id) }}</p>
     <div class="flex flex-wrap gap-2">
-      <bdi v-for="skill in project.skills" :key="skill" class="text-xs px-2 py-1 rounded bg-white/60 dark:bg-white/10">{{ skill }}</bdi>
+      <bdi v-for="skill in project.skills" :key="skill" class="text-xs px-2 py-1 rounded bg-black/5 dark:bg-white/10">{{ skill }}</bdi>
     </div>
   </div>
 </template>

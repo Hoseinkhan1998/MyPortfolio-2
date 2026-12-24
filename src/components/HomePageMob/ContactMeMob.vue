@@ -91,9 +91,9 @@ const handlePhoneInput = (e) => {
 </script>
 
 <template>
-  <div class="grid grid-cols-12 px-5">
+  <div class="grid grid-cols-12 px-6">
     <div class="col-span-full flex justify-center">
-      <div class="border-[6px] uppercase border-neutral-900 dark:border-neutral-100 border-solid px-14 py-3 text-xl font-semibold">{{ t('contact.title') }}</div>
+      <h2 class="border-[6px] uppercase border-neutral-900 dark:border-neutral-100 border-solid px-14 py-3 text-xl font-semibold">{{ t('contact.title') }}</h2>
     </div>
     <!-- skils -->
     <div :ref="(el) => (sectionRefs[0] = el)" class="col-span-full flex mt-20 justify-center animate-section" :class="{ visible: sectionVisibility[0] }">
@@ -106,11 +106,11 @@ const handlePhoneInput = (e) => {
       <Divider />
     </div>
     <div class="col-span-full flex justify-center mb-20">
-      <form @submit.prevent="submitForm" class="flex flex-col w-full gap-10">
+      <form @submit.prevent="submitForm" class="flex flex-col w-full max-w-xl gap-10">
         <div :ref="(el) => (sectionRefs[2] = el)" class="animate-section" :class="{ visible: sectionVisibility[2] }">
           <input
             :class="[
-              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
+              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
               locale === 'fa' ? 'border-r-4' : 'border-l-4'
             ]"
             :placeholder="t('contact.name')"
@@ -123,7 +123,7 @@ const handlePhoneInput = (e) => {
         <div :ref="(el) => (sectionRefs[3] = el)" class="animate-section" :class="{ visible: sectionVisibility[3] }">
           <input
             :class="[
-              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none autofill:bg-neutral-900',
+              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
               locale === 'fa' ? 'border-r-4' : 'border-l-4'
             ]"
             :placeholder="t('contact.email')"
@@ -137,7 +137,7 @@ const handlePhoneInput = (e) => {
           <input
             @input="handlePhoneInput"
             :class="[
-              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none autofill:bg-neutral-900',
+              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
               locale === 'fa' ? 'border-r-4' : 'border-l-4'
             ]"
             :placeholder="t('contact.phone')"
@@ -149,7 +149,7 @@ const handlePhoneInput = (e) => {
         <div :ref="(el) => (sectionRefs[5] = el)" class="animate-section" :class="{ visible: sectionVisibility[5] }">
           <textarea
             :class="[
-              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid w-full ps-5 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
+              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent w-full ps-5 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
               locale === 'fa' ? 'border-r-4' : 'border-l-4'
             ]"
             :placeholder="t('contact.message')"
@@ -159,8 +159,8 @@ const handlePhoneInput = (e) => {
             autocomplete="off"></textarea>
         </div>
         <div class="flex justify-center items-center h-20 flex-col">
-          <div class="h-2/3 w-1/2">
-            <button type="submit" role="button" class="button-send w-full !text-neutral-900 dark:!text-neutral-100 !border-neutral-900 dark:!border-neutral-100">{{ t('contact.send') }}</button>
+          <div class="h-2/3 w-max min-w-[50%]">
+            <button type="submit" role="button" class="button-send w-full whitespace-nowrap !text-neutral-900 dark:!text-neutral-100 !border-neutral-900 dark:!border-neutral-100">{{ t('contact.send') }}</button>
           </div>
           <div v-show="showThankYouMessage" class="thank-you-message text-center h-1/3 mt-6 flex items-center justify-center gap-2" :class="{ visible: showThankYouMessage }">
             <p class="text-sm">{{ thankYouText }}</p>
