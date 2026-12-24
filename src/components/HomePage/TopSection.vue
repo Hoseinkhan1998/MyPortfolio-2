@@ -22,7 +22,7 @@ watch(
   (newVal) => {
     if (!newVal && props.activeTheme && djVideoRef.value) {
       djVideoRef.value.currentTime = 0.5;
-      djVideoRef.value.play();
+      djVideoRef.value.play().catch(() => {}); // interrupted when the club closes
     }
   },
 );
@@ -30,7 +30,7 @@ watch(
 const onDjVideoEnded = () => {
   if (djVideoRef.value && props.activeTheme) {
     djVideoRef.value.currentTime = 5;
-    djVideoRef.value.play();
+    djVideoRef.value.play().catch(() => {}); // interrupted when the club closes
   }
 };
 
@@ -131,12 +131,18 @@ const { t, locale } = useI18n();
           <img
             v-if="isDark"
             src="/images/mypic.webp"
-            :class="['h-[85vh] absolute bottom-0 transition-opacity duration-1000 ease-in-out', activeTheme ? 'opacity-0' : 'opacity-100']"
+            :class="['h-[85vh] w-auto absolute bottom-0 transition-opacity duration-1000 ease-in-out', activeTheme ? 'opacity-0' : 'opacity-100']"
+            width="768"
+            height="1024"
+            fetchpriority="high"
             alt="" />
           <img
             v-if="!isDark"
             src="/images/mypicturelight.webp"
-            :class="['h-[85vh] absolute bottom-0 transition-opacity duration-1000 ease-in-out', activeTheme ? 'opacity-0' : 'opacity-100']"
+            :class="['h-[85vh] w-auto absolute bottom-0 transition-opacity duration-1000 ease-in-out', activeTheme ? 'opacity-0' : 'opacity-100']"
+            width="768"
+            height="1024"
+            fetchpriority="high"
             alt="" />
         </div>
       </div>

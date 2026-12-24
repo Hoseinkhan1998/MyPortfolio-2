@@ -225,7 +225,7 @@ const initParticleText = () => {
       gathering = false;
     }
 
-    animationFrame = window.requestAnimationFrame(render);
+    animationFrame = reducedMotion ? null : window.requestAnimationFrame(render);
   };
 
   const ensureRenderLoop = () => {

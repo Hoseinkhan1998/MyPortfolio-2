@@ -18,6 +18,19 @@ const ProjectsMob = defineAsyncComponent(() => import("../HomePageMob/ProjectsMo
 const ContactMeMob = defineAsyncComponent(() => import("../HomePageMob/ContactMeMob.vue"));
 import NightclubModal from "../NightclubModal.vue";
 
+// One-shot timers that are cancelled when the page unmounts
+const timers = new Set();
+const later = (fn, ms) => {
+  const id = setTimeout(() => {
+    timers.delete(id);
+    fn();
+  }, ms);
+  timers.add(id);
+  return id;
+};
+
+const scrollBehavior = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
 const desktopQuery = window.matchMedia("(min-width: 1024px)");
 const desktop = ref(desktopQuery.matches);
 const updateLayout = () => { desktop.value = desktopQuery.matches; };
@@ -48,7 +61,7 @@ const playFairyVideo = () => {
   });
 
   // پس از 3.5 ثانیه (زمان رسیدن پری به مقصد)، دیالوگ با فید ظاهر و تایپ شروع می‌شود
-  setTimeout(() => {
+  later(() => {
     if (!fairyAboutExiting.value && !activeTheme.value) {
       showAboutBox.value = true;
       startAboutTyping();
@@ -86,7 +99,7 @@ const handleAboutFairyClick = () => {
   fairyVideoRef.value.currentTime = 0;
   fairyVideoRef.value.play();
 
-  setTimeout(() => {
+  later(() => {
     fairyAboutExiting.value = true;
   }, 800);
 };
@@ -113,7 +126,7 @@ const playSkillsFairy = () => {
     });
   });
 
-  setTimeout(() => {
+  later(() => {
     if (!fairySkillsExiting.value && !activeTheme.value) {
       showSkillsBox.value = true;
       startSkillsTyping();
@@ -150,7 +163,7 @@ const handleSkillsFairyClick = () => {
   fairySkillsVideoRef.value.currentTime = 0;
   fairySkillsVideoRef.value.play();
 
-  setTimeout(() => {
+  later(() => {
     fairySkillsExiting.value = true;
   }, 800);
 };
@@ -178,7 +191,7 @@ const playContactFairy = () => {
     });
   });
 
-  setTimeout(() => {
+  later(() => {
     if (!fairyContactExiting.value && !activeTheme.value) {
       showContactBox.value = true;
       startContactTyping();
@@ -221,7 +234,7 @@ const handleContactFairyClick = () => {
   fairyContactVideoRef.value.currentTime = 0;
   fairyContactVideoRef.value.play();
 
-  setTimeout(() => {
+  later(() => {
     fairyContactExiting.value = true;
   }, 800);
 };
@@ -229,9 +242,9 @@ const handleContactFairyClick = () => {
 function handleDisplay(targetId) {
   const el = document.getElementById(targetId);
   if (el) {
-    setTimeout(() => {
+    later(() => {
       const top = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: top - 110, behavior: "smooth" });
+      window.scrollTo({ top: top - 110, behavior: scrollBehavior() });
     }, desktop.value ? 300 : 0);
   } else {
     console.error("Element not found for ID:", targetId);
@@ -245,11 +258,17 @@ const props = defineProps({
 const showScrollToTop = ref(false);
 
 const scrollToTop = () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
+};
+
+let scrollFrame = 0;
+const handleScroll = () => {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollState);
 };
 
 const sectionIds = ["aboutMe", "experience", "skills", "projects", "contact", "aboutMeMob", "skillsMob", "projectsMob", "contactMob"];
-const handleScroll = () => {
+const updateScrollState = () => {
+  scrollFrame = 0;
   const playtableElement = document.getElementById(desktop.value ? "aboutMe" : "aboutMeMob");
   if (playtableElement) {
     const { top } = playtableElement.getBoundingClientRect();
@@ -278,7 +297,7 @@ const handleScroll = () => {
 const isNightclubOpen = ref(false);
 const showWelcomeAnimation = ref(false);
 const activeTheme = ref(null);
-const savedUserTheme = ref(false);
+let savedUserTheme = null; // dark/light choice to restore after the club
 
 const isShortcutLocked = ref(true);
 
@@ -318,6 +337,7 @@ const closeNightclubModal = () => {
 
 const handleThemeSelection = (theme) => {
   isNightclubOpen.value = false;
+  savedUserTheme = isDark.value;
   activeTheme.value = theme;
 
   if (!audioCtx) {
@@ -332,20 +352,37 @@ const handleThemeSelection = (theme) => {
 
 const playWelcomeAnimation = () => {
   showWelcomeAnimation.value = true;
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
 
-  if (welcomeVideoRef.value) {
-    welcomeVideoRef.value.currentTime = 2;
-    welcomeVideoRef.value.play();
-  }
+  const video = welcomeVideoRef.value;
+  if (!video) return finishIntro();
+  // A stalled download must not leave the overlay up
+  introTimeout = later(finishIntro, 8000);
+  video.currentTime = 2;
+  video.play().then(clearIntroTimeout, finishIntro);
 };
 
-const onWelcomeVideoEnded = () => {
-  showWelcomeAnimation.value = false;
+let introTimeout = null;
+const clearIntroTimeout = () => {
+  clearTimeout(introTimeout);
+  timers.delete(introTimeout);
+};
+
+// Runs once per intro: when it ends, fails to load, or can't be played
+const finishIntro = () => {
+  if (!showWelcomeAnimation.value) return;
+  stopIntro();
   startNightclubExperience();
 };
 
+const stopIntro = () => {
+  clearIntroTimeout();
+  showWelcomeAnimation.value = false;
+  welcomeVideoRef.value?.pause();
+};
+
 const startNightclubExperience = () => {
+  isDark.value = true;
   if (!audioRef.value) return;
 
   audioRef.value.src = `/audio/${activeTheme.value}.mp3`;
@@ -361,10 +398,7 @@ const startNightclubExperience = () => {
     audioCtx.resume();
   }
 
-  audioRef.value.play();
-
-  savedUserTheme.value = isDark.value;
-  isDark.value = true;
+  audioRef.value.play().catch(() => {}); // the visuals still work without sound
 
   visualizeAudio();
 };
@@ -390,6 +424,8 @@ const visualizeAudio = () => {
 const exitNightclub = () => {
   if (!activeTheme.value) return;
 
+  stopIntro();
+
   if (audioRef.value) {
     audioRef.value.pause();
     audioRef.value.currentTime = 0;
@@ -402,7 +438,10 @@ const exitNightclub = () => {
   glowIntensity.value = 0;
   frequencyBars.value = new Array(40).fill(0);
 
-  isDark.value = savedUserTheme.value;
+  if (audioCtx?.state === "running") audioCtx.suspend();
+
+  if (savedUserTheme !== null) isDark.value = savedUserTheme;
+  savedUserTheme = null;
 
   activeTheme.value = null;
 };
@@ -410,10 +449,10 @@ const exitNightclub = () => {
 // --- Lifecycle Hooks ---
 onMounted(() => {
   desktopQuery.addEventListener("change", updateLayout);
-  window.addEventListener("scroll", handleScroll);
+  window.addEventListener("scroll", handleScroll, { passive: true });
   window.addEventListener("keydown", handleKeyboardShortcut);
 
-  setTimeout(() => {
+  later(() => {
     isShortcutLocked.value = false;
   }, 4000);
 });
@@ -421,9 +460,12 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener("scroll", handleScroll);
   window.removeEventListener("keydown", handleKeyboardShortcut);
-  if (animationId) cancelAnimationFrame(animationId);
-  if (audioCtx) audioCtx.close();
-
+  exitNightclub();
+  timers.forEach(clearTimeout);
+  timers.clear();
+  [typingAboutInterval, typingSkillsInterval, typingContactInterval].forEach(clearInterval);
+  if (scrollFrame) cancelAnimationFrame(scrollFrame);
+  audioCtx?.close();
   desktopQuery.removeEventListener("change", updateLayout);
 });
 </script>
@@ -472,7 +514,7 @@ onUnmounted(() => {
     <div v-if="desktop" class="col-span-full lg:block hidden mt-24 mb-28 playtable" id="aboutMe">
       <div class="col-span-full">
         <div class="flex justify-center">
-          <div
+          <h2
             id="aboutMeTitle"
             :class="[
               'uppercase py-3 px-16 text-xl font-semibold transition-all duration-500 relative',
@@ -515,7 +557,7 @@ onUnmounted(() => {
               ]"></video>
 
             {{ activeTheme ? t('aboutMe.sysTitle') : t('aboutMe.title') }}
-          </div>
+          </h2>
         </div>
       </div>
       <AboutMe :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
@@ -527,7 +569,7 @@ onUnmounted(() => {
     <Experience />
     <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="skills">
       <div class="col-span-full flex justify-center">
-        <div
+        <h2
           id="skillsTitle"
           :class="[
             'uppercase px-16 py-3 text-xl font-semibold transition-all duration-500 relative',
@@ -570,7 +612,7 @@ onUnmounted(() => {
             ]"></video>
 
           {{ activeTheme ? t('skills.sysTitle') : t('skills.title') }}
-        </div>
+        </h2>
       </div>
       <Skills :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
@@ -579,7 +621,7 @@ onUnmounted(() => {
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="projects">
       <div class="col-span-full flex justify-center">
-        <div
+        <h2
           :class="[
             'uppercase px-16 py-3 text-xl font-semibold transition-all duration-500',
             activeTheme
@@ -587,7 +629,7 @@ onUnmounted(() => {
               : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
           ]">
           {{ activeTheme ? t('projects.sysTitle') : t('projects.title') }}
-        </div>
+        </h2>
       </div>
       <Projects :activeTheme="activeTheme" :glowIntensity="glowIntensity" />
     </div>
@@ -596,7 +638,7 @@ onUnmounted(() => {
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="contact">
       <div class="col-span-full flex justify-center">
-        <div
+        <h2
           id="contactTitle"
           :class="[
             'uppercase px-14 py-3 text-xl font-semibold transition-all duration-500 relative',
@@ -639,7 +681,7 @@ onUnmounted(() => {
             ]"></video>
 
           {{ activeTheme ? t('contact.sysTitle') : t('contact.title') }}
-        </div>
+        </h2>
       </div>
       <ContactMe :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
@@ -651,12 +693,15 @@ onUnmounted(() => {
     </div>
   </div>
 
-  <button v-if="showScrollToTop" @click="scrollToTop" class="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-4 z-30 left-4">
-    <div class="bg-neutral-700 text-white p-1">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
-      </svg>
-    </div>
+  <button
+    v-if="showScrollToTop"
+    type="button"
+    :aria-label="t('scrollToTop')"
+    class="surface-card fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] lg:bottom-4 z-30 left-4 grid size-11 place-items-center text-neutral-900 dark:text-neutral-100"
+    @click="scrollToTop">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+    </svg>
   </button>
   <NightclubModal :isOpen="isNightclubOpen" :isLocked="isShortcutLocked" @close="closeNightclubModal" @selectTheme="handleThemeSelection" @unlock="isShortcutLocked = false" />
 
@@ -677,7 +722,8 @@ onUnmounted(() => {
           data-idm-disabled="true"
           idm-skip="true"
           @contextmenu.prevent
-          @ended="onWelcomeVideoEnded"
+          @ended="finishIntro"
+          @error="finishIntro"
           class="max-w-3xl w-full drop-shadow-[0_0_30px_rgba(250,204,21,0.8)] rounded-xl pointer-events-none"></video>
       </div>
     </Transition>

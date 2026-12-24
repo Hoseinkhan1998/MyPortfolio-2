@@ -22,15 +22,15 @@ const { t, locale } = useI18n();
       <!-- light mode -->
       <div class="col-span-full bg-neutral-100 dark:bg-neutral-900 grid grid-cols-12 text-neutral-900" style="height: 80vh;">
         <div class="col-span-full relative">
-          <img v-if="isDark" src="/images/mypic.webp" class="absolute bottom-0 right-0" alt="" style="height: 70vh;" />
-          <img v-if="!isDark" src="/images/mypicturelight.webp" class="absolute bottom-0 right-0" alt="" style="height: 70vh;" />
+          <img v-if="isDark" src="/images/mypic.webp" class="absolute bottom-0 right-0 w-auto object-cover object-bottom" width="768" height="1024" fetchpriority="high" alt="" style="height: 70vh;" />
+          <img v-if="!isDark" src="/images/mypicturelight.webp" class="absolute bottom-0 right-0 w-auto object-cover object-bottom" width="768" height="1024" fetchpriority="high" alt="" style="height: 70vh;" />
         </div>
       </div>
       <div class="bg-information relative col-span-full h-[50vh] -mt-[50vh] z-10">
         <div class="bottom-5 absolute flex items-end justify-between gap-5 w-full px-5">
           <div :class="['flex flex-col text-neutral-100', locale === 'fa' ? 'text-right items-end' : 'text-left items-start']">
             <p class="font-semibold text-xl">{{ t('topSection.hi') }}</p>
-            <p class="text-2xl sm:text-3xl font-semibold">{{ t('topSection.name') }}</p>
+            <h1 class="text-2xl sm:text-3xl font-semibold">{{ t('topSection.name') }}</h1>
             <p dir="auto" class="opacity-90 text-base leading-7 text-balance">{{ t('topSection.role') }}</p>
           </div>
           <div class="flex flex-col gap-2 shrink-0">

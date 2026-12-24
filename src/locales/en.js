@@ -6,6 +6,7 @@ export default {
     contact: "contact",
     experience: "experience"
   },
+  scrollToTop: "Back to top",
   topSection: {
     hi: "Hi, I’m",
     name: "Hosein Mazinani",

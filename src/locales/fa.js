@@ -6,6 +6,7 @@ export default {
     contact: "تماس",
     experience: "سوابق کاری"
   },
+  scrollToTop: "بازگشت به بالا",
   topSection: {
     hi: "سلام، من",
     name: "حسین مزینانی",
