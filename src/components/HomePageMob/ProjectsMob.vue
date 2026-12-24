@@ -1,14 +1,10 @@
 <script setup>
+import RepositoriesLink from "../RepositoriesLink.vue";
+import { projects } from "../../projects";
+import ProjectContent from "../ProjectContent.vue";
 import { ref, onMounted, onUnmounted } from "vue";
-import { isDark } from "../../composables/useTheme";
 import Divider from "../Divider.vue";
 import { useI18n } from "vue-i18n";
-
-const emit = defineEmits(["handleDisplay"]);
-
-function handleDisplay(item) {
-  emit("handleDisplay", item);
-}
 
 const props = defineProps({
   activeTheme: String,
@@ -23,63 +19,6 @@ const getThemeColor = () => {
 };
 
 const { t } = useI18n();
-
-const projects = [
-  {
-    skills: ["Next.js 16", "TypeScript", "Supabase RLS", "Tailwind 4", "AI Copilot", "dnd-kit", "Real-time"],
-    img: "nexora.webp",
-    link: "https://nexora-kappa-wheat.vercel.app/",
-    descriptionKey: "nexora",
-  },
-  {
-    skills: ["Nuxt 4", "TypeScript", "Supabase", "Pinia", "Nuxt Image", "Tailwind 4"],
-    img: "mazzinshop.webp",
-    link: "https://mazzinshop.ir",
-    descriptionKey: "mazzinshop",
-  },
-  {
-    skills: ["React", "TypeScript", "AI Analysis", "React Query", "Supabase", "Framer Motion", "Zod", "Medical Imaging"],
-    img: "lab-ai.webp",
-    link: "https://app.snapcyte.com",
-    descriptionKey: "labAi",
-  },
-  {
-    skills: ["vue", "daisyui", "vuetify", "Tailwind", "Swiper"],
-    img: "mywebsite.webp",
-    link: "https://www.hoseinmazinani.ir",
-    descriptionKey: "mywebsite",
-  },
-  {
-    skills: ["React", "Tailwind", "Syncfusion", "Eslint"],
-    img: "dashboard.webp",
-    link: "https://dashboard-five-flax.vercel.app/",
-    descriptionKey: "dashboard",
-  },
-  {
-    skills: ["NEXT.JS", "React", "Mongo db", "SWR", "Html&Css"],
-    img: "event.webp",
-    link: "https://nextjs-tutorial-coral-three.vercel.app/",
-    descriptionKey: "event",
-  },
-  {
-    skills: ["React", "MUI", "Axios", "Emotion"],
-    img: "clone.webp",
-    link: "https://youtube-clone-xi-five.vercel.app/",
-    descriptionKey: "clone",
-  },
-  {
-    skills: ["vue", "daisyui", "vuetify", "Tailwind", "Swiper"],
-    img: "octopus.webp",
-    link: "https://octopus-website-ten.vercel.app/",
-    descriptionKey: "octopus",
-  },
-  {
-    skills: ["vue", "daisyui", "vuetify", "Tailwind", "Swiper"],
-    img: "yekmovie.webp",
-    link: "https://yek-movie-hosein-khan.vercel.app/",
-    descriptionKey: "yekmovie",
-  },
-];
 
 const sectionVisibility = ref(Array(projects.length).fill(false));
 const cardRefs = ref([]);
@@ -132,7 +71,7 @@ onUnmounted(() => {
       <div class="w-full max-w-md flex flex-col gap-8 relative z-10">
         <div
           v-for="(project, index) in projects"
-          :key="index"
+          :key="project.id"
           :ref="(el) => { if (el) cardRefs[index] = el; }"
           class="mobile-project-card w-full rounded-2xl overflow-hidden bg-neutral-300/80 dark:bg-neutral-900/90 border border-neutral-400/50 dark:border-neutral-800 shadow-lg shadow-neutral-400/40 dark:shadow-neutral-950/80 flex flex-col"
           :class="[
@@ -141,65 +80,13 @@ onUnmounted(() => {
           ]">
           <div v-if="activeTheme" class="scanlines pointer-events-none"></div>
 
-          <!-- Image Container with Image Tag -->
-          <div class="relative w-full h-52 bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
-            <img
-              :src="`/images/${project.img}`"
-              :alt="project.descriptionKey"
-              class="w-full h-full object-cover object-top transition-transform duration-700 ease-out"
-              loading="lazy"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10 pointer-events-none"></div>
-
-            <!-- Floating Direct Visit Badge -->
-            <a
-              :href="project.link"
-              target="_blank"
-              class="visit-floating-btn absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-white bg-black/60 backdrop-blur-md border border-white/30 hover:bg-black/80 active:scale-95 transition-all shadow-md z-10">
-              <span>{{ t('projects.visit') }}</span>
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-
-          <!-- Card Content Body -->
-          <div class="p-4 flex flex-col flex-grow justify-between gap-3.5 relative z-10">
-            <!-- Skill Tags -->
-            <div class="flex flex-wrap gap-1.5">
-              <span
-                v-for="(skill, skillIndex) in project.skills"
-                :key="skillIndex"
-                class="skill-chip text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-neutral-200/90 dark:bg-neutral-800/90 text-neutral-800 dark:text-neutral-200 border border-neutral-400/50 dark:border-neutral-700/60 transition-colors">
-                {{ skill }}
-              </span>
-            </div>
-
-            <!-- Project Description (Exact Desktop Text) -->
-            <p class="project-desc text-xs sm:text-sm font-normal text-neutral-800 dark:text-neutral-300 leading-relaxed text-justify">
-              {{ t('projects.items.' + project.descriptionKey + '.desc') }}
-            </p>
-
-            <!-- Bottom CTA Button -->
-            <a
-              :href="project.link"
-              target="_blank"
-              class="mobile-visit-btn mt-1 w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 active:scale-[0.98]">
-              <span>{{ t('projects.visit') }}</span>
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-          </div>
+          <ProjectContent :project="project" />
         </div>
       </div>
     </div>
 
     <!-- Divider -->
+    <RepositoriesLink />
     <div
       class="col-span-full flex justify-center mb-10"
       :class="{
@@ -226,29 +113,6 @@ onUnmounted(() => {
   transform: translateY(0);
 }
 
-.mobile-visit-btn {
-  background-color: #171717;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-:root.dark .mobile-visit-btn,
-.dark .mobile-visit-btn {
-  background-color: #262626;
-  color: #f5f5f5;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.mobile-visit-btn:hover {
-  background-color: #000000;
-}
-
-:root.dark .mobile-visit-btn:hover,
-.dark .mobile-visit-btn:hover {
-  background-color: #404040;
-}
-
 /* ========================================= */
 /* Nightclub Mode: Holographic CRT Monitors  */
 /* ========================================= */
@@ -268,35 +132,6 @@ onUnmounted(() => {
     3px 100%;
   z-index: 5;
   opacity: calc(0.2 + var(--glow-intensity) * 0.6);
-}
-
-.nightclub-mode .project-desc {
-  color: #d4d4d4;
-  font-family: monospace;
-}
-
-.nightclub-mode .skill-chip {
-  border-color: rgba(var(--theme-rgb), 0.6) !important;
-  color: rgb(var(--theme-rgb)) !important;
-  background-color: rgba(var(--theme-rgb), 0.08) !important;
-  font-family: monospace;
-  font-weight: bold;
-}
-
-.nightclub-mode .mobile-visit-btn,
-.nightclub-mode .visit-floating-btn {
-  border-color: rgb(var(--theme-rgb)) !important;
-  color: #fff !important;
-  background-color: rgba(var(--theme-rgb), 0.3) !important;
-  font-family: monospace;
-  letter-spacing: 1px;
-}
-
-.nightclub-mode .mobile-visit-btn:active,
-.nightclub-mode .mobile-visit-btn:hover {
-  background-color: rgb(var(--theme-rgb)) !important;
-  color: #000 !important;
-  box-shadow: 0 0 20px rgb(var(--theme-rgb));
 }
 
 @property --border-angle {

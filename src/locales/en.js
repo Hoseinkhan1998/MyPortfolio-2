@@ -4,97 +4,99 @@ export default {
     skills: "skills",
     projects: "projects",
     contact: "contact",
+    experience: "experience"
   },
   topSection: {
     hi: "Hi, I am",
     name: "Hosein Mazinani",
-    role: "Front-end Developer",
+    role: "Full-Stack Developer · Frontend Focus"
   },
   aboutMe: {
     title: "About Me",
     sysTitle: "SYSTEM_OVERRIDE // ABOUT_ME",
     explore: "explore",
     sysExplore: ">> FETCH_MORE",
-    bio: "I'm a Front-End Developer with over 4 years of experience building modern, responsive, and user-focused web applications. Over the years, I've worked with a wide range of technologies including JavaScript, TypeScript, Vue, React, Nuxt, Next.js, and Quasar, and I've developed a strong eye for clean UI implementation and scalable front-end architecture.<br /><br />I genuinely enjoy turning ideas and designs into polished digital experiences. Tailwind CSS is one of the tools I feel especially confident with, allowing me to craft fast, flexible, and visually refined interfaces with precision.<br /><br />Beyond coding, I'm someone who cares deeply about code quality, maintainability, performance, and continuous learning. I enjoy solving problems, improving user experiences, and building products that not only work well <span class='font-semibold'>but feel great to use.</span>",
-    archTitle: "Front-End Architecture",
+    bio: "I’m Hosein Mazinani, a full-stack developer based in Tehran. For over four years I’ve focused on frontend engineering with TypeScript, React, Next.js, Vue.js and Nuxt.\n\nAt Faranama, I build dashboards for teams working in Persian. In my own projects, I work across the stack. For Syntelos, I made custom task statuses work consistently across the Kanban board, filters and menus, down to the PostgreSQL functions that keep them in sync.",
+    archTitle: "Frontend architecture",
     sysArchTitle: "[SYS_PRTCL_01] >> Architecture",
-    archDesc: "I build scalable and maintainable front-end applications with a strong focus on clean structure, reusable components, and long-term readability. I care about writing code that teams can grow with comfortably.",
-    pixelTitle: "Pixel-Perfect UI Development",
+    archDesc: "I split dashboards into modules, share state with Pinia and load each feature on demand to keep the initial bundle small.",
+    pixelTitle: "Responsive interfaces",
     sysPixelTitle: "[SYS_PRTCL_02] >> PIXEL_PERFECT",
-    pixelDescDesktop: "I enjoy transforming designs into responsive and polished user interfaces with precision. From complex layouts to subtle interactions, I pay close attention to the small details that shape a great user experience.",
-    pixelDescMob: "I turn designs into pixel-perfect, responsive websites. You give me the design — I’ll bring it to life with precision and attention to detail.",
-    jsTitle: "Modern JavaScript Ecosystem",
+    pixelDescDesktop: "I build layouts that adapt to small screens, long labels and right-to-left text. My portfolio supports both Persian and English.",
+    jsTitle: "Full-stack development",
     sysJsTitle: "[SYS_PRTCL_03] >> JS_ECOSYSTEM",
-    jsDesc: "Over the years, I've worked extensively with JavaScript, TypeScript, Vue, React, Nuxt, Next.js, and Quasar. I adapt quickly to different stacks and enjoy working with modern front-end tooling and workflows.",
-    tailwindTitle: "Tailwind & Design Systems",
+    jsDesc: "In Syntelos, I connected a Next.js interface to Supabase Realtime and used PostgreSQL row-level security to separate workspace data.",
+    tailwindTitle: "Reusable components",
     sysTailwindTitle: "[SYS_PRTCL_04] >> DESIGN_SYSTEMS",
-    tailwindDesc: "Tailwind CSS is one of the tools I feel most confident with. I use it to build fast, consistent, and scalable interfaces while maintaining clean styling architecture and smooth developer experience.",
-    debugTitle: "Problem Solving & Debugging",
+    tailwindDesc: "At CanGrow, I used Vuetify and Tailwind CSS to build components that multiple ERP modules could share.",
+    debugTitle: "Testing and validation",
     sysDebugTitle: "[SYS_PRTCL_05] >> CORE_DEBUGGING",
-    debugDesc: "I genuinely enjoy solving technical challenges and debugging complex issues. Whether it's performance bottlenecks, UI inconsistencies, or unexpected edge cases, I stay patient and focused until the problem is fully understood and resolved.",
-    aiTitle: "AI-Assisted Development",
-    aiTitleMob: "AI-Driven Solutions",
+    debugDesc: "I use Vitest and React Testing Library to check behavior, and Zod to validate form data before it reaches the API.",
+    aiTitle: "AI and integrations",
     sysAiTitle: "[SYNAPSE_AI] >> ASSISTED_DEV",
-    aiDescDesktop: "I actively use AI tools to improve development speed, research solutions, and optimize workflows. I see AI as a practical assistant that helps me stay more productive while still keeping engineering decisions thoughtful and intentional.",
-    aiDescMob: "I'm skilled in leveraging Artificial Intelligence to enhance my development process. From crafting precise prompts to using AI for bug fixing, I understand how to harness its power effectively to streamline projects and deliver top-quality results.",
-    dedicatedTitle: "Dedicated Development",
-    dedicatedDesc: "Driven and committed, I ensure every project progresses smoothly. I care deeply about quality, deadlines, and delivering the best possible result."
+    aiDescDesktop: "I built a copilot for Syntelos that turns plain-language requests into project and task actions. Teams can also check work from a Telegram group."
+  },
+  career: {
+    title: "Experience",
+    role: "Frontend Developer",
+    until: "–",
+    faranama: {
+      company: "Farin Andishe Mandegar (Faranama)",
+      location: "Tehran · Full-time · On-site",
+      start: "May 2025",
+      end: "Present",
+      detail: "I build a modular dashboard for about 300 users with Vue 3, Quasar and Pinia. Socket.IO streams updates to the dashboard, while ECharts and Vue Tree Chart show trends and reporting lines. I also built a Persian reporting workflow with rich text, image cropping, Jalali dates and PDF export."
+    },
+    canGrow: {
+      company: "CanGrow",
+      location: "Tehran · Full-time · On-site",
+      start: "Jun 2023",
+      end: "Apr 2025",
+      detail: "I developed shared components for Octopus ERP with Vue 3, Vuetify, Inertia.js and Tailwind CSS. I worked with backend engineers to connect modules to REST APIs, added multilingual support with Vue I18n and built scheduling and reporting views with FullCalendar and Chart.js."
+    },
+    freelance: {
+      company: "Freelance",
+      location: "Tehran · Remote",
+      start: "Jun 2022",
+      end: "May 2023",
+      detail: "I launched two mobile-first portfolios and built responsive web apps with React, Next.js and Tailwind CSS. My work included a Vue film discovery interface with advanced filters and a React video browser with dynamic routes and API-driven content."
+    },
+    education: "Education",
+    degree: "BSc in Economics · Kharazmi University, Tehran · 2016–2020"
   },
   skills: {
     title: "Skills",
-    sysTitle: "CORE_MODULES // SKILLS"
+    sysTitle: "CORE_MODULES // SKILLS",
+    state: "State and routing",
+    data: "Data and integrations",
+    ui: "Components and forms",
+    charts: "Visualization and motion",
+    tools: "Testing and tooling"
   },
   projects: {
     title: "Projects",
     sysTitle: "DATABASE // ARCHIVES",
     visit: "Visit",
+    developing: "In development",
+    more: "These six projects are a selection of my work.",
+    repos: "Browse 21 public repositories on GitHub",
     items: {
-      nexora: {
-        desc: "Enterprise-grade AI-powered project intelligence & multi-tenant collaborative SaaS. Features 5 dynamic perspectives, real-time presence, and an in-app AI copilot.",
-        descMob: "Enterprise-grade AI-powered project intelligence & multi-tenant collaborative SaaS built with Next.js 16, Supabase RLS, and Tailwind 4. Features 5 dynamic perspectives (Kanban, Gantt, Table, Calendar, List), real-time collaboration, and an intelligent in-app AI copilot."
-      },
-      mazzinshop: {
-        desc: "A modern e-commerce platform built with Nuxt 4 and TypeScript. Features product search engine, Supabase, and dynamic store system.",
-        descMob: "A modern e-commerce platform built with Nuxt 4 and TypeScript, featuring a powerful product search engine, category-based filtering, Supabase integration, Pinia state management, optimized images with Nuxt Image, and a clean responsive UI powered by Tailwind CSS."
-      },
-      labAi: {
-        desc: "AI-powered laboratory platform for medical imaging analysis. Features advanced model interpretation and scientific workflows.",
-        descMob: "AI-powered laboratory platform developed for a Canadian company, focused on scientific image processing and life science data analysis. Features advanced medical image interpretation, AI-assisted workflows, custom model integration, efficient state management with React Query, and interactive UI components for research environments."
-      },
-      mywebsite: {
-        desc: "A CV website for Hosein Mazinani, showcasing my skills using Vue.js and Tailwind CSS. The site highlights my experience in a clean design.",
-        descMob: "A CV website for Hosein Mazinani, showcasing my skills using Vue.js and Tailwind CSS. The site highlights my expertise and experience in a clean and modern design."
-      },
-      dashboard: {
-        desc: "Data-rich React dashboard system built for monitoring business stats. Styled with Tailwind CSS and advanced Syncfusion widgets.",
-        descMob: "Data-rich React dashboard built with Syncfusion components and styled with Tailwind CSS."
-      },
-      event: {
-        desc: "Dynamic event list web application built using Next.js and MongoDB. Features real-time server-side data synchronization via SWR.",
-        descMob: "Dynamic event list app built using Next.js, React, MongoDB, and SWR for data management."
-      },
-      clone: {
-        desc: "YouTube clone app built in React with Material UI framework. Integrated with third-party APIs using Axios for video stream feed.",
-        descMob: "YouTube clone app built in React with MUI for a sleek UI and Axios for data management."
-      },
-      octopus: {
-        desc: "Official landing page for Octopus Company to introduce modules. Showcases enterprise solutions with fully interactive preview panels.",
-        descMob: "Octopus Company website to introduce the company and the modules they offer."
-      },
-      yekmovie: {
-        desc: "A media streaming and entertainment platform for movie downloads. Designed with full Persian language localization and search system.",
-        descMob: "A Persian site for downloading the latest movies and series."
-      }
+      syntelos: "Teams define and reorder task statuses across five project views. I built live collaboration, workspace permissions, a Telegram integration and an AI copilot for task management.",
+      snapcyte: "I’m developing a microscopy image viewer. Researchers can organize experiments, inspect segmentation masks and compare cell counts across selected regions.",
+      clone: "A video browser with dynamic routes for each video. Axios loads content from REST APIs into a Material UI interface.",
+      history: "Presenters scan a QR code to pair a phone with a Persian research display, then control it in real time using MQTT and PeerJS.",
+      mazinshop: "A Persian storefront built with Nuxt 4. I connected product search and category filters to Supabase and used Pinia to share state across views.",
+      botoffice: "I’m building a Windows app where an AI project manager delegates tasks to a team of agents. A live 3D office shows who is working on each task."
     }
   },
   contact: {
     title: "Contact",
     sysTitle: "SECURE_COMMLINK // CONTACT",
-    desc1: "Ready to bring your ideas to life? Let's discuss how I can help make your project a success. Reach out to me and let's",
-    desc2: " get started!",
+    desc1: "Have a role or a project in mind?",
+    desc2: " Send me a message.",
     name: "Name",
     email: "Email",
-    phone: "phone",
+    phone: "Phone",
     message: "Message",
     send: "Send Message",
     sysSend: "TRANSMIT_DATA",
@@ -103,8 +105,8 @@ export default {
     empty: "Thanks for your empty message"
   },
   footer: {
-    copyright: "@2025 Hosein Mazinani All Rights Reserved.",
-    sysCopyright: "[END_OF_LINE] // © 2025 HOSEIN_MAZINANI"
+    copyright: "© {year} Hosein Mazinani. All rights reserved.",
+    sysCopyright: "[END_OF_LINE] // © {year} HOSEIN_MAZINANI"
   },
   fairy: {
     about: "Psst! ✨ You found me! CLICK on me to set me free, then keep scrolling down... I have an intriguing secret waiting for you below!",

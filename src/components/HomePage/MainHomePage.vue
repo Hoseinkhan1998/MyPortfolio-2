@@ -5,6 +5,7 @@ import { useI18n } from "vue-i18n";
 import TopSection from "./TopSection.vue";
 import Header from "./Header.vue";
 import AboutMe from "./AboutMe.vue";
+import Experience from "../Experience.vue";
 import Skills from "./Skills.vue";
 import Projects from "./Projects.vue";
 import ContactMe from "./ContactMe.vue";
@@ -223,12 +224,11 @@ const handleContactFairyClick = () => {
 };
 
 function handleDisplay(targetId) {
-  console.log("Target ID:", targetId);
   const el = document.getElementById(targetId);
   if (el) {
     setTimeout(() => {
       const top = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: top - 300, behavior: "smooth" });
+      window.scrollTo({ top: top - 110, behavior: "smooth" });
     }, 300);
   } else {
     console.error("Element not found for ID:", targetId);
@@ -245,7 +245,7 @@ const scrollToTop = () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
-const sectionIds = ["aboutMe", "skills", "projects", "contact", "aboutMeMob", "skillsMob", "projectsMob", "contactMob"];
+const sectionIds = ["aboutMe", "experience", "skills", "projects", "contact", "aboutMeMob", "skillsMob", "projectsMob", "contactMob"];
 const handleScroll = () => {
   const playtableElement = document.querySelector(".playtable");
   if (playtableElement) {
@@ -471,12 +471,12 @@ onUnmounted(() => {
       activeTheme ? 'bg-black/90 text-white' : 'bg-neutral-200 text-neutral-900 dark:text-neutral-100 dark:bg-black',
     ]">
     <div class="col-span-full z-20 sticky top-0 lg:block hidden">
-      <div class="bg-[#00000050] text-white px-5 py-4 backdrop-blur-sm">
+      <div class="bg-black/65 text-white px-5 py-4 backdrop-blur-sm">
         <Header :currentSection="currentSection" :activeTheme="activeTheme" :frequencyBars="frequencyBars" @handleDisplay="handleDisplay" />
       </div>
     </div>
     <div class="col-span-full z-20 sticky top-0 lg:hidden block">
-      <div class="text-white px-5 py-4">
+      <div class="bg-neutral-100/95 dark:bg-neutral-900/95 text-white px-5 py-4">
         <HeaderMob :currentSection="currentSection" @handleDisplay="handleDisplay" />
       </div>
     </div>
@@ -541,6 +541,7 @@ onUnmounted(() => {
       <AboutMeMob :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
 
+    <Experience />
     <div class="col-span-full lg:block hidden mb-28" id="skills">
       <div class="col-span-full flex justify-center">
         <div
@@ -605,10 +606,10 @@ onUnmounted(() => {
           {{ activeTheme ? t('projects.sysTitle') : t('projects.title') }}
         </div>
       </div>
-      <Projects :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
+      <Projects :activeTheme="activeTheme" :glowIntensity="glowIntensity" />
     </div>
     <div class="col-span-full lg:hidden block mb-28" id="projectsMob">
-      <ProjectsMob :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
+      <ProjectsMob :activeTheme="activeTheme" :glowIntensity="glowIntensity" />
     </div>
     <div class="col-span-full lg:block hidden mb-28" id="contact">
       <div class="col-span-full flex justify-center">
@@ -662,7 +663,7 @@ onUnmounted(() => {
     <div class="col-span-full lg:hidden block mb-28" id="contactMob">
       <ContactMeMob @handleDisplay="handleDisplay" />
     </div>
-    <div class="col-span-full" id="contact">
+    <div class="col-span-full">
       <Footer :currentSection="currentSection" :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
   </div>

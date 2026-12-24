@@ -1,4 +1,5 @@
 <script setup>
+import SkillGroups from "../SkillGroups.vue";
 import { ref, onMounted, onUnmounted } from "vue";
 import { isDark } from "../../composables/useTheme";
 import Divider from "../Divider.vue";
@@ -137,7 +138,7 @@ onUnmounted(() => {
             </g>
           </svg>
 
-          <p class="text-sm">Vue</p>
+          <p class="text-sm">Vue.js</p>
         </div>
         <!-- java script -->
         <div
@@ -154,7 +155,7 @@ onUnmounted(() => {
               fill="black" />
           </svg>
 
-          <p class="text-sm">JAVASCRIPT</p>
+          <p class="text-sm">JavaScript</p>
         </div>
         <!-- REACT -->
         <div
@@ -176,7 +177,7 @@ onUnmounted(() => {
               fill="#53C1DE" />
           </svg>
 
-          <p class="text-sm">REACT</p>
+          <p class="text-sm">React</p>
         </div>
         <!-- GIT -->
         <div
@@ -198,7 +199,7 @@ onUnmounted(() => {
             </defs>
           </svg>
 
-          <p class="text-sm">GIT</p>
+          <p class="text-sm">Git</p>
         </div>
         <!-- Next.js -->
         <div
@@ -249,7 +250,7 @@ onUnmounted(() => {
             </defs>
           </svg>
 
-          <p class="text-sm">FIGMA</p>
+          <p class="text-sm">Figma</p>
         </div>
         <!-- Tailwind Css -->
         <div
@@ -271,7 +272,7 @@ onUnmounted(() => {
             </g>
           </svg>
 
-          <p class="text-sm">Tailwind Css</p>
+          <p class="text-sm">Tailwind CSS</p>
         </div>
         <!-- Vuetify -->
         <div
@@ -314,7 +315,7 @@ onUnmounted(() => {
             </g>
           </svg>
 
-          <p class="text-sm">MUI</p>
+          <p class="text-sm">Material UI</p>
         </div>
         <!-- Swiper -->
         <div
@@ -363,7 +364,7 @@ onUnmounted(() => {
               fill="#2f495e" />
           </svg>
 
-          <p class="text-sm">Nuxt</p>
+          <p class="text-sm">Nuxt.js</p>
         </div>
 
         <!-- Quasar -->
@@ -397,6 +398,7 @@ onUnmounted(() => {
         </div>
       </div>
     </div>
+    <SkillGroups />
     <div
       class="col-span-full flex justify-center mb-10"
       :class="{

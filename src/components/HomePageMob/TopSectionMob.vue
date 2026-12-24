@@ -27,16 +27,16 @@ const { t, locale } = useI18n();
         </div>
       </div>
       <div class="bg-information relative col-span-full h-[50vh] -mt-[50vh] z-10">
-        <div class="bottom-5 absolute flex items-end justify-between w-full px-5">
+        <div class="bottom-5 absolute flex items-end justify-between gap-5 w-full px-5">
           <div :class="['flex flex-col text-neutral-100', locale === 'fa' ? 'text-right items-end' : 'text-left items-start']">
             <p class="font-semibold text-xl">{{ t('topSection.hi') }}</p>
-            <p class="text-3xl font-semibold">{{ t('topSection.name') }}</p>
-            <p class="opacity-75 text-lg">{{ t('topSection.role') }}</p>
+            <p class="text-2xl sm:text-3xl font-semibold">{{ t('topSection.name') }}</p>
+            <p dir="auto" class="opacity-90 text-base leading-7 text-balance">{{ t('topSection.role') }}</p>
           </div>
-          <div class="flex flex-col gap-2">
+          <div class="flex flex-col gap-2 shrink-0">
             <!-- github -->
             <a
-              href="https://github.com/Hoseinkhan1998"
+              href="https://github.com/Hoseinkhan1998" aria-label="GitHub" rel="noopener noreferrer"
               target="_blank"
               class="shadow-lg shadow-neutral-800 cursor-pointer rounded-lg bg-neutral-600 hover:scale-110 transition-all duration-150 hover:bg-neutral-900 p-2">
               <svg class="size-6 fill-neutral-100" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 50 50">
@@ -46,7 +46,7 @@ const { t, locale } = useI18n();
             </a>
             <!-- instagram -->
             <a
-              href="https://www.instagram.com/hoseinma20?igsh=MWNhZm43dzJ4d201ag=="
+              href="https://www.instagram.com/hoseinma20/" aria-label="Instagram" rel="noopener noreferrer"
               target="_blank"
               class="shadow-lg shadow-neutral-800 cursor-pointer rounded-lg bg-neutral-600 hover:scale-110 transition-all duration-150 hover:bg-neutral-900 p-2">
               <svg class="size-6 fill-neutral-100" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="50" height="50" viewBox="0 0 50 50">
@@ -56,7 +56,7 @@ const { t, locale } = useI18n();
             </a>
             <!-- linkdin -->
             <a
-              href="https://www.linkedin.com/in/hosein-mazinani-8565a02b1/"
+              href="https://www.linkedin.com/in/hosein-mazinani/" aria-label="LinkedIn" rel="noopener noreferrer"
               target="_blank"
               class="shadow-lg shadow-neutral-800 cursor-pointer rounded-lg bg-neutral-600 hover:scale-110 transition-all duration-150 hover:bg-neutral-900 p-2">
               <svg class="size-6 fill-neutral-100" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="50" height="50" viewBox="0 0 50 50">

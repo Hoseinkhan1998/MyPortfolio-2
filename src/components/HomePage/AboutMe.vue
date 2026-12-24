@@ -145,7 +145,7 @@ onUnmounted(() => {
             visible: sectionVisibility[0],
             'font-mono text-cyan-400/90 drop-shadow-[0_0_5px_rgba(6,182,212,0.5)]': activeTheme,
           }">
-          <p v-html="t('aboutMe.bio')"></p>
+          <p style="white-space: pre-line">{{ t('aboutMe.bio') }}</p>
           <!-- explore -->
           <div ref="exploreTrigger" class="flex justify-center mt-20">
             <div

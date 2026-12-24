@@ -113,6 +113,15 @@ onUnmounted(() => {
               </button>
               <button
                 @click="
+                  handleDisplay('experience');
+                  toggleMenu();
+                "
+                :class="['rounded-xl w-36', props.currentSection === 'experience' ? 'bg-neutral-100 text-neutral-900' : '']"
+                class="block w-full text-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-neutral-700">
+                {{ t('header.experience') }}
+              </button>
+              <button
+                @click="
                   handleDisplay('skillsMob');
                   toggleMenu();
                 "

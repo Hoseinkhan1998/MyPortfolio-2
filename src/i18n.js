@@ -30,7 +30,4 @@ export const setDocumentDirection = (locale) => {
   document.documentElement.lang = locale;
 };
 
-// Initialize direction based on current locale
-setDocumentDirection(i18n.global.locale.value);
-
 export default i18n;

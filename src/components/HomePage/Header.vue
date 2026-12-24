@@ -63,7 +63,7 @@ const toggleLanguage = () => {
     </div>
 
     <div class="col-span-6 relative z-10">
-      <div class="flex items-center justify-end md:justify-center mt-2 text-lg">
+      <div :dir="locale === 'fa' ? 'rtl' : 'ltr'" class="flex items-center justify-center mt-2 text-base xl:text-lg">
         <button
           @click="handleDisplay('aboutMe')"
           :class="[
@@ -71,6 +71,14 @@ const toggleLanguage = () => {
             props.currentSection === 'aboutMe' ? (activeTheme ? 'bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.6)]' : 'bg-neutral-100 text-neutral-900') : '',
           ]">
           {{ t("header.aboutMe") }}
+        </button>
+        <button
+          @click="handleDisplay('experience')"
+          :class="[
+            'rounded-xl w-36 transition-all duration-300',
+            props.currentSection === 'experience' ? (activeTheme ? 'bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.6)]' : 'bg-neutral-100 text-neutral-900') : '',
+          ]">
+          {{ t("header.experience") }}
         </button>
         <button
           @click="handleDisplay('skills')"

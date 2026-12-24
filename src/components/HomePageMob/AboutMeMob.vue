@@ -91,7 +91,7 @@ onUnmounted(() => {
             visible: sectionVisibility[0],
             'font-mono text-cyan-400/90 drop-shadow-[0_0_5px_rgba(6,182,212,0.5)]': activeTheme,
           }">
-          <p class="leading-relaxed text-sm sm:text-base text-neutral-800 dark:text-neutral-200" v-html="t('aboutMe.bio')"></p>
+          <p class="leading-relaxed text-sm sm:text-base text-neutral-800 dark:text-neutral-200" style="white-space: pre-line">{{ t('aboutMe.bio') }}</p>
           
           <!-- Explore Button -->
           <div class="flex justify-center mt-12 mb-6">

@@ -5,12 +5,14 @@ import { useI18n } from 'vue-i18n';
 import { setDocumentDirection } from './i18n.js';
 
 const showSplashCursor = ref(false);
-const { locale } = useI18n();
+const { locale, t } = useI18n();
 
 watch(locale, (newLocale) => {
   setDocumentDirection(newLocale);
+  document.title = t('topSection.name') + ' | ' + t('topSection.role');
+  document.querySelector('meta[name=description]')?.setAttribute('content', t('aboutMe.bio').split('\n')[0]);
   localStorage.setItem('user-locale', newLocale);
-});
+}, { immediate: true });
 
 const handleKeyDown = (e) => {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.code === "KeyF" || e.key === "F" || e.key === "f")) {

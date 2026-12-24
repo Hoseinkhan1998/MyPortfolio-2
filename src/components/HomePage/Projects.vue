@@ -1,14 +1,9 @@
 <script setup>
+import RepositoriesLink from "../RepositoriesLink.vue";
+import { projects } from "../../projects";
+import ProjectContent from "../ProjectContent.vue";
 import { ref, onMounted, onUnmounted } from "vue";
-import { isDark } from "../../composables/useTheme";
 import Divider from "../Divider.vue";
-import { useI18n } from "vue-i18n";
-
-const emit = defineEmits(["handleDisplay"]);
-
-function handleDisplay(item) {
-  emit("handleDisplay", item);
-}
 
 const props = defineProps({
   activeTheme: String,
@@ -22,8 +17,6 @@ const getThemeColor = () => {
   return "255, 255, 255";
 };
 
-const { t } = useI18n();
-
 const handleScroll = () => {
   const cards = document.querySelectorAll(".project-card");
 
@@ -36,7 +29,6 @@ const handleScroll = () => {
   });
 };
 
-// بقیه بدون تغییر
 onMounted(() => {
   window.addEventListener("scroll", handleScroll);
   handleScroll(); // بررسی اولیه
@@ -46,74 +38,11 @@ onUnmounted(() => {
   window.removeEventListener("scroll", handleScroll);
 });
 
-const projects = [
-  {
-    skills: ["Next.js 16", "TypeScript", "Supabase RLS", "Tailwind 4", "AI Copilot", "dnd-kit", "Real-time"],
-    img: "nexora.webp",
-    link: "https://nexora-kappa-wheat.vercel.app/",
-    descriptionKey: "nexora",
-  },
-  {
-    skills: ["React", "TypeScript", "AI Analysis", "React Query", "Supabase", "Framer Motion", "Zod", "Medical Imaging"],
-    img: "lab-ai.webp",
-    link: "https://app.snapcyte.com",
-    descriptionKey: "labAi",
-  },
-  {
-    skills: ["Nuxt 4", "TypeScript", "Supabase", "Pinia", "Nuxt Image", "Tailwind 4"],
-    img: "mazzinshop.webp",
-    link: "https://mazzinshop.ir",
-    descriptionKey: "mazzinshop",
-  },
-  {
-    skills: ["vue", "daisyui", "vuetify", "Tailwind", "Swiper"],
-    img: "mywebsite.webp",
-    link: "https://www.hoseinmazinani.ir",
-    descriptionKey: "mywebsite",
-  },
-  {
-    skills: ["React", "MUI", "Axios", "Emotion"],
-    img: "clone.webp",
-    link: "https://youtube-clone-xi-five.vercel.app/",
-    descriptionKey: "clone",
-  },
-  {
-    skills: ["vue", "daisyui", "vuetify", "Tailwind", "Swiper"],
-    img: "yekmovie.webp",
-    link: "https://yek-movie-hosein-khan.vercel.app/",
-    descriptionKey: "yekmovie",
-  },
-  {
-    skills: ["vue", "daisyui", "vuetify", "Tailwind", "Swiper"],
-    img: "octopus.webp",
-    link: "https://octopus-website-ten.vercel.app/",
-    descriptionKey: "octopus",
-  },
-  {
-    skills: ["React", "Tailwind", "Syncfusion", "Eslint"],
-    img: "dashboard.webp",
-    link: "https://dashboard-five-flax.vercel.app/",
-    descriptionKey: "dashboard",
-  },
-];
-
 const sectionVisibility = ref(projects.map(() => false));
 </script>
 
 <template>
   <div class="grid grid-cols-12">
-    <!-- <div class="col-span-full flex justify-center">
-      <div
-        :class="[
-          'uppercase px-16 py-3 text-xl font-semibold transition-all duration-500',
-          activeTheme
-            ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-            : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
-        ]">
-        {{ activeTheme ? t('projects.sysTitle') : t('projects.title') }}
-      </div>
-    </div> -->
-    <!-- skils -->
     <div
       class="col-span-full mt-20 flex justify-center"
       :class="{ 'nightclub-mode': activeTheme }"
@@ -121,8 +50,8 @@ const sectionVisibility = ref(projects.map(() => false));
       <div class="container relative z-10">
         <div
           v-for="(project, index) in projects"
-          :key="index"
-          class="project-card w-full rounded-[10px] bg-neutral-300 shadow-lg shadow-neutral-400 dark:shadow-neutral-800 dark:bg-neutral-800 relative overflow-hidden"
+          :key="project.id"
+          class="project-card flex flex-col w-full rounded-[10px] bg-neutral-300 shadow-lg shadow-neutral-400 dark:shadow-neutral-800 dark:bg-neutral-800 relative overflow-hidden"
           :class="[
             index % 2 === 0 ? 'project-card-right' : 'project-card-left',
             sectionVisibility[index] ? 'project-card-visible' : '',
@@ -130,34 +59,11 @@ const sectionVisibility = ref(projects.map(() => false));
           ]">
           <div v-if="activeTheme" class="scanlines pointer-events-none"></div>
 
-          <div class="skill1" :style="{ backgroundImage: `url(/images/${project.img})` }">
-            <div class="content w-full flex flex-col px-6">
-              <div class="flex flex-wrap justify-center gap-2" style="padding: 15% 12%; height: 150px">
-                <div
-                  v-for="(skill, skillIndex) in project.skills"
-                  :key="skillIndex"
-                  class="skill-tag flex justify-center items-center font-extralight text-white px-4 bg-transparent rounded-lg"
-                  style="border: solid 1px white; height: 23px">
-                  {{ skill }}
-                </div>
-              </div>
-              <div class="w-3/12 lg:w-3/12">
-                <a
-                  :href="project.link"
-                  target="_blank"
-                  class="visit-btn flex text-white font-semibold py-1 justify-center items-center rounded-lg mb-6 -mt-3"
-                  style="background-color: rgba(5, 5, 5, 0.5); border: solid 2px white">
-                  {{ t("projects.visit") }}
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="text-[14px] mt-2 pl-3 font-medium pb-2 pr-3 relative z-10">
-            <p class="project-desc">{{ t("projects.items." + project.descriptionKey + ".desc") }}</p>
-          </div>
+          <ProjectContent :project="project" />
         </div>
       </div>
     </div>
+    <RepositoriesLink />
     <div
       class="col-span-full flex justify-center mb-10"
       :class="{
@@ -197,6 +103,7 @@ const sectionVisibility = ref(projects.map(() => false));
   gap: 40px;
 }
 
+
 @media only screen and (max-width: 800px) {
   .container {
     display: flex;
@@ -214,51 +121,11 @@ const sectionVisibility = ref(projects.map(() => false));
 }
 
 @media only screen and (max-width: 1024px) and (min-width: 800px) {
-  .container {
+    .container {
     display: flex;
     padding: 0 10%;
     flex-direction: column;
   }
-}
-
-.skill-container {
-  width: 100%;
-  /* box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px; */
-  border-radius: 10px;
-  /* background-color: rgba(29, 29, 29, 0.164); */
-}
-
-.skill1 {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 200px;
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
-  color: rgb(0, 0, 0);
-  border-radius: 10px 10px 0px 0px;
-  transition: box-shadow 0.5s;
-}
-
-.skill1:hover {
-  box-shadow: inset 0 500px rgba(5, 5, 5, 0.75);
-}
-.project-desc {
-  height: 48px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.content {
-  opacity: 0;
-}
-
-.content:hover {
-  opacity: 1;
-  transition: opacity 2s;
 }
 
 /* ========================================= */
@@ -271,15 +138,6 @@ const sectionVisibility = ref(projects.map(() => false));
   border: none !important;
 }
 
-.nightclub-mode .skill1 {
-  filter: sepia(0.3) hue-rotate(calc(var(--glow-intensity) * 90deg)) contrast(calc(1 + var(--glow-intensity) * 0.8));
-  transition: box-shadow 0.5s ease-in-out !important;
-}
-
-.nightclub-mode .skill1:hover {
-  box-shadow: inset 0 500px rgba(5, 5, 5, 0.85) !important;
-}
-
 .nightclub-mode .scanlines {
   position: absolute;
   inset: 0;
@@ -289,33 +147,6 @@ const sectionVisibility = ref(projects.map(() => false));
     3px 100%;
   z-index: 5;
   opacity: calc(0.2 + var(--glow-intensity) * 0.6);
-}
-
-.nightclub-mode .project-desc {
-  color: #d4d4d4;
-  font-family: monospace;
-}
-
-.nightclub-mode .skill-tag {
-  border-color: rgba(var(--theme-rgb), 0.6) !important;
-  color: rgb(var(--theme-rgb)) !important;
-  background-color: rgba(var(--theme-rgb), 0.08) !important;
-  font-family: monospace;
-  font-weight: bold;
-}
-
-.nightclub-mode .visit-btn {
-  border-color: rgb(var(--theme-rgb)) !important;
-  color: #fff !important;
-  background-color: rgba(var(--theme-rgb), 0.3) !important;
-  font-family: monospace;
-  letter-spacing: 2px;
-}
-
-.nightclub-mode .visit-btn:hover {
-  background-color: rgb(var(--theme-rgb)) !important;
-  color: #000 !important;
-  box-shadow: 0 0 20px rgb(var(--theme-rgb));
 }
 
 @property --border-angle {
