@@ -6,7 +6,6 @@ import { DOCK_ID, TRACK_TITLES, TRACKS, useSideB } from "../composables/useSideB
 import { prefersReducedMotion } from "../composables/useMotion";
 
 const props = defineProps({
-  glowIntensity: { type: Number, default: 0 },
   modalOpen: Boolean,
 });
 const emit = defineEmits(["open", "play", "stop", "goto"]);
@@ -20,17 +19,15 @@ const HIDE_AFTER = 9000;
 const ready = ref(false);
 const bubble = ref(null); // "hint" | "progress" | "unlocked"
 const record = ref(null);
+const isHeroOn = ref(false); // below 1024px, while the hero is on screen
+const isTeaserOn = computed(() => isHeroOn.value && !hintSeen.value && !found.value.length && !props.modalOpen && !activeTheme.value);
 
 const counts = computed(() => ({ n: n(found.value.length), total: n(TRACKS.length) }));
 const label = computed(() => (activeTheme.value ? t("sideB.stopLabel") : t("sideB.open", counts.value)));
-const glow = computed(() =>
-  activeTheme.value
-    ? { transform: `scale(${1 + props.glowIntensity * 0.05})`, boxShadow: `0 0 ${8 + props.glowIntensity * 22}px rgb(34 211 238 / ${0.25 + props.glowIntensity * 0.35})` }
-    : {},
-);
 
 let showTimer;
 let hideTimer;
+let heroObserver;
 
 const hold = () => clearTimeout(hideTimer);
 const release = () => {
@@ -55,17 +52,35 @@ const act = (event, ...args) => {
   emit(event, ...args);
 };
 
+const showHint = () => {
+  if (props.modalOpen || activeTheme.value) return;
+  heroObserver?.disconnect();
+  if (hintSeen.value || found.value.length) return;
+  open("hint");
+  markHintSeen();
+};
+
 onMounted(() => {
   showTimer = setTimeout(() => {
     ready.value = true;
-    if (hintSeen.value || found.value.length || props.modalOpen || activeTheme.value) return;
-    open("hint");
-    markHintSeen();
+    if (hintSeen.value) return;
+    const hero = document.querySelector("[data-hero]");
+    if (!hero) return showHint();
+    // Phones and tablets: the bubble would cover the hero, so it waits until the hero has gone
+    heroObserver = new IntersectionObserver(
+      ([entry]) => {
+        isHeroOn.value = entry.isIntersecting;
+        if (!entry.isIntersecting) showHint();
+      },
+      { rootMargin: "-80px 0px 0px" },
+    );
+    heroObserver.observe(hero);
   }, SHOW_AFTER);
 });
 
 onUnmounted(() => {
   clearTimeout(showTimer);
+  heroObserver?.disconnect();
   hold();
 });
 
@@ -115,10 +130,12 @@ watch([() => props.modalOpen, activeTheme], ([modalOpen, theme]) => {
 
     <Transition name="dock">
       <button v-if="ready || activeTheme" :id="DOCK_ID" type="button" class="dock-button" :aria-label="label" @click="act(activeTheme ? 'stop' : 'open')">
-        <span ref="record" class="block rounded-full" :style="glow">
+        <span ref="record" v-beat class="block rounded-full" :class="{ 'club-pulse dock-glow': activeTheme }">
           <SideBRecord :found="found" :spinning="Boolean(activeTheme)" />
         </span>
-        <span v-if="activeTheme" class="dock-stop" aria-hidden="true">{{ t('sideB.stop') }}</span>
+        <Transition name="bubble">
+          <span v-if="activeTheme || isTeaserOn" class="dock-pill" aria-hidden="true">{{ t(activeTheme ? 'sideB.stop' : 'sideB.teaser') }}</span>
+        </Transition>
       </button>
     </Transition>
   </div>
@@ -142,7 +159,11 @@ watch([() => props.modalOpen, activeTheme], ([modalOpen, theme]) => {
   transition: scale 0.25s ease-out;
 }
 
-.dock-stop {
+.dock-glow {
+  --pulse-shadow: 0 0 26px 2px rgb(34 211 238 / 0.65);
+}
+
+.dock-pill {
   position: absolute;
   top: 50%;
   right: calc(100% + 8px);
@@ -154,6 +175,13 @@ watch([() => props.modalOpen, activeTheme], ([modalOpen, theme]) => {
   line-height: 20px;
   white-space: nowrap;
   translate: 0 -50%;
+}
+
+/* A taller target for thumbs */
+.dock-pill::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
 }
 
 .bubble {

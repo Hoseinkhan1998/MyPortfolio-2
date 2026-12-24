@@ -17,7 +17,6 @@ function handleDisplay(item) {
 const props = defineProps({
   isMobile: Boolean,
   activeTheme: String,
-  glowIntensity: Number,
 });
 
 const aboutSection = ref(null);
@@ -102,26 +101,12 @@ onUnmounted(() => {
           :mouse-influence="0.2"
           :hover-scale="1.2"
           :parallax="0.05"
-          :audio-intensity="glowIntensity || 0"
           follow-mouse
           click-burst />
       </div>
     </div>
 
     <div class="relative z-10 grid grid-cols-12">
-    <!-- <div class="col-span-full">
-      <div class="flex justify-center">
-        <div
-          :class="[
-            'uppercase py-3 px-16 text-xl font-semibold transition-all duration-500',
-            activeTheme
-              ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-              : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
-          ]">
-          {{ activeTheme ? t('aboutMe.sysTitle') : t('aboutMe.title') }}
-        </div>
-      </div>
-    </div> -->
     <div class="col-span-full mt-10 mb-20">
       <div class="flex justify-center">
         <div
@@ -133,12 +118,11 @@ onUnmounted(() => {
           <p style="white-space: pre-line">{{ t('aboutMe.bio') }}</p>
           <!-- explore -->
           <div ref="exploreTrigger" class="flex justify-center mt-20">
-            <div
+            <div v-beat
               :class="[
                 'font-semibold px-10 uppercase h-10 text-center flex items-center transition-all duration-300',
-                activeTheme ? 'border-x-2 border-purple-500 font-mono text-purple-400' : 'border-x-[4px] border-neutral-900 dark:border-neutral-100 border-solid',
-              ]"
-              :style="activeTheme ? { boxShadow: `0 0 ${10 + glowIntensity * 30}px rgba(168,85,247, ${0.3 + glowIntensity * 0.7})` } : {}">
+                activeTheme ? 'club-pulse border-x-2 border-violet-500 font-mono text-violet-300' : 'border-x-[4px] border-neutral-900 dark:border-neutral-100 border-solid',
+              ]">
               {{ activeTheme ? t('aboutMe.sysExplore') : t('aboutMe.explore') }}
             </div>
           </div>
@@ -151,10 +135,10 @@ onUnmounted(() => {
         <!-- Front-End Architecture -->
         <div class="col-span-3"></div>
         <div class="col-span-4 mt-10 mb-20 animate-section" :class="{ visible: sectionVisibility[1] }">
-          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
+          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" animated>
           <div class="flex flex-col items-start">
             <div class="flex items-center gap-2">
-              <svg
+              <svg v-beat
                 xmlns="http://www.w3.org/2000/svg"
                 xmlns:xlink="http://www.w3.org/1999/xlink"
                 fill="currentColor"
@@ -162,8 +146,7 @@ onUnmounted(() => {
                 width="60px"
                 version="1.1"
                 class="fill-current"
-                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
-                :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}"
+                :class="['transition-all duration-75', activeTheme ? 'club-icon text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                 id="Layer_1"
                 viewBox="0 0 295.239 295.239"
                 xml:space="preserve">
@@ -212,13 +195,12 @@ onUnmounted(() => {
         <!-- Pixel-Perfect UI Development -->
         <div class="col-span-6"></div>
         <div class="col-span-4 mt-10 animate-section" :class="{ visible: sectionVisibility[2] }">
-          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
+          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" animated>
           <div class="flex flex-col items-start">
             <div class="flex items-center gap-2">
-              <svg
+              <svg v-beat
                 class="size-12"
-                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
-                :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}"
+                :class="['transition-all duration-75', activeTheme ? 'club-icon text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                 xmlns="http://www.w3.org/2000/svg"
                 version="1.0"
                 width="512.000000pt"
@@ -246,13 +228,12 @@ onUnmounted(() => {
         <div class="col-span-3"></div>
         <!-- Modern JavaScript Ecosystem -->
         <div class="col-span-4 mt-28 animate-section" :class="{ visible: sectionVisibility[3] }">
-          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
+          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" animated>
           <div class="flex flex-col items-start">
             <div class="flex items-center gap-2">
-              <svg
+              <svg v-beat
                 class="size-12 fill-current"
-                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
-                :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}"
+                :class="['transition-all duration-75', activeTheme ? 'club-icon text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                 xmlns="http://www.w3.org/2000/svg"
                 x="0px"
                 y="0px"
@@ -278,13 +259,12 @@ onUnmounted(() => {
         <div class="col-span-6"></div>
         <!-- Tailwind & Design Systems -->
         <div class="col-span-4 mt-28 animate-section" :class="{ visible: sectionVisibility[4] }">
-          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
+          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" animated>
           <div class="flex flex-col items-start">
             <div class="flex items-center gap-2">
-              <svg
+              <svg v-beat
                 class="fill-current"
-                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
-                :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}"
+                :class="['transition-all duration-75', activeTheme ? 'club-icon text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="currentColor"
                 width="60"
@@ -311,18 +291,17 @@ onUnmounted(() => {
         <div class="col-span-3"></div>
         <!-- Problem Solving & Debugging -->
         <div class="col-span-4 mt-28 animate-section" :class="{ visible: sectionVisibility[5] }">
-          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
+          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" animated>
           <div class="flex flex-col items-start">
             <div class="flex items-center gap-2">
-              <svg
+              <svg v-beat
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke-width="1.5"
                 stroke="currentColor"
                 class="size-12"
-                :class="['transition-all duration-75', activeTheme ? 'text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
-                :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}">
+                :class="['transition-all duration-75', activeTheme ? 'club-icon text-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']">
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
@@ -343,14 +322,13 @@ onUnmounted(() => {
         <div class="col-span-6"></div>
         <!-- AI-Driven Solutions -->
         <div ref="lastCard" class="col-span-4 mt-28 animate-section" :class="{ visible: sectionVisibility[6] }">
-          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" :glow-intensity="0.8 + (glowIntensity || 0)" animated>
+          <BorderGlow :enabled="Boolean(activeTheme)" class-name="p-6" animated>
           <div :class="[activeTheme ? 'mt-10 mb-6' : 'mt-10 mb-20']">
             <div class="flex flex-col items-start">
               <div class="flex items-center gap-2">
-                <svg
+                <svg v-beat
                   class="size-12"
-                  :class="['transition-all duration-75', activeTheme ? 'text-cyan-400 fill-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
-                  :style="activeTheme ? { opacity: 0.2 + glowIntensity * 0.8, filter: `drop-shadow(0 0 ${glowIntensity * 15}px #06b6d4)` } : {}"
+                  :class="['transition-all duration-75', activeTheme ? 'club-icon text-cyan-400 fill-cyan-400' : 'fill-current opacity-40 dark:opacity-50 text-neutral-950 dark:text-neutral-100']"
                   xmlns="http://www.w3.org/2000/svg"
                   x="0px"
                   y="0px"

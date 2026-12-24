@@ -18,12 +18,14 @@ const isClub = computed(() => Boolean(activeTheme.value && props.sysTitle));
   <div class="col-span-full flex justify-center">
     <div class="relative">
       <h2
+        v-beat
         :id="headingId"
+        :dir="isClub ? 'ltr' : undefined"
         :class="[
-          'uppercase px-8 sm:px-14 lg:px-16 py-3 text-xl font-semibold transition-all duration-500',
+          'uppercase py-3 font-semibold',
           isClub
-            ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-            : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
+            ? 'club-title club-pulse px-4 sm:px-6 md:px-14 lg:px-16 text-[13px] sm:text-[15px] md:text-xl tracking-wide md:tracking-widest whitespace-nowrap'
+            : 'px-8 sm:px-14 lg:px-16 text-xl transition-all duration-500 border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
         ]">
         {{ isClub ? sysTitle : title }}
       </h2>

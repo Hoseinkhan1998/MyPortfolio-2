@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { isDark } from "../../composables/useTheme";
 import Divider from "../Divider.vue";
 import SectionTitle from "../SectionTitle.vue";
+import { useSideB } from "../../composables/useSideB";
 import { useI18n } from "vue-i18n";
 
 const emit = defineEmits(["handleDisplay"]);
@@ -14,6 +15,7 @@ function handleDisplay(item) {
 const props = defineProps({});
 
 const { t, locale } = useI18n();
+const { activeTheme } = useSideB();
 // انیمیشن بر اساس IntersectionObserver
 const sectionVisibility = ref([false, false, false, false, false, false]);
 const sectionRefs = ref([]); // ذخیرهٔ رفرنس هر المان
@@ -93,24 +95,27 @@ const handlePhoneInput = (e) => {
 
 <template>
   <div class="grid grid-cols-12 px-6">
-    <SectionTitle track="contact" :title="t('contact.title')" />
+    <SectionTitle track="contact" :title="t('contact.title')" :sys-title="t('contact.sysTitle')" />
     <!-- skils -->
     <div :ref="(el) => (sectionRefs[0] = el)" class="col-span-full flex mt-20 justify-center animate-section" :class="{ visible: sectionVisibility[0] }">
-      <p class=" col-span-full text-center">
+      <p class="col-span-full text-center" :class="{ 'font-mono text-cyan-400/90 drop-shadow-[0_0_8px_rgba(6,182,212,0.6)]': activeTheme }">
         {{ t('contact.desc1') }}
-        <span class="text-lg font-semibold">{{ t('contact.desc2') }}</span>
+        <span :class="activeTheme ? 'text-white font-bold' : 'text-lg font-semibold'">{{ t('contact.desc2') }}</span>
       </p>
     </div>
     <div :ref="(el) => (sectionRefs[1] = el)" class="col-span-full flex justify-center mb-20 animate-section" :class="{ visible: sectionVisibility[1] }">
       <Divider />
     </div>
-    <div class="col-span-full flex justify-center mb-20">
-      <form @submit.prevent="submitForm" class="flex flex-col w-full max-w-xl gap-10">
+    <div class="relative col-span-full flex justify-center mb-20">
+      <div v-if="activeTheme" v-beat class="absolute inset-0 club-grid pointer-events-none"></div>
+      <form v-beat @submit.prevent="submitForm" class="flex flex-col w-full max-w-xl gap-10" :class="{ 'club-form club-pulse p-5 sm:p-7 rounded-xl': activeTheme }">
         <div :ref="(el) => (sectionRefs[2] = el)" class="animate-section" :class="{ visible: sectionVisibility[2] }">
           <input
             :class="[
-              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
-              locale === 'fa' ? 'border-r-4' : 'border-l-4'
+              'w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
+              activeTheme
+                ? 'terminal-input'
+                : ['border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent', locale === 'fa' ? 'border-r-4' : 'border-l-4'],
             ]"
             :placeholder="t('contact.name')"
             type="text"
@@ -122,8 +127,10 @@ const handlePhoneInput = (e) => {
         <div :ref="(el) => (sectionRefs[3] = el)" class="animate-section" :class="{ visible: sectionVisibility[3] }">
           <input
             :class="[
-              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
-              locale === 'fa' ? 'border-r-4' : 'border-l-4'
+              'w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
+              activeTheme
+                ? 'terminal-input'
+                : ['border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent', locale === 'fa' ? 'border-r-4' : 'border-l-4'],
             ]"
             :placeholder="t('contact.email')"
             type="email"
@@ -136,8 +143,10 @@ const handlePhoneInput = (e) => {
           <input
             @input="handlePhoneInput"
             :class="[
-              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
-              locale === 'fa' ? 'border-r-4' : 'border-l-4'
+              'w-full ps-5 pb-2 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
+              activeTheme
+                ? 'terminal-input'
+                : ['border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent', locale === 'fa' ? 'border-r-4' : 'border-l-4'],
             ]"
             :placeholder="t('contact.phone')"
             type="text"
@@ -148,8 +157,10 @@ const handlePhoneInput = (e) => {
         <div :ref="(el) => (sectionRefs[5] = el)" class="animate-section" :class="{ visible: sectionVisibility[5] }">
           <textarea
             :class="[
-              'border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent w-full ps-5 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
-              locale === 'fa' ? 'border-r-4' : 'border-l-4'
+              'w-full ps-5 placeholder-neutral-700 dark:placeholder-neutral-500 focus:outline-none',
+              activeTheme
+                ? 'terminal-input'
+                : ['border-b-4 border-neutral-900 dark:border-neutral-100 border-solid bg-transparent', locale === 'fa' ? 'border-r-4' : 'border-l-4'],
             ]"
             :placeholder="t('contact.message')"
             name="message"
@@ -159,11 +170,11 @@ const handlePhoneInput = (e) => {
         </div>
         <div class="flex justify-center items-center h-20 flex-col">
           <div class="h-2/3 w-max min-w-[50%]">
-            <button type="submit" role="button" class="button-send w-full whitespace-nowrap !text-neutral-900 dark:!text-neutral-100 !border-neutral-900 dark:!border-neutral-100">{{ t('contact.send') }}</button>
+            <button type="submit" role="button" class="button-send w-full whitespace-nowrap" :class="activeTheme ? 'terminal-btn club-pulse' : '!text-neutral-900 dark:!text-neutral-100 !border-neutral-900 dark:!border-neutral-100'">{{ t(activeTheme ? 'contact.sysSend' : 'contact.send') }}</button>
           </div>
-          <div v-show="showThankYouMessage" class="thank-you-message text-center h-1/3 mt-6 flex items-center justify-center gap-2" :class="{ visible: showThankYouMessage }">
-            <p class="text-sm">{{ thankYouText }}</p>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="size-5 fill-red-600">
+          <div v-show="showThankYouMessage" class="thank-you-message text-center h-1/3 mt-6 flex items-center justify-center gap-2" :class="{ visible: showThankYouMessage, 'terminal-success': activeTheme }">
+            <p class="text-sm">{{ activeTheme ? t('contact.sysThanks') : thankYouText }}</p>
+            <svg v-if="!activeTheme" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="size-5 fill-red-600">
               <path
                 d="m9.653 16.915-.005-.003-.019-.01a20.759 20.759 0 0 1-1.162-.682 22.045 22.045 0 0 1-2.582-1.9C4.045 12.733 2 10.352 2 7.5a4.5 4.5 0 0 1 8-2.828A4.5 4.5 0 0 1 18 7.5c0 2.852-2.044 5.233-3.885 6.82a22.049 22.049 0 0 1-3.744 2.582l-.019.01-.005.003h-.002a.739.739 0 0 1-.69.001l-.002-.001Z" />
             </svg>

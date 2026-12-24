@@ -1,8 +1,8 @@
 <script setup>
-import { ref, watch } from "vue";
 import { isDark } from "../../composables/useTheme";
 import ParticleText from "../ParticleText.vue";
 import { useI18n } from "vue-i18n";
+import { useDjVideo } from "../../composables/useDjVideo";
 
 const emit = defineEmits(["handleDisplay"]);
 
@@ -16,29 +16,7 @@ const props = defineProps({
   showWelcomeAnimation: Boolean,
 });
 
-const djVideoRef = ref(null);
-watch(
-  () => props.showWelcomeAnimation,
-  (newVal) => {
-    if (!newVal && props.activeTheme && djVideoRef.value) {
-      djVideoRef.value.currentTime = 0.5;
-      djVideoRef.value.play().catch(() => {}); // interrupted when the club closes
-    }
-  },
-);
-
-const onDjVideoEnded = () => {
-  if (djVideoRef.value && props.activeTheme) {
-    djVideoRef.value.currentTime = 5;
-    djVideoRef.value.play().catch(() => {}); // interrupted when the club closes
-  }
-};
-
-const onVideoLoaded = () => {
-  if (djVideoRef.value) {
-    djVideoRef.value.currentTime = 0.5;
-  }
-};
+const { djVideo, isDjOn, onDjLoaded, onDjSeeked, onDjEnded, onDjError } = useDjVideo(() => props.showWelcomeAnimation);
 
 const { t, locale } = useI18n();
 </script>
@@ -47,7 +25,8 @@ const { t, locale } = useI18n();
   <div dir="ltr" class="flex w-full h-screen bg-neutral-100 dark:bg-neutral-900">
     <div class="grid w-full grid-cols-12">
       <!-- light mode -->
-      <div class="col-span-full bg-toplight h-[103vh] grid grid-cols-12 text-neutral-900">
+      <div class="col-span-full bg-toplight h-[103vh] grid grid-cols-12"
+        :class="activeTheme ? 'is-club text-neutral-100' : 'text-neutral-900'">
         <div class="col-span-6 flex items-center justify-center">
           <div :class="['flex flex-col mt-10 w-full max-w-[460px]', locale === 'fa' ? 'items-end text-right' : 'items-start text-left']">
             <p class="font-semibold text-xl w-full" :class="locale === 'fa' ? 'text-right' : 'text-left'">{{ t('topSection.hi') }}</p>
@@ -57,8 +36,8 @@ const { t, locale } = useI18n();
                 :text="t('topSection.name')"
                 :particleSize="2.2"
                 :density="3"
-                :color="'#000000'"
-                :highlightColor="'#4b5563'"
+                :color="activeTheme ? '#e0f7ff' : '#000000'"
+                :highlightColor="activeTheme ? '#22d3ee' : '#4b5563'"
                 :scatter="140"
                 :gatherDuration="1500"
                 :stagger="350"
@@ -108,7 +87,7 @@ const { t, locale } = useI18n();
         </div>
         <div class="col-span-6 ps-20 relative">
           <video
-            ref="djVideoRef"
+            ref="djVideo"
             :src="activeTheme ? '/video/hoseindj.mp4' : undefined"
             muted
             playsinline
@@ -121,17 +100,19 @@ const { t, locale } = useI18n();
             data-idm-disabled="true"
             idm-skip="true"
             @contextmenu.prevent
-            @loadedmetadata="onVideoLoaded"
-            @ended="onDjVideoEnded"
+            @loadedmetadata="onDjLoaded"
+            @seeked="onDjSeeked"
+            @ended="onDjEnded"
+            @error="onDjError"
             :class="[
               'h-[85vh] absolute bottom-0 transition-opacity duration-1000 ease-in-out pointer-events-none',
-              activeTheme ? 'opacity-100' : 'opacity-0',
+              isDjOn ? 'opacity-100' : 'opacity-0',
             ]"></video>
 
           <img
             v-if="isDark"
             src="/images/mypic.webp"
-            :class="['h-[85vh] w-auto absolute bottom-0 transition-opacity duration-1000 ease-in-out', activeTheme ? 'opacity-0' : 'opacity-100']"
+            :class="['h-[85vh] w-auto absolute bottom-0 transition-opacity duration-1000 ease-in-out', isDjOn ? 'opacity-0' : 'opacity-100']"
             width="768"
             height="1024"
             fetchpriority="high"
@@ -139,7 +120,7 @@ const { t, locale } = useI18n();
           <img
             v-if="!isDark"
             src="/images/mypicturelight.webp"
-            :class="['h-[85vh] w-auto absolute bottom-0 transition-opacity duration-1000 ease-in-out', activeTheme ? 'opacity-0' : 'opacity-100']"
+            :class="['h-[85vh] w-auto absolute bottom-0 transition-opacity duration-1000 ease-in-out', isDjOn ? 'opacity-0' : 'opacity-100']"
             width="768"
             height="1024"
             fetchpriority="high"
@@ -154,5 +135,9 @@ const { t, locale } = useI18n();
 .bg-toplight {
   background: #e0e0e0;
   background: linear-gradient(105deg, rgba(224, 224, 224, 1) 50%, rgba(0, 0, 0, 1) 50%);
+}
+
+.bg-toplight.is-club {
+  background: linear-gradient(105deg, #0b0d24, #161238 calc(50% - 2px), #22d3ee calc(50% - 1px), #7c3aed calc(50% + 1px), #000 calc(50% + 2px));
 }
 </style>

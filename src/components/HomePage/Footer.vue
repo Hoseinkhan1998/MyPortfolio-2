@@ -12,29 +12,21 @@ function handleDisplay(item) {
 const props = defineProps({
   currentSection: String,
   activeTheme: String,
-  glowIntensity: Number,
 });
 
 const { t, locale } = useI18n();
 const year = computed(() => new Intl.NumberFormat(locale.value, { useGrouping: false }).format(new Date().getFullYear()));
 
-// تابع دریافت رنگ تم
-const getThemeColor = () => {
-  if (props.activeTheme === "techno") return "6, 182, 212"; // Cyan
-  if (props.activeTheme === "viking") return "220, 38, 38"; // Red
-  if (props.activeTheme === "happy") return "236, 72, 153"; // Pink
-  return "255, 255, 255";
-};
 </script>
 
 <template>
   <div
+    v-beat
     :class="[
       'min-h-[150px] py-6 flex flex-col justify-center items-center transition-all duration-1000 relative overflow-hidden',
       activeTheme ? 'bg-black/95 text-white' : 'bg-neutral-900 dark:bg-neutral-200 text-neutral-100 dark:text-neutral-900',
-    ]"
-    :style="activeTheme ? { '--glow-intensity': glowIntensity, '--theme-rgb': getThemeColor() } : {}">
-    <div v-if="activeTheme" class="absolute top-0 left-0 w-full h-[2px] neon-border pointer-events-none"></div>
+    ]">
+    <div v-if="activeTheme" class="absolute top-0 left-0 w-full h-[2px] neon-border club-pulse pointer-events-none"></div>
 
     <div class="flex items-center gap-5 relative z-10">
       <a
@@ -104,39 +96,31 @@ const getThemeColor = () => {
 </template>
 
 <style scoped>
-/* ========================================= */
-/* Nightclub Mode: Neon Footer               */
-/* ========================================= */
-
 .neon-border {
-  background-color: rgb(var(--theme-rgb));
-  box-shadow:
-    0 0 calc(10px + var(--glow-intensity) * 30px) rgba(var(--theme-rgb), 0.8),
-    0 0 calc(20px + var(--glow-intensity) * 50px) rgba(var(--theme-rgb), 0.4);
+  position: absolute;
+  background: linear-gradient(90deg, #22d3ee, #3b82f6, #8b5cf6, #c026d3);
+  --pulse-shadow: 0 0 30px 3px #3b82f6;
 }
 
 .neon-social {
   color: rgb(var(--theme-rgb));
-  /* آیکون‌ها موقعی که بیس می‌زنه پالس می‌زنن و بزرگ میشن */
-  transform: scale(calc(1 + var(--glow-intensity) * 0.2));
-  filter: drop-shadow(0 0 calc(5px + var(--glow-intensity) * 15px) rgba(var(--theme-rgb), 0.8));
-  transition:
-    transform 0.05s ease-out,
-    filter 0.05s ease-out;
+  filter: drop-shadow(0 0 8px rgba(var(--theme-rgb), 0.8));
+  scale: calc(1 + var(--glow-intensity) * 0.2);
+  transition: none;
+  will-change: scale;
 }
 
 .neon-social:hover {
-  transform: scale(1.3) !important;
-  filter: drop-shadow(0 0 20px rgb(var(--theme-rgb))) !important;
+  scale: 1.3;
 }
 
-/* آیکون ایمیل چون خطی هست استایل متفاوتی داره */
 .stroke-neon {
-  stroke: rgb(var(--theme-rgb)) !important;
+  stroke: rgb(var(--theme-rgb));
 }
 
 .neon-text {
+  unicode-bidi: plaintext;
   color: rgba(var(--theme-rgb), 0.9);
-  text-shadow: 0 0 calc(5px + var(--glow-intensity) * 10px) rgba(var(--theme-rgb), 0.7);
+  text-shadow: 0 0 9px rgba(var(--theme-rgb), 0.7);
 }
 </style>

@@ -12,15 +12,7 @@ function handleDisplay(item) {
 
 const props = defineProps({
   activeTheme: String,
-  glowIntensity: Number,
 });
-
-const getThemeColor = () => {
-  if (props.activeTheme === "techno") return "6, 182, 212";
-  if (props.activeTheme === "viking") return "220, 38, 38";
-  if (props.activeTheme === "happy") return "236, 72, 153";
-  return "255, 255, 255";
-};
 
 const { t, locale } = useI18n();
 // انیمیشن بر اساس IntersectionObserver
@@ -102,17 +94,6 @@ const handlePhoneInput = (e) => {
 
 <template>
   <div class="grid grid-cols-12">
-    <!-- <div class="col-span-full flex justify-center">
-      <div
-        :class="[
-          'uppercase px-14 py-3 text-xl font-semibold transition-all duration-500',
-          activeTheme
-            ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-            : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
-        ]">
-        {{ activeTheme ? t('contact.sysTitle') : t('contact.title') }}
-      </div>
-    </div> -->
     <!-- skils -->
     <div :ref="(el) => (sectionRefs[0] = el)" class="col-span-full flex mt-20 justify-center animate-section" :class="{ visible: sectionVisibility[0] }">
       <p
@@ -125,13 +106,13 @@ const handlePhoneInput = (e) => {
       </p>
     </div>
     <div class="col-span-full flex justify-center mb-20 mt-20 relative">
-      <div v-if="activeTheme" class="absolute inset-0 radar-bg pointer-events-none"></div>
+      <div v-if="activeTheme" v-beat class="absolute inset-0 club-grid pointer-events-none"></div>
 
       <form
+        v-beat
         @submit.prevent="submitForm"
         class="flex flex-col w-1/3 gap-10 relative z-10 p-8 rounded-xl transition-all duration-300"
-        :class="{ 'nightclub-mode': activeTheme }"
-        :style="activeTheme ? { '--glow-intensity': glowIntensity, '--theme-rgb': getThemeColor() } : {}">
+        :class="{ 'club-form club-pulse': activeTheme }">
         <div :ref="(el) => (sectionRefs[2] = el)" class="animate-section" :class="{ visible: sectionVisibility[2] }">
           <input
             :class="[
@@ -198,7 +179,7 @@ const handlePhoneInput = (e) => {
               type="submit"
               role="button"
               class="button-send w-full whitespace-nowrap"
-              :class="activeTheme ? 'terminal-btn' : '!text-neutral-900 dark:!text-neutral-100 !border-neutral-900 dark:!border-neutral-100'">
+              :class="activeTheme ? 'terminal-btn club-pulse' : '!text-neutral-900 dark:!text-neutral-100 !border-neutral-900 dark:!border-neutral-100'">
               {{ activeTheme ? t('contact.sysSend') : t('contact.send') }}
             </button>
           </div>
@@ -285,90 +266,8 @@ const handlePhoneInput = (e) => {
     transform 0.5s ease-in;
 }
 
-form:not(.nightclub-mode) .w-full:focus {
+form:not(.club-form) .w-full:focus {
   outline: none !important;
   box-shadow: none !important;
-}
-
-/* ========================================= */
-/* Nightclub Mode: Secure Commlink Terminal  */
-/* ========================================= */
-
-.nightclub-mode {
-  background-color: rgba(10, 10, 10, 0.6);
-  border: 1px solid rgba(var(--theme-rgb), 0.2);
-  box-shadow: 0 0 calc(20px + var(--glow-intensity) * 30px) rgba(var(--theme-rgb), 0.1);
-}
-
-/* پس‌زمینه رادار فرم */
-.radar-bg {
-  background-image: linear-gradient(rgba(var(--theme-rgb), 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--theme-rgb), 0.1) 1px, transparent 1px);
-  background-size: 30px 30px;
-  opacity: calc(0.2 + var(--glow-intensity) * 0.5);
-  mask-image: radial-gradient(circle, black 30%, transparent 70%);
-}
-
-/* استایل فیلدهای فرم (ترمینال) */
-.terminal-input {
-  background-color: rgba(0, 0, 0, 0.5) !important;
-  border: none;
-  border-bottom: 2px solid rgba(var(--theme-rgb), 0.5);
-  border-left: 2px solid rgba(var(--theme-rgb), 0.5);
-  color: rgb(var(--theme-rgb));
-  font-family: monospace;
-  letter-spacing: 1px;
-}
-
-.terminal-input::placeholder {
-  color: rgba(var(--theme-rgb), 0.4);
-  font-family: monospace;
-}
-
-.terminal-input:focus {
-  background-color: rgba(var(--theme-rgb), 0.1) !important;
-  border-color: rgb(var(--theme-rgb));
-  /* تقویت شدید سایه نئونی فیلد هنگام فوکوس با ضریب بالاتر */
-  box-shadow:
-    0 0 calc(15px + var(--glow-intensity) * 35px) rgba(var(--theme-rgb), calc(0.4 + var(--glow-intensity) * 0.6)),
-    0 0 calc(5px + var(--glow-intensity) * 10px) #fff,
-    inset 0 0 calc(10px + var(--glow-intensity) * 20px) rgba(var(--theme-rgb), 0.3);
-  /* یک ترانزیشن فوق‌العاده سریع برای اینکه کوبش بیس بی‌معطلی روی سایه بنشیند */
-  transition: box-shadow 0.05s ease-out;
-}
-
-/* تغییر رنگ پس‌زمینه فیلدهای اتوفیل مرورگر */
-.terminal-input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px rgba(10, 10, 10, 1) inset !important;
-  -webkit-text-fill-color: rgb(var(--theme-rgb)) !important;
-}
-
-/* دکمه Send (ترمینال) */
-.terminal-btn {
-  --color: rgb(var(--theme-rgb));
-  color: var(--color) !important;
-  font-family: monospace;
-  font-weight: bold;
-  letter-spacing: 2px;
-  /* درخشش دکمه با موزیک */
-  box-shadow: 0 0 calc(var(--glow-intensity) * 25px) rgba(var(--theme-rgb), 0.8);
-}
-
-.terminal-btn:hover {
-  background-color: rgba(var(--theme-rgb), 0.2);
-  text-shadow: 0 0 8px rgb(var(--theme-rgb));
-}
-
-.terminal-btn:active {
-  background-color: rgb(var(--theme-rgb));
-  color: #000 !important;
-}
-
-/* پیام موفقیت (گلیچ هکری) */
-.terminal-success {
-  color: #39ff14; /* سبز فسفری */
-  font-family: monospace;
-  font-weight: bold;
-  text-shadow: 0 0 10px rgba(57, 255, 20, 0.8);
-  letter-spacing: 1px;
 }
 </style>

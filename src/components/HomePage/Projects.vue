@@ -4,18 +4,11 @@ import { projects } from "../../projects";
 import ProjectContent from "../ProjectContent.vue";
 import { ref, onMounted, onUnmounted } from "vue";
 import Divider from "../Divider.vue";
+import ClubFrame from "../ClubFrame.vue";
 
 const props = defineProps({
   activeTheme: String,
-  glowIntensity: Number,
 });
-
-const getThemeColor = () => {
-  if (props.activeTheme === "techno") return "6, 182, 212";
-  if (props.activeTheme === "viking") return "220, 38, 38";
-  if (props.activeTheme === "happy") return "236, 72, 153";
-  return "255, 255, 255";
-};
 
 const handleScroll = () => {
   const cards = document.querySelectorAll(".project-card");
@@ -44,9 +37,7 @@ const sectionVisibility = ref(projects.map(() => false));
 <template>
   <div class="grid grid-cols-12">
     <div
-      class="col-span-full mt-20 flex justify-center"
-      :class="{ 'nightclub-mode': activeTheme }"
-      :style="activeTheme ? { '--glow-intensity': glowIntensity, '--theme-rgb': getThemeColor() } : {}">
+      class="col-span-full mt-20 flex justify-center">
       <div class="container relative z-10">
         <div
           v-for="(project, index) in projects"
@@ -55,9 +46,9 @@ const sectionVisibility = ref(projects.map(() => false));
           :class="[
             index % 2 === 0 ? 'project-card-right' : 'project-card-left',
             sectionVisibility[index] ? 'project-card-visible' : '',
-            activeTheme ? 'surface-card-club nightclub-project-border' : '',
+            activeTheme ? 'surface-card-club' : '',
           ]">
-          <div v-if="activeTheme" class="scanlines pointer-events-none"></div>
+          <ClubFrame v-if="activeTheme" />
 
           <ProjectContent :project="project" />
         </div>
@@ -103,59 +94,5 @@ const sectionVisibility = ref(projects.map(() => false));
   grid-template-columns: 45% 45%;
   justify-content: center;
   gap: 40px;
-}
-
-
-/* ========================================= */
-/* Nightclub Mode: Holographic CRT Monitors  */
-/* ========================================= */
-
-.nightclub-mode .project-card {
-  background-color: rgb(15, 15, 15) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7) !important;
-  border: none !important;
-}
-
-.nightclub-mode .scanlines {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
-  background-size:
-    100% 4px,
-    3px 100%;
-  z-index: 5;
-  opacity: calc(0.2 + var(--glow-intensity) * 0.6);
-}
-
-@property --border-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.nightclub-project-border::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 1rem;
-  padding: 4px;
-  background: conic-gradient(from var(--border-angle), #ff007f, #00f3ff, #39ff14, #bd00ff, #ffe600, #ff007f);
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 20;
-  animation: spinProjectBorder 6s linear infinite;
-}
-
-@keyframes spinProjectBorder {
-  0% {
-    --border-angle: 0deg;
-  }
-  100% {
-    --border-angle: 360deg;
-  }
 }
 </style>

@@ -1,6 +1,7 @@
 <script setup>
 import { isDark, toggleDark } from "../../composables/useTheme";
 import { useI18n } from "vue-i18n";
+import ClubBars from "../ClubBars.vue";
 
 const emit = defineEmits(["handleDisplay"]);
 
@@ -10,6 +11,7 @@ function handleDisplay(item) {
 
 const props = defineProps({
   currentSection: String,
+  activeTheme: String,
 });
 
 const links = [
@@ -28,19 +30,20 @@ const toggleLanguage = () => {
 </script>
 
 <template>
-  <div dir="ltr" class="grid grid-cols-12">
-    <div class="col-span-6">
+  <div dir="ltr" class="relative grid grid-cols-12">
+    <ClubBars v-if="activeTheme" />
+    <div class="relative col-span-6">
       <div class="flex justify-start items-center gap-4">
         <!-- Language Switcher -->
         <button
           @click="toggleLanguage"
           class="font-bold text-lg hover:text-cyan-500 transition-colors z-30"
-          :class="isDark ? 'text-neutral-100' : 'text-neutral-900'"
+          :class="isDark || activeTheme ? 'text-neutral-100' : 'text-neutral-900'"
         >
           {{ locale === 'en' ? 'FA' : 'EN' }}
         </button>
 
-        <div class="cursor-pointer text-neutral-900 dark:text-neutral-100">
+        <div class="cursor-pointer text-neutral-900 dark:text-neutral-100" :class="{ invisible: activeTheme }">
           <label class="swap !z-30 swap-rotate">
             <!-- this hidden checkbox controls the state -->
             <input type="checkbox" :checked="isDark" @change="toggleDark()" />
@@ -62,7 +65,7 @@ const toggleLanguage = () => {
     </div>
   </div>
   <Teleport to="body">
-    <nav class="dock-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-neutral-300/50 bg-white/95 text-neutral-700 backdrop-blur-md dark:border-white/10 dark:bg-neutral-950/95 dark:text-neutral-300"
+    <nav v-beat class="dock-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-neutral-300/50 bg-white/95 text-neutral-700 backdrop-blur-md dark:border-white/10 dark:bg-neutral-950/95 dark:text-neutral-300"
       :dir="locale === 'fa' ? 'rtl' : 'ltr'" :aria-label="locale === 'fa' ? 'بخش‌های سایت' : 'Sections'">
       <button v-for="[id, key, icon] in links" :key="id" type="button"
         :aria-current="props.currentSection === id ? 'location' : undefined"

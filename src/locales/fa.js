@@ -39,6 +39,7 @@ export default {
   },
   career: {
     title: "سوابق کاری",
+    sysTitle: "CHANGE_LOG // EXPERIENCE",
     role: "توسعه‌دهندهٔ فرانت‌اند",
     until: "تا",
     faranama: {
@@ -111,6 +112,7 @@ export default {
   },
   sideB: {
     title: "روی دوم",
+    teaser: "یه روی دوم هم هست",
     hint: "این سایت یه روی دوم هم داره. پنج تا قطعه کنار عنوان بخش‌ها پنهون شدن. پیداشون کن تا صفحهٔ گرامافون رو برگردونیم.",
     hintAction: "اولی رو نشونم بده",
     close: "بستن",

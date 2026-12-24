@@ -1,20 +1,20 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { prefersReducedMotion } from "../composables/useMotion";
 
 const props = defineProps({
   enabled: { type: Boolean, default: true },
   className: { type: String, default: "" },
   edgeSensitivity: { type: Number, default: 30 },
-  glowColor: { type: String, default: "40 80 80" },
+  glowColor: { type: String, default: "190 90 70" },
   backgroundColor: { type: String, default: "#120F17" },
   borderRadius: { type: Number, default: 28 },
   glowRadius: { type: Number, default: 40 },
-  glowIntensity: { type: Number, default: 1 },
   coneSpread: { type: Number, default: 25 },
   animated: { type: Boolean, default: false },
   colors: {
     type: Array,
-    default: () => ["#c084fc", "#f472b6", "#38bdf8"],
+    default: () => ["#8b5cf6", "#c026d3", "#22d3ee"],
   },
   fillOpacity: { type: Number, default: 0.5 },
   // Tilted Card Props
@@ -45,11 +45,11 @@ const animationTimers = new Set();
 
 function parseHSL(hslStr) {
   const match = hslStr.match(/([\d.]+)\s*([\d.]+)%?\s*([\d.]+)%?/);
-  if (!match) return { h: 40, s: 80, l: 80 };
+  if (!match) return { h: 190, s: 90, l: 70 };
   return { h: parseFloat(match[1]), s: parseFloat(match[2]), l: parseFloat(match[3]) };
 }
 
-function buildBoxShadow(glowColor, intensity) {
+function buildBoxShadow(glowColor) {
   const { h, s, l } = parseHSL(glowColor);
   const base = `${h}deg ${s}% ${l}%`;
   const layers = [
@@ -70,8 +70,7 @@ function buildBoxShadow(glowColor, intensity) {
 
   return layers
     .map(([x, y, blur, spread, alpha, inset]) => {
-      const opacity = Math.min(alpha * intensity, 100);
-      return `${inset ? "inset " : ""}${x}px ${y}px ${blur}px ${spread}px hsl(${base} / ${opacity}%)`;
+      return `${inset ? "inset " : ""}${x}px ${y}px ${blur}px ${spread}px hsl(${base} / ${alpha}%)`;
     })
     .join(", ");
 }
@@ -151,7 +150,7 @@ function startSweep() {
 watch(
   () => [props.enabled, props.animated],
   ([enabled, animated]) => {
-    if (enabled && animated) startSweep();
+    if (enabled && animated && !prefersReducedMotion()) startSweep();
     else {
       stopAnimations();
       sweepActive.value = false;
@@ -176,6 +175,7 @@ const meshGradients = computed(() => {
   return gradients;
 });
 
+const glowShadow = computed(() => buildBoxShadow(props.glowColor));
 const isVisible = computed(() => isHovered.value || sweepActive.value);
 const angleDeg = computed(() => `${cursorAngle.value.toFixed(3)}deg`);
 const borderOpacity = computed(() => {
@@ -308,7 +308,7 @@ function getCursorAngle(element, x, y) {
 
 function handlePointerEnter() {
   isHovered.value = true;
-  if (props.tiltEnabled) {
+  if (props.tiltEnabled && !prefersReducedMotion()) {
     scale.value = props.scaleOnHover;
   }
 }
@@ -332,7 +332,7 @@ function handlePointerMove(event) {
   edgeProximity.value = getEdgeProximity(card, x, y);
   cursorAngle.value = getCursorAngle(card, x, y);
 
-  if (props.tiltEnabled) {
+  if (props.tiltEnabled && !prefersReducedMotion()) {
     const offsetX = event.clientX - rect.left - rect.width / 2;
     const offsetY = event.clientY - rect.top - rect.height / 2;
     rotateX.value = (offsetY / (rect.height / 2)) * -props.rotateAmplitude;
@@ -366,7 +366,7 @@ function handlePointerMove(event) {
         class="absolute rounded-[inherit]"
         :style="{
           inset: `${glowRadius}px`,
-          boxShadow: buildBoxShadow(glowColor, glowIntensity),
+          boxShadow: glowShadow,
         }"></span>
     </span>
 

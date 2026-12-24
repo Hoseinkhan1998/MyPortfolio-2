@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import { isDark, toggleDark } from "../../composables/useTheme";
 import { useI18n } from "vue-i18n";
+import ClubBars from "../ClubBars.vue";
 
 const emit = defineEmits(["handleDisplay"]);
 
@@ -12,7 +13,6 @@ function handleDisplay(item) {
 const props = defineProps({
   currentSection: String,
   activeTheme: String,
-  frequencyBars: Array,
 });
 
 const { t, locale } = useI18n();
@@ -24,18 +24,7 @@ const toggleLanguage = () => {
 
 <template>
   <div dir="ltr" class="grid grid-cols-12 relative pb-2 items-center min-h-[50px]">
-    <!-- لایه بک‌گراند اکولایزر زنده، لایت و سرتاسری پشت دکمه‌ها -->
-    <div
-      v-if="activeTheme && frequencyBars"
-      class="absolute inset-0 w-full h-full overflow-hidden flex items-end justify-between px-1 gap-[3px] pointer-events-none opacity-15 z-0">
-      <div
-        v-for="(barValue, index) in frequencyBars"
-        :key="index"
-        class="flex-1 bg-gradient-to-t from-purple-600 via-cyan-500 to-pink-500 rounded-t-sm transition-all duration-75"
-        :style="{
-          height: `${barValue * 100}%`,
-        }"></div>
-    </div>
+    <ClubBars v-if="activeTheme" />
 
     <!-- محتوای هدر روی لایه z-10 جهت خوانایی کامل -->
     <div class="col-span-6 relative z-10">

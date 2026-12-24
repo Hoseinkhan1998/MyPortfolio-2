@@ -3,6 +3,7 @@ import SkillGroups from "../SkillGroups.vue";
 import { ref, onMounted, onUnmounted } from "vue";
 import { isDark } from "../../composables/useTheme";
 import Divider from "../Divider.vue";
+import ClubOrbs from "../ClubOrbs.vue";
 import { useI18n } from "vue-i18n";
 
 const emit = defineEmits(["handleDisplay"]);
@@ -14,15 +15,7 @@ function handleDisplay(item) {
 const props = defineProps({
   isMobile: Boolean,
   activeTheme: String,
-  glowIntensity: Number,
 });
-
-const getThemeColor = () => {
-  if (props.activeTheme === "techno") return "6, 182, 212"; // Cyan
-  if (props.activeTheme === "viking") return "220, 38, 38"; // Red
-  if (props.activeTheme === "happy") return "236, 72, 153"; // Pink
-  return "255, 255, 255";
-};
 
 const { t } = useI18n();
 
@@ -53,44 +46,15 @@ onUnmounted(() => {
 
 <template>
   <div class="grid grid-cols-12">
-    <!-- <div class="col-span-full flex justify-center">
-      <div
-        :class="[
-          'uppercase px-16 py-3 text-xl font-semibold transition-all duration-500',
-          activeTheme
-            ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-            : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
-        ]">
-        {{ activeTheme ? t('skills.sysTitle') : t('skills.title') }}
-      </div>
-    </div> -->
     <!-- skils -->
     <div
-      class="col-span-full flex mt-20 justify-center mb-20 relative"
-      :class="{ 'nightclub-mode': activeTheme }"
-      :style="
-        activeTheme
-          ? {
-              '--glow-intensity': glowIntensity,
-              '--theme-rgb': getThemeColor(),
-            }
-          : {}
-      ">
-      <div v-if="activeTheme" class="absolute inset-0 overflow-hidden flex justify-center items-center z-0 pointer-events-none">
-        <div v-if="activeTheme" class="absolute inset-0 overflow-hidden z-0 pointer-events-none">
-          <div class="absolute w-full h-full">
-            <div class="neon-ball ball-cyan" :style="{ '--ball-scale': 1 + glowIntensity * 0.9, '--ball-opacity': 0.2 + glowIntensity * 0.8 }"></div>
-            <div class="neon-ball ball-pink" :style="{ '--ball-scale': 1 + glowIntensity * 1.2, '--ball-opacity': 0.1 + glowIntensity * 0.9 }"></div>
-            <div class="neon-ball ball-purple" :style="{ '--ball-scale': 1 + glowIntensity * 0.8, '--ball-opacity': 0.3 + glowIntensity * 0.7 }"></div>
-            <div class="neon-ball ball-lime" :style="{ '--ball-scale': 1 + glowIntensity * 1.1, '--ball-opacity': 0.1 + glowIntensity * 0.9 }"></div>
-          </div>
-        </div>
-      </div>
+      class="col-span-full flex mt-20 justify-center mb-20 relative">
+      <ClubOrbs v-if="activeTheme" />
       <div :class="['grid grid-cols-12 relative z-10', activeTheme ? 'gap-6 px-20 w-10/12' : 'gap-10']">
         <!-- Html -->
         <div
           :ref="(el) => (sectionRefs[0] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[0] }">
           <svg class="size-16" width="85" height="100" viewBox="0 0 85 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0.015625 0L7.68491 90L42.1215 100L76.546 90.0062L84.2273 0H0.015625Z" fill="#FF5722" />
@@ -103,7 +67,7 @@ onUnmounted(() => {
         <!-- Css -->
         <div
           :ref="(el) => (sectionRefs[1] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[1] }">
           <svg class="size-16" width="85" height="100" viewBox="0 0 85 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0.00976562 0L7.67267 90L42.0806 100L76.4765 90.0062L84.1514 0H0.00976562Z" fill="#2196F3" />
@@ -117,7 +81,7 @@ onUnmounted(() => {
         <!-- Vue -->
         <div
           :ref="(el) => (sectionRefs[2] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[2] }">
           <svg
             class="size-16"
@@ -143,7 +107,7 @@ onUnmounted(() => {
         <!-- java script -->
         <div
           :ref="(el) => (sectionRefs[3] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[3] }">
           <svg class="size-16" width="97" height="100" viewBox="0 0 97 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0 0H96.242V100H0V0Z" fill="#F7DF1E" />
@@ -160,7 +124,7 @@ onUnmounted(() => {
         <!-- REACT -->
         <div
           :ref="(el) => (sectionRefs[4] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[4] }">
           <svg class="size-16" width="106" height="100" viewBox="0 0 106 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -182,7 +146,7 @@ onUnmounted(() => {
         <!-- GIT -->
         <div
           :ref="(el) => (sectionRefs[5] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[5] }">
           <svg class="size-16" width="97" height="100" viewBox="0 0 97 100" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
             <rect width="96.242" height="100" fill="url(#pattern0_1_765)" />
@@ -204,7 +168,7 @@ onUnmounted(() => {
         <!-- Next.js -->
         <div
           :ref="(el) => (sectionRefs[6] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[6] }">
           <svg class="size-16 text-black dark:text-white" fill="currentColor" viewBox="-2.4 -2.4 28.80 28.80" role="img" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
             <g id="SVGRepo_bgCarrier" stroke-width="0" transform="translate(1.92,1.92), scale(0.84)">
@@ -223,7 +187,7 @@ onUnmounted(() => {
         <!-- FIGMA -->
         <div
           :ref="(el) => (sectionRefs[7] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[7] }">
           <svg class="size-16" width="70" height="100" viewBox="0 0 70 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clip-path="url(#clip0_1_767)">
@@ -255,7 +219,7 @@ onUnmounted(() => {
         <!-- Tailwind Css -->
         <div
           :ref="(el) => (sectionRefs[8] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[8] }">
           <svg
             class="size-16 fill-neutral-900 dark:fill-neutral-100 stroke-neutral-900 dark:stroke-neutral-100"
@@ -277,7 +241,7 @@ onUnmounted(() => {
         <!-- Vuetify -->
         <div
           :ref="(el) => (sectionRefs[9] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[9] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="2.668 10.668 122.664 106.258" width="1em">
             <path d="m65.3 34.414-24.46 42.376 23.16 40.136 30.672-53.13 30.66-53.128h-46.332zm0 0" fill="#1697f6" />
@@ -291,7 +255,7 @@ onUnmounted(() => {
         <!-- Material Ui -->
         <div
           :ref="(el) => (sectionRefs[10] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[10] }">
           <svg
             class="size-16"
@@ -320,7 +284,7 @@ onUnmounted(() => {
         <!-- Swiper -->
         <div
           :ref="(el) => (sectionRefs[11] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[11] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" width="129" height="129" viewBox="0 0 129 129">
             <path
@@ -335,7 +299,7 @@ onUnmounted(() => {
         <!-- TypeScript -->
         <div
           :ref="(el) => (sectionRefs[12] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[12] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
             <path fill="#fff" d="M22.67 47h99.67v73.67H22.67z" />
@@ -350,7 +314,7 @@ onUnmounted(() => {
         <!-- Nuxt -->
         <div
           :ref="(el) => (sectionRefs[13] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[13] }">
           <svg class="size-16" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -370,7 +334,7 @@ onUnmounted(() => {
         <!-- Quasar -->
         <div
           :ref="(el) => (sectionRefs[14] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[14] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
             <path
@@ -386,7 +350,7 @@ onUnmounted(() => {
         <!-- Axios -->
         <div
           :ref="(el) => (sectionRefs[15] = el)"
-          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
+          class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section club-tile"
           :class="{ visible: sectionVisibility[15] }">
           <svg class="size-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
             <path
@@ -442,143 +406,7 @@ onUnmounted(() => {
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
 }
 
-.nightclub-mode .animate-section {
-  background-color: rgba(10, 10, 10, 0.75) !important;
-  border: 1px solid rgba(var(--theme-rgb), 0.3) !important;
-  /* حذف شدو شدید قبلی و جایگزینی با یه سایه نرم و تاریک برای عمق دادن */
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.8) !important;
-  border-radius: 20px;
-}
-
-.nightclub-mode .animate-section p {
-  font-family: monospace;
-  color: rgb(var(--theme-rgb));
-  text-shadow: 0 0 10px rgb(var(--theme-rgb));
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.nightclub-mode .animate-section svg {
-  /* درخشش آیکون‌ها رو هم لایت‌تر کردیم تا تمرکز روی سنگ‌فرز باشه */
-  filter: drop-shadow(0 0 5px rgb(var(--theme-rgb))) grayscale(50%);
-}
-
-.nightclub-mode .animate-section:hover {
-  background-color: rgba(var(--theme-rgb), 0.15) !important;
-  border-color: rgb(var(--theme-rgb)) !important;
-  transform: scale(1.1) translateY(-5px) !important;
-}
-
-/* ========================================= */
-/* گوی‌های نئونی متراکم و متحرک آزادانه */
-/* ========================================= */
-
-.neon-ball {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-  mix-blend-mode: screen;
-
-  /* اعمال آنی ابعاد و اوپاسیتی موزیک بدون لَگ و ترانزیشن */
-  transform: scale(var(--ball-scale));
-  opacity: var(--ball-opacity);
-}
-
-/* تنظیم سایزها و رنگ‌های جیغ */
-.ball-cyan {
-  width: 20vw;
-  height: 20vw;
-  background: radial-gradient(circle, rgba(6, 182, 212, 1) 0%, rgba(6, 182, 212, 0.3) 50%, rgba(0, 0, 0, 0) 70%);
-  top: 10%;
-  left: 15%;
-  animation: freeFloatOne 10s infinite alternate ease-in-out;
-}
-
-.ball-pink {
-  width: 18vw;
-  height: 18vw;
-  background: radial-gradient(circle, rgba(236, 72, 153, 1) 0%, rgba(236, 72, 153, 0.3) 50%, rgba(0, 0, 0, 0) 70%);
-  bottom: 15%;
-  right: 15%;
-  animation: freeFloatTwo 12s infinite alternate ease-in-out;
-}
-
-.ball-purple {
-  width: 25vw;
-  height: 25vw;
-  background: radial-gradient(circle, rgba(139, 92, 246, 1) 0%, rgba(139, 92, 246, 0.3) 50%, rgba(0, 0, 0, 0) 70%);
-  top: 40%;
-  left: 35%;
-  animation: freeFloatThree 14s infinite alternate ease-in-out;
-}
-
-.ball-lime {
-  width: 15vw;
-  height: 15vw;
-  background: radial-gradient(circle, rgba(57, 255, 20, 0.9) 0%, rgba(57, 255, 20, 0.2) 50%, rgba(0, 0, 0, 0) 70%);
-  bottom: 10%;
-  left: 10%;
-  animation: freeFloatFour 9s infinite alternate ease-in-out;
-}
-
-/* انیمیشن‌های جابجایی آزادانه (فقط روی پوزیشن اثر می‌گذارند تا تپش موزیک خراب نشود) */
-@keyframes freeFloatOne {
-  0% {
-    top: 10%;
-    left: 15%;
-  }
-  50% {
-    top: 20%;
-    left: 35%;
-  }
-  100% {
-    top: 5%;
-    left: 50%;
-  }
-}
-
-@keyframes freeFloatTwo {
-  0% {
-    bottom: 15%;
-    right: 15%;
-  }
-  50% {
-    bottom: 40%;
-    right: 30%;
-  }
-  100% {
-    bottom: 5%;
-    right: 45%;
-  }
-}
-
-@keyframes freeFloatThree {
-  0% {
-    top: 40%;
-    left: 35%;
-  }
-  50% {
-    top: 60%;
-    left: 20%;
-  }
-  100% {
-    top: 30%;
-    left: 10%;
-  }
-}
-
-@keyframes freeFloatFour {
-  0% {
-    bottom: 10%;
-    left: 10%;
-  }
-  50% {
-    bottom: 30%;
-    left: 40%;
-  }
-  100% {
-    bottom: 50%;
-    left: 25%;
-  }
+.club .animate-section.visible:hover {
+  transform: scale(1.1) translateY(-5px);
 }
 </style>

@@ -1,0 +1,262 @@
+/* Club mode ("Side B"). MainHomePage puts .club on <html> while it plays, and
+   the v-beat elements get --glow-intensity (0 to 1) in time with the bass.
+   Palette: cyan, blue, violet and a touch of magenta. */
+
+:root {
+  --theme-rgb: 6, 182, 212;
+  --glow-intensity: 0;
+}
+
+.club .font-mono,
+.club-title {
+  /* IRANSansX covers the Persian letters the code fonts lack */
+  font-family: Menlo, Consolas, "Roboto Mono", "IRANSansX", monospace;
+}
+
+/* English system labels keep their own direction inside Persian pages */
+.club .font-mono.uppercase {
+  unicode-bidi: plaintext;
+}
+[dir="rtl"].club p.font-mono.uppercase {
+  text-align: right;
+}
+
+@keyframes neonChromaShift {
+  0%,
+  100% {
+    color: #22d3ee;
+  }
+  30% {
+    color: #3b82f6;
+  }
+  60% {
+    color: #8b5cf6;
+  }
+  78% {
+    color: #c026d3;
+  }
+}
+
+/* A halo that follows the bass through opacity alone */
+.club-pulse {
+  position: relative;
+}
+.club-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--pulse-shadow, 0 0 26px 2px currentColor);
+  opacity: calc(0.25 + var(--glow-intensity) * 0.75);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.club-title {
+  border: 2px solid currentColor;
+  background: rgb(8 8 16 / 0.85);
+  color: #22d3ee;
+  -webkit-text-fill-color: #f2fbff;
+  text-shadow: 0 0 12px currentColor;
+  animation: neonChromaShift 12s linear infinite;
+}
+
+.club-icon {
+  opacity: calc(0.4 + var(--glow-intensity) * 0.6);
+  filter: drop-shadow(0 0 7px currentColor);
+  transition: none;
+  will-change: opacity;
+}
+
+/* --- Side equalisers --- */
+.club-side {
+  position: fixed;
+  top: 17vh;
+  left: 0;
+  z-index: 50;
+  width: 3px;
+  height: 66vh;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(#22d3ee, #3b82f6, #8b5cf6, #c026d3, #8b5cf6, #3b82f6, #22d3ee) 0 0 / 100% 300%;
+  color: #4f6ef7;
+  --pulse-shadow: 0 0 14px 1px currentColor;
+  animation: club-side-flow 9s linear infinite;
+  pointer-events: none;
+}
+.club-side.club-pulse {
+  position: fixed;
+}
+.club-side-end {
+  right: 0;
+  left: auto;
+  border-radius: 3px 0 0 3px;
+}
+@keyframes club-side-flow {
+  to {
+    background-position: 0 150%;
+  }
+}
+@media (min-width: 1024px) {
+  .club-side {
+    left: 10px;
+    width: 8px;
+    border-radius: 8px;
+    --pulse-shadow: 0 0 44px 8px currentColor;
+  }
+  .club-side-end {
+    right: 10px;
+    left: auto;
+  }
+}
+
+/* --- Rows, dates and chips --- */
+.club .hairline-row {
+  position: relative;
+  border-top-color: rgb(var(--theme-rgb), 0.18);
+}
+.club .hairline-row::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, #22d3ee, #6366f1 55%, transparent);
+  opacity: calc(0.35 + var(--glow-intensity) * 0.65);
+}
+[dir="rtl"].club .hairline-row::before {
+  scale: -1 1;
+}
+.club .divider-mark {
+  color: rgb(var(--theme-rgb), 0.9);
+  filter: drop-shadow(0 0 5px rgb(var(--theme-rgb), 0.5));
+}
+.club .club-date {
+  color: #67e8f9;
+  text-shadow: 0 0 14px rgb(var(--theme-rgb), 0.6);
+}
+.club .club-label {
+  color: #c4b5fd;
+}
+.club .club-chip {
+  background: rgb(var(--theme-rgb), 0.1);
+  box-shadow: inset 0 0 0 1px rgb(var(--theme-rgb), 0.35);
+  color: #cffafe;
+}
+.club .club-link {
+  color: #67e8f9;
+  text-shadow: 0 0 14px rgb(var(--theme-rgb), 0.6);
+}
+.club .club-badge {
+  background: rgb(139 92 246 / 0.2);
+  color: #ddd6fe;
+}
+
+/* --- Skills --- */
+.club .club-tile {
+  border: 1px solid rgb(var(--theme-rgb), 0.3);
+  border-radius: 20px;
+  background: rgb(10 10 10 / 0.75);
+  box-shadow: 0 5px 15px rgb(0 0 0 / 0.8);
+}
+.club .club-tile p {
+  font-family: Menlo, Consolas, "Roboto Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #67e8f9;
+  text-shadow: 0 0 10px rgb(var(--theme-rgb), 0.8);
+}
+.club .club-tile svg {
+  filter: drop-shadow(0 0 5px rgb(var(--theme-rgb))) grayscale(50%);
+}
+@media (hover: hover) {
+  .club .club-tile:hover {
+    border-color: rgb(var(--theme-rgb));
+    background: rgb(8 47 58 / 0.9);
+  }
+}
+
+/* --- Project cards --- */
+.club .project-card,
+.club .mobile-project-card {
+  background: rgb(15 15 15);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.75);
+}
+
+/* --- Contact terminal --- */
+.club-form {
+  border: 1px solid rgb(var(--theme-rgb), 0.25);
+  background: rgb(10 10 10 / 0.6);
+  --pulse-shadow: 0 0 45px rgb(var(--theme-rgb), 0.18);
+}
+.club-grid {
+  background-image: linear-gradient(rgb(var(--theme-rgb), 0.1) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--theme-rgb), 0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: calc(0.3 + var(--glow-intensity) * 0.6);
+  -webkit-mask-image: radial-gradient(circle, black 30%, transparent 70%);
+  mask-image: radial-gradient(circle, black 30%, transparent 70%);
+  will-change: opacity;
+}
+.terminal-input {
+  padding-top: 8px;
+  border: 0 solid rgb(var(--theme-rgb), 0.5);
+  border-bottom-width: 2px;
+  border-inline-start-width: 2px;
+  background: rgb(0 0 0 / 0.5);
+  color: #67e8f9;
+  font-family: Menlo, Consolas, "Roboto Mono", "IRANSansX", monospace;
+}
+.club .terminal-input::placeholder {
+  color: rgb(var(--theme-rgb), 0.75);
+}
+.terminal-input:focus {
+  border-color: rgb(var(--theme-rgb));
+  background: rgb(var(--theme-rgb), 0.1);
+  box-shadow: 0 0 calc(12px + var(--glow-intensity) * 28px) rgb(var(--theme-rgb), 0.6);
+  transition: none;
+}
+.terminal-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px rgb(10 10 10) inset;
+  -webkit-text-fill-color: #67e8f9;
+}
+.club .terminal-btn.button-send {
+  --color: rgb(var(--theme-rgb));
+  --pulse-shadow: 0 0 25px rgb(var(--theme-rgb), 0.7);
+  font-family: Menlo, Consolas, "Roboto Mono", "IRANSansX", monospace;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+.club .terminal-btn.button-send:hover {
+  background-color: rgb(var(--theme-rgb), 0.2);
+}
+.club .terminal-btn.button-send:active {
+  background-color: rgb(var(--theme-rgb));
+  color: #000;
+}
+.terminal-success {
+  color: #67e8f9;
+  font-family: Menlo, Consolas, "Roboto Mono", monospace;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgb(var(--theme-rgb), 0.8);
+}
+
+/* --- Phone bottom navigation --- */
+.club .dock-nav {
+  border-top-color: rgb(var(--theme-rgb), 0.35);
+  background: rgb(8 8 16 / 0.95);
+  color: #c7d2fe;
+}
+.club .dock-nav::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, #22d3ee, #3b82f6, #8b5cf6, #c026d3);
+  box-shadow: 0 0 12px 1px #3b82f6;
+  opacity: calc(0.35 + var(--glow-intensity) * 0.65);
+}
+.club .dock-nav [aria-current] {
+  background: rgb(var(--theme-rgb), 0.16);
+  color: #67e8f9;
+}
+.club .dock-nav [aria-current] svg {
+  filter: drop-shadow(0 0 5px rgb(var(--theme-rgb)));
+}

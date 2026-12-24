@@ -1,6 +1,8 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import * as THREE from "three";
+import { beat } from "../composables/useBeat";
+import { prefersReducedMotion } from "../composables/useMotion";
 
 const vertexShader = `
 void main() {
@@ -84,7 +86,6 @@ const props = defineProps({
   hoverScale: { type: Number, default: 1.2 },
   parallax: { type: Number, default: 0.05 },
   clickBurst: { type: Boolean, default: false },
-  audioIntensity: { type: Number, default: 0 },
 });
 
 const mountRef = ref(null);
@@ -159,12 +160,23 @@ const onClick = (e) => {
   burst = 1;
 };
 
+// One still frame for reduced motion
+const animateOnce = () => {
+  if (!isVisible || !isPageVisible) return;
+  elapsed = 2;
+  render(0);
+};
+
 const animate = (t) => {
   frameId = requestAnimationFrame(animate);
+  render(t);
+};
+
+const render = (t) => {
 
   const dt = lastT === 0 ? 0 : Math.min(t - lastT, 100);
   lastT = t;
-  const rawAudioIntensity = clampAudio(props.audioIntensity);
+  const rawAudioIntensity = clampAudio(beat.glow);
   const audioSmoothing = rawAudioIntensity > smoothAudioIntensity ? 0.48 : 0.12;
   smoothAudioIntensity += (rawAudioIntensity - smoothAudioIntensity) * audioSmoothing;
 
@@ -225,6 +237,7 @@ const animate = (t) => {
 };
 
 const tryStart = () => {
+  if (prefersReducedMotion()) return animateOnce();
   if (isVisible && isPageVisible && frameId === 0) {
     lastT = 0;
     frameId = requestAnimationFrame(animate);

@@ -21,6 +21,7 @@ import SideBDock from "../SideBDock.vue";
 import { DOCK_ID, useSideB } from "../../composables/useSideB";
 import { isSplashOn } from "../../composables/useSplash";
 import { prefersReducedMotion } from "../../composables/useMotion";
+import { startBeat, stopBeat } from "../../composables/useBeat";
 const SideBModal = defineAsyncComponent(() => import("../SideBModal.vue"));
 
 // One-shot timers that are cancelled when the page unmounts
@@ -121,14 +122,10 @@ let savedUserTheme = null; // dark/light choice to restore after the club
 
 const welcomeVideoRef = ref(null);
 const audioRef = ref(null);
-const glowIntensity = ref(0);
-const frequencyBars = ref(new Array(40).fill(0));
 
 let audioCtx = null;
 let analyser = null;
 let volume = null;
-let dataArray = null;
-let animationId = null;
 
 const openModal = () => {
   if (activeTheme.value) return;
@@ -154,6 +151,7 @@ const enterClub = () => {
   isModalOpen.value = false;
   savedUserTheme = isDark.value;
   activeTheme.value = "techno";
+  document.documentElement.classList.add("club");
   startAudio();
   playWelcomeAnimation();
 };
@@ -167,7 +165,6 @@ const startAudio = () => {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     analyser = audioCtx.createAnalyser();
     analyser.fftSize = 256;
-    dataArray = new Uint8Array(analyser.frequencyBinCount);
     volume = audioCtx.createGain();
     audioCtx.createMediaElementSource(audio).connect(analyser).connect(volume).connect(audioCtx.destination);
   }
@@ -181,6 +178,10 @@ const setVolume = (level) => volume.gain.setTargetAtTime(level, audioCtx.current
 
 const playWelcomeAnimation = async () => {
   showWelcomeAnimation.value = true;
+  if (prefersReducedMotion()) {
+    window.scrollTo(0, 0);
+    return finishIntro();
+  }
   window.scrollTo({ top: 0, behavior: scrollBehavior() });
 
   await nextTick(); // the video gets its src with activeTheme
@@ -214,25 +215,7 @@ const stopIntro = () => {
 const startNightclubExperience = () => {
   isDark.value = true;
   setVolume(1);
-  visualizeAudio();
-};
-
-const visualizeAudio = () => {
-  if (!analyser) return;
-  animationId = requestAnimationFrame(visualizeAudio);
-  analyser.getByteFrequencyData(dataArray);
-
-  let sum = 0;
-  for (let i = 0; i < 10; i++) {
-    sum += dataArray[i];
-  }
-  const averageBass = sum / 10;
-  glowIntensity.value = averageBass / 255;
-
-  const step = Math.floor(dataArray.length / 40) || 1;
-  for (let i = 0; i < 40; i++) {
-    frequencyBars.value[i] = dataArray[i * step] / 255;
-  }
+  startBeat(analyser);
 };
 
 const exitNightclub = () => {
@@ -245,12 +228,7 @@ const exitNightclub = () => {
     audioRef.value.currentTime = 0;
   }
 
-  if (animationId) {
-    cancelAnimationFrame(animationId);
-  }
-
-  glowIntensity.value = 0;
-  frequencyBars.value = new Array(40).fill(0);
+  stopBeat();
 
   if (audioCtx?.state === "running") audioCtx.suspend();
 
@@ -259,6 +237,7 @@ const exitNightclub = () => {
 
   isSplashOn.value = false;
   activeTheme.value = null;
+  document.documentElement.classList.remove("club");
 };
 
 // --- Lifecycle Hooks ---
@@ -283,22 +262,10 @@ onUnmounted(() => {
 <template>
   <audio ref="audioRef" class="hidden" loop></audio>
 
-  <!-- اکولایزرهای ضخیم دو طرف صفحه با ترانزیشن رنگی روان و شدو متصل به بیس -->
-  <div v-if="activeTheme" class="fixed inset-y-0 left-0 w-6 z-50 pointer-events-none flex items-center justify-start pl-3">
-    <div
-      class="w-3 h-[66vh] rounded-r-xl transition-all duration-75 animate-neon-chroma"
-      :style="{
-        boxShadow: `0 0 ${20 + glowIntensity * 70}px currentColor, inset 0 0 15px currentColor`,
-      }"></div>
-  </div>
-
-  <div v-if="activeTheme" class="fixed inset-y-0 right-0 w-6 z-50 pointer-events-none flex items-center justify-end pr-3">
-    <div
-      class="w-3 h-[66vh] rounded-l-xl transition-all duration-75 animate-neon-chroma"
-      :style="{
-        boxShadow: `0 0 ${20 + glowIntensity * 70}px currentColor, inset 0 0 15px currentColor`,
-      }"></div>
-  </div>
+  <template v-if="activeTheme">
+    <div v-beat class="club-side club-pulse" aria-hidden="true"></div>
+    <div v-beat class="club-side club-side-end club-pulse" aria-hidden="true"></div>
+  </template>
 
   <div
     :class="[
@@ -307,52 +274,52 @@ onUnmounted(() => {
     ]">
     <div v-if="desktop" class="col-span-full z-20 sticky top-0 lg:block hidden">
       <div class="bg-black/65 text-white px-5 py-4 backdrop-blur-sm">
-        <Header :currentSection="currentSection" :activeTheme="activeTheme" :frequencyBars="frequencyBars" @handleDisplay="handleDisplay" />
+        <Header :currentSection="currentSection" :activeTheme="activeTheme" @handleDisplay="handleDisplay" />
       </div>
     </div>
     <div v-if="!desktop" class="col-span-full z-20 sticky top-0 lg:hidden block">
-      <div class="bg-neutral-100/95 dark:bg-neutral-900/95 text-white px-5 py-4">
-        <HeaderMob :currentSection="currentSection" @handleDisplay="handleDisplay" />
+      <div class="text-white px-5 py-4" :class="activeTheme ? 'bg-[#080810]/95' : 'bg-neutral-100/95 dark:bg-neutral-900/95'">
+        <HeaderMob :currentSection="currentSection" :activeTheme="activeTheme" @handleDisplay="handleDisplay" />
       </div>
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden -mt-24">
       <TopSection :activeTheme="activeTheme" :showWelcomeAnimation="showWelcomeAnimation" @handleDisplay="handleDisplay" />
     </div>
-    <div v-if="!desktop" class="col-span-full lg:hidden block -mt-[12vh]" style="height: 80vh">
-      <TopSectionMob @handleDisplay="handleDisplay" />
+    <div v-if="!desktop" data-hero class="col-span-full lg:hidden block -mt-[12vh]" style="height: 80vh">
+      <TopSectionMob :showWelcomeAnimation="showWelcomeAnimation" @handleDisplay="handleDisplay" />
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden mt-24 mb-28 playtable" id="aboutMe">
       <SectionTitle track="about" :title="t('aboutMe.title')" :sys-title="t('aboutMe.sysTitle')" />
-      <AboutMe :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
+      <AboutMe :activeTheme="activeTheme" @handleDisplay="handleDisplay" />
     </div>
     <div v-if="!desktop" class="col-span-full lg:hidden block mt-24 playtable" id="aboutMeMob">
-      <AboutMeMob :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
+      <AboutMeMob :activeTheme="activeTheme" @handleDisplay="handleDisplay" />
     </div>
 
     <Experience />
     <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="skills">
       <SectionTitle track="skills" :title="t('skills.title')" :sys-title="t('skills.sysTitle')" />
-      <Skills :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
+      <Skills :activeTheme="activeTheme" @handleDisplay="handleDisplay" />
     </div>
     <div v-if="!desktop" class="col-span-full lg:hidden block" id="skillsMob">
       <SkillsMob @handleDisplay="handleDisplay" />
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="projects">
       <SectionTitle track="projects" :title="t('projects.title')" :sys-title="t('projects.sysTitle')" />
-      <Projects :activeTheme="activeTheme" :glowIntensity="glowIntensity" />
+      <Projects :activeTheme="activeTheme" />
     </div>
     <div v-if="!desktop" class="col-span-full lg:hidden block mb-28" id="projectsMob">
-      <ProjectsMob :activeTheme="activeTheme" :glowIntensity="glowIntensity" />
+      <ProjectsMob :activeTheme="activeTheme" />
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="contact">
       <SectionTitle track="contact" :title="t('contact.title')" :sys-title="t('contact.sysTitle')" />
-      <ContactMe :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
+      <ContactMe :activeTheme="activeTheme" @handleDisplay="handleDisplay" />
     </div>
     <div v-if="!desktop" class="col-span-full lg:hidden block mb-28" id="contactMob">
       <ContactMeMob @handleDisplay="handleDisplay" />
     </div>
-    <div class="col-span-full pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
-      <Footer :currentSection="currentSection" :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
+    <div class="col-span-full lg:pb-0" :class="activeTheme ? 'pb-[calc(9rem+env(safe-area-inset-bottom))]' : 'pb-[calc(5rem+env(safe-area-inset-bottom))]'">
+      <Footer :currentSection="currentSection" :activeTheme="activeTheme" @handleDisplay="handleDisplay" />
     </div>
   </div>
 
@@ -360,13 +327,14 @@ onUnmounted(() => {
     v-if="showScrollToTop"
     type="button"
     :aria-label="t('scrollToTop')"
-    class="surface-card fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] lg:bottom-4 z-30 left-4 grid size-11 place-items-center text-neutral-900 dark:text-neutral-100"
+    class="surface-card fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] lg:bottom-4 z-30 left-4 grid size-11 place-items-center"
+    :class="activeTheme ? 'text-cyan-300' : 'text-neutral-900 dark:text-neutral-100'"
     @click="scrollToTop">
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
     </svg>
   </button>
-  <SideBDock :glow-intensity="glowIntensity" :modal-open="isModalOpen" @open="openModal" @play="enterClub" @stop="exitNightclub" @goto="goToTrack" />
+  <SideBDock :modal-open="isModalOpen" @open="openModal" @play="enterClub" @stop="exitNightclub" @goto="goToTrack" />
   <SideBModal v-if="isModalLoaded" :open="isModalOpen" @close="isModalOpen = false" @play="enterClub" @goto="goToTrack" />
 
   <Teleport to="body">
@@ -388,7 +356,7 @@ onUnmounted(() => {
           @contextmenu.prevent
           @ended="finishIntro"
           @error="finishIntro"
-          class="max-w-3xl w-full drop-shadow-[0_0_30px_rgba(250,204,21,0.8)] rounded-xl pointer-events-none"></video>
+          class="max-w-3xl w-full drop-shadow-[0_0_30px_rgba(99,102,241,0.8)] rounded-xl pointer-events-none"></video>
       </div>
     </Transition>
   </Teleport>
@@ -410,41 +378,6 @@ onUnmounted(() => {
   transform: scale(0.8) translateY(20px);
 }
 
-@keyframes neonChromaShift {
-  0% {
-    background-color: #ff007f;
-    color: #ff007f;
-  }
-  14% {
-    background-color: #00f3ff;
-    color: #00f3ff;
-  }
-  28% {
-    background-color: #39ff14;
-    color: #39ff14;
-  }
-  42% {
-    background-color: #bd00ff;
-    color: #bd00ff;
-  }
-  56% {
-    background-color: #ffe600;
-    color: #ffe600;
-  }
-  70% {
-    background-color: #ff003c;
-    color: #ff003c;
-  }
-  84% {
-    background-color: #0044ff;
-    color: #0044ff;
-  }
-  100% {
-    background-color: #ff6c00;
-    color: #ff6c00;
-  }
-}
-
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.5s ease;
@@ -452,9 +385,5 @@ onUnmounted(() => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
-}
-
-.animate-neon-chroma {
-  animation: neonChromaShift 12s linear infinite;
 }
 </style>

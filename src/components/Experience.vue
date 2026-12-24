@@ -12,10 +12,10 @@ const jobs = [
 
 <template>
   <section id="experience" class="col-span-full w-full max-w-5xl mx-auto px-6 mb-24" aria-labelledby="career-heading">
-    <SectionTitle track="experience" heading-id="career-heading" class="mb-12" :title="t('career.title')" />
-    <article v-for="job in jobs" :key="job.id" class="career-row hairline-row">
+    <SectionTitle track="experience" heading-id="career-heading" class="mb-12" :title="t('career.title')" :sys-title="t('career.sysTitle')" />
+    <article v-for="job in jobs" :key="job.id" v-beat class="career-row hairline-row">
       <div>
-        <p class="font-semibold">
+        <p class="font-semibold club-date">
           <time :datetime="job.start">{{ t('career.' + job.id + '.start') }}</time>
           {{ t('career.until') }}
           <time :datetime="job.end">{{ t('career.' + job.id + '.end') }}</time>
@@ -24,12 +24,12 @@ const jobs = [
       </div>
       <div>
         <h3 class="font-bold text-xl">{{ t('career.' + job.id + '.company') }}</h3>
-        <p class="font-medium mt-1">{{ t('career.role') }}</p>
+        <p class="font-medium mt-1 club-label">{{ t('career.role') }}</p>
         <p class="mt-3 leading-7 opacity-90">{{ t('career.' + job.id + '.detail') }}</p>
       </div>
     </article>
-    <div class="career-row hairline-row">
-      <h3 class="font-semibold">{{ t('career.education') }}</h3>
+    <div v-beat class="career-row hairline-row">
+      <h3 class="font-semibold club-date">{{ t('career.education') }}</h3>
       <p>{{ t('career.degree') }}</p>
     </div>
   </section>

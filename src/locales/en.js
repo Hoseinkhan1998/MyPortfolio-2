@@ -39,6 +39,7 @@ export default {
   },
   career: {
     title: "Experience",
+    sysTitle: "CHANGE_LOG // EXPERIENCE",
     role: "Frontend Developer",
     until: "–",
     faranama: {
@@ -111,6 +112,7 @@ export default {
   },
   sideB: {
     title: "Side B",
+    teaser: "There’s a Side B",
     hint: "This site has a Side B. Five tracks are hidden beside the section titles. Find them to flip the record.",
     hintAction: "Show me the first one",
     close: "Close",

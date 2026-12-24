@@ -13,10 +13,10 @@ const groups = {
 
 <template>
   <dl class="col-span-full w-full max-w-5xl mx-auto px-6 mb-8">
-    <div v-for="(skills, group) in groups" :key="group" class="grid md:grid-cols-4 gap-3 py-5 hairline-row">
-      <dt class="font-semibold">{{ t('skills.' + group) }}</dt>
+    <div v-for="(skills, group) in groups" :key="group" v-beat class="grid md:grid-cols-4 gap-3 py-5 hairline-row">
+      <dt class="font-semibold club-label">{{ t('skills.' + group) }}</dt>
       <dd class="md:col-span-3 flex flex-wrap gap-2">
-        <bdi v-for="skill in skills" :key="skill" class="text-sm py-1 px-3 rounded-md bg-black/5 dark:bg-white/10">{{ skill }}</bdi>
+        <bdi v-for="skill in skills" :key="skill" class="club-chip text-sm py-1 px-3 rounded-md bg-black/5 dark:bg-white/10">{{ skill }}</bdi>
       </dd>
     </div>
   </dl>

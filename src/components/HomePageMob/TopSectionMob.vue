@@ -1,7 +1,8 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
 import { isDark } from "../../composables/useTheme";
 import { useI18n } from "vue-i18n";
+import { useDjVideo } from "../../composables/useDjVideo";
+import { useSideB } from "../../composables/useSideB";
 
 const emit = defineEmits(["handleDisplay"]);
 
@@ -11,7 +12,11 @@ function handleDisplay(item) {
 
 const props = defineProps({
   isMobile: Boolean,
+  showWelcomeAnimation: Boolean,
 });
+
+const { activeTheme } = useSideB();
+const { djVideo, isDjOn, onDjLoaded, onDjSeeked, onDjEnded, onDjError } = useDjVideo(() => props.showWelcomeAnimation);
 
 const { t, locale } = useI18n();
 </script>
@@ -22,8 +27,29 @@ const { t, locale } = useI18n();
       <!-- light mode -->
       <div class="col-span-full bg-neutral-100 dark:bg-neutral-900 grid grid-cols-12 text-neutral-900" style="height: 80vh;">
         <div class="col-span-full relative">
-          <img v-if="isDark" src="/images/mypic.webp" class="absolute bottom-0 right-0 w-auto object-cover object-bottom" width="768" height="1024" fetchpriority="high" alt="" style="height: 70vh;" />
-          <img v-if="!isDark" src="/images/mypicturelight.webp" class="absolute bottom-0 right-0 w-auto object-cover object-bottom" width="768" height="1024" fetchpriority="high" alt="" style="height: 70vh;" />
+          <video
+            ref="djVideo"
+            :src="activeTheme ? '/video/hoseindj.mp4' : undefined"
+            muted
+            playsinline
+            preload="auto"
+            controlsList="nodownload no-remote-playback noremoteplayback"
+            disablePictureInPicture
+            disableRemotePlayback
+            aria-hidden="true"
+            tabindex="-1"
+            data-idm-disabled="true"
+            idm-skip="true"
+            class="dj-video absolute bottom-0 inset-x-0 w-full object-cover transition-opacity duration-1000 ease-in-out pointer-events-none"
+            :class="isDjOn ? 'opacity-100' : 'opacity-0'"
+            style="height: 70vh"
+            @contextmenu.prevent
+            @loadedmetadata="onDjLoaded"
+            @seeked="onDjSeeked"
+            @ended="onDjEnded"
+            @error="onDjError"></video>
+          <img v-if="isDark" src="/images/mypic.webp" class="absolute bottom-0 right-0 w-auto object-cover object-bottom" width="768" height="1024" fetchpriority="high" alt="" style="height: 70vh;" :class="activeTheme && ['transition-opacity duration-1000', isDjOn && 'opacity-0']" />
+          <img v-if="!isDark" src="/images/mypicturelight.webp" class="absolute bottom-0 right-0 w-auto object-cover object-bottom" width="768" height="1024" fetchpriority="high" alt="" style="height: 70vh;" :class="activeTheme && ['transition-opacity duration-1000', isDjOn && 'opacity-0']" />
         </div>
       </div>
       <div class="bg-information relative col-span-full h-[50vh] -mt-[50vh] z-10">
@@ -75,5 +101,11 @@ const { t, locale } = useI18n();
 .bg-information {
   background: #ffffff;
   background: linear-gradient(168deg, rgba(255, 255, 255, 0) 50%, rgba(5, 5, 5, 0.808) 50%);
+}
+
+/* The frame fades into the hero instead of ending in a hard line */
+.dj-video {
+  -webkit-mask-image: linear-gradient(transparent, #000 25%);
+  mask-image: linear-gradient(transparent, #000 25%);
 }
 </style>
