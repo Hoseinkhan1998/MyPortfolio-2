@@ -6,7 +6,9 @@ export default {
     "./src/**/*.{vue,js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      borderRadius: { xl: "1.5rem" },
+    },
     screens: {
       'sm': '375px',
       'md': '768px',
