@@ -4,6 +4,7 @@ import { projects } from "../../projects";
 import ProjectContent from "../ProjectContent.vue";
 import { ref, onMounted, onUnmounted } from "vue";
 import Divider from "../Divider.vue";
+import SectionTitle from "../SectionTitle.vue";
 import { useI18n } from "vue-i18n";
 
 const props = defineProps({
@@ -51,17 +52,7 @@ onUnmounted(() => {
 <template>
   <div class="grid grid-cols-12">
     <!-- Header Title -->
-    <div class="col-span-full flex justify-center">
-      <h2
-        :class="[
-          'uppercase px-14 py-3 text-xl font-semibold transition-all duration-500',
-          activeTheme
-            ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-            : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
-        ]">
-        {{ activeTheme ? t('projects.sysTitle') : t('projects.title') }}
-      </h2>
-    </div>
+    <SectionTitle track="projects" :title="t('projects.title')" :sys-title="t('projects.sysTitle')" />
 
     <!-- Project Cards Grid -->
     <div

@@ -2,7 +2,11 @@ import { useDark, useToggle } from "@vueuse/core";
 
 // Clear any previous light mode cache from localStorage so site always starts in dark mode
 if (typeof window !== "undefined") {
-  localStorage.removeItem("vueuse-color-scheme");
+  try {
+    localStorage.removeItem("vueuse-color-scheme");
+  } catch {
+    // Storage is blocked: nothing to clear
+  }
 }
 
 export const isDark = useDark({

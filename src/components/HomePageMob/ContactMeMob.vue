@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from "vue";
 import { isDark } from "../../composables/useTheme";
 import Divider from "../Divider.vue";
+import SectionTitle from "../SectionTitle.vue";
 import { useI18n } from "vue-i18n";
 
 const emit = defineEmits(["handleDisplay"]);
@@ -92,9 +93,7 @@ const handlePhoneInput = (e) => {
 
 <template>
   <div class="grid grid-cols-12 px-6">
-    <div class="col-span-full flex justify-center">
-      <h2 class="border-[6px] uppercase border-neutral-900 dark:border-neutral-100 border-solid px-14 py-3 text-xl font-semibold">{{ t('contact.title') }}</h2>
-    </div>
+    <SectionTitle track="contact" :title="t('contact.title')" />
     <!-- skils -->
     <div :ref="(el) => (sectionRefs[0] = el)" class="col-span-full flex mt-20 justify-center animate-section" :class="{ visible: sectionVisibility[0] }">
       <p class=" col-span-full text-center">

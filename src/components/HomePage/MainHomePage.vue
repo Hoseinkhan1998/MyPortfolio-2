@@ -1,5 +1,5 @@
 <script setup>
-import { defineAsyncComponent, ref, onMounted, onUnmounted, computed, watch } from "vue";
+import { defineAsyncComponent, ref, nextTick, onMounted, onUnmounted } from "vue";
 import { isDark } from "../../composables/useTheme";
 import { useI18n } from "vue-i18n";
 import TopSection from "./TopSection.vue";
@@ -16,7 +16,12 @@ import AboutMeMob from "../HomePageMob/AboutMeMob.vue";
 const SkillsMob = defineAsyncComponent(() => import("../HomePageMob/SkillsMob.vue"));
 const ProjectsMob = defineAsyncComponent(() => import("../HomePageMob/ProjectsMob.vue"));
 const ContactMeMob = defineAsyncComponent(() => import("../HomePageMob/ContactMeMob.vue"));
-import NightclubModal from "../NightclubModal.vue";
+import SectionTitle from "../SectionTitle.vue";
+import SideBDock from "../SideBDock.vue";
+import { DOCK_ID, useSideB } from "../../composables/useSideB";
+import { isSplashOn } from "../../composables/useSplash";
+import { prefersReducedMotion } from "../../composables/useMotion";
+const SideBModal = defineAsyncComponent(() => import("../SideBModal.vue"));
 
 // One-shot timers that are cancelled when the page unmounts
 const timers = new Set();
@@ -29,216 +34,14 @@ const later = (fn, ms) => {
   return id;
 };
 
-const scrollBehavior = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+const scrollBehavior = () => (prefersReducedMotion() ? "auto" : "smooth");
 
 const desktopQuery = window.matchMedia("(min-width: 1024px)");
 const desktop = ref(desktopQuery.matches);
 const updateLayout = () => { desktop.value = desktopQuery.matches; };
 const currentSection = ref("");
 
-const { t, locale } = useI18n();
-// --- متغیرهای پری بخش About Me ---
-const fairyVideoRef = ref(null);
-const fairyAboutTriggered = ref(false);
-const fairyAboutLanded = ref(false);
-const fairyAboutExiting = ref(false);
-const showAboutBox = ref(false);
-const fairyAboutClickable = ref(false);
-const fairyAboutText = ref("");
-const fullAboutText = computed(() => t('fairy.about'));
-let typingAboutInterval = null;
-
-const playFairyVideo = () => {
-  if (!isDark.value || activeTheme.value || fairyAboutTriggered.value || !fairyVideoRef.value) return;
-  fairyAboutTriggered.value = true;
-  fairyVideoRef.value.currentTime = 1;
-  fairyVideoRef.value.play();
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      fairyAboutLanded.value = true;
-    });
-  });
-
-  // پس از 3.5 ثانیه (زمان رسیدن پری به مقصد)، دیالوگ با فید ظاهر و تایپ شروع می‌شود
-  later(() => {
-    if (!fairyAboutExiting.value && !activeTheme.value) {
-      showAboutBox.value = true;
-      startAboutTyping();
-    }
-  }, 3500);
-};
-
-const startAboutTyping = () => {
-  if (typingAboutInterval || fairyAboutText.value !== "") return;
-  let i = 0;
-  const textToType = fullAboutText.value;
-  typingAboutInterval = setInterval(() => {
-    if (i < textToType.length) {
-      fairyAboutText.value += textToType.charAt(i);
-      i++;
-    } else {
-      clearInterval(typingAboutInterval);
-      fairyAboutClickable.value = true;
-    }
-  }, 35);
-};
-
-// کنترل زمان، توقف و تایپ متن پری About Me
-const handleAboutFairyTimeUpdate = () => {
-  if (!fairyVideoRef.value) return;
-  if (!fairyAboutExiting.value && fairyVideoRef.value.currentTime >= 9) {
-    fairyVideoRef.value.pause();
-  }
-};
-
-const handleAboutFairyClick = () => {
-  if (!fairyAboutClickable.value || fairyAboutExiting.value || !fairyVideoRef.value) return;
-  fairyAboutClickable.value = false;
-  showAboutBox.value = false;
-  fairyVideoRef.value.currentTime = 0;
-  fairyVideoRef.value.play();
-
-  later(() => {
-    fairyAboutExiting.value = true;
-  }, 800);
-};
-
-const fairySkillsVideoRef = ref(null);
-const fairySkillsTriggered = ref(false);
-const fairySkillsLanded = ref(false);
-const fairySkillsExiting = ref(false);
-const showSkillsBox = ref(false);
-const fairySkillsClickable = ref(false);
-const fairySkillsText = ref("");
-const fullSkillsText = computed(() => t('fairy.skills'));
-let typingSkillsInterval = null;
-
-const playSkillsFairy = () => {
-  if (!isDark.value || activeTheme.value || fairySkillsTriggered.value || !fairySkillsVideoRef.value) return;
-  fairySkillsTriggered.value = true;
-  fairySkillsVideoRef.value.currentTime = 1;
-  fairySkillsVideoRef.value.play();
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      fairySkillsLanded.value = true;
-    });
-  });
-
-  later(() => {
-    if (!fairySkillsExiting.value && !activeTheme.value) {
-      showSkillsBox.value = true;
-      startSkillsTyping();
-    }
-  }, 3500);
-};
-
-const startSkillsTyping = () => {
-  if (typingSkillsInterval || fairySkillsText.value !== "") return;
-  let i = 0;
-  const textToType = fullSkillsText.value;
-  typingSkillsInterval = setInterval(() => {
-    if (i < textToType.length) {
-      fairySkillsText.value += textToType.charAt(i);
-      i++;
-    } else {
-      clearInterval(typingSkillsInterval);
-      fairySkillsClickable.value = true;
-    }
-  }, 35);
-};
-
-const handleSkillsFairyTimeUpdate = () => {
-  if (!fairySkillsVideoRef.value) return;
-  if (!fairySkillsExiting.value && fairySkillsVideoRef.value.currentTime >= 9) {
-    fairySkillsVideoRef.value.pause();
-  }
-};
-
-const handleSkillsFairyClick = () => {
-  if (!fairySkillsClickable.value || fairySkillsExiting.value || !fairySkillsVideoRef.value) return;
-  fairySkillsClickable.value = false;
-  showSkillsBox.value = false;
-  fairySkillsVideoRef.value.currentTime = 0;
-  fairySkillsVideoRef.value.play();
-
-  later(() => {
-    fairySkillsExiting.value = true;
-  }, 800);
-};
-
-// --- متغیرها و منطق پری بخش Contact ---
-const fairyContactVideoRef = ref(null);
-const fairyContactTriggered = ref(false);
-const fairyContactLanded = ref(false);
-const fairyContactExiting = ref(false);
-const showContactBox = ref(false);
-const fairyContactClickable = ref(false);
-const fairyContactText = ref("");
-const fullContactText = computed(() => t('fairy.contact'));
-let typingContactInterval = null;
-
-const playContactFairy = () => {
-  if (!isDark.value || activeTheme.value || fairyContactTriggered.value || !fairyContactVideoRef.value) return;
-  fairyContactTriggered.value = true;
-  fairyContactVideoRef.value.currentTime = 1;
-  fairyContactVideoRef.value.play();
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      fairyContactLanded.value = true;
-    });
-  });
-
-  later(() => {
-    if (!fairyContactExiting.value && !activeTheme.value) {
-      showContactBox.value = true;
-      startContactTyping();
-    }
-  }, 3500);
-};
-
-const startContactTyping = () => {
-  if (typingContactInterval || fairyContactText.value !== "") return;
-  let i = 0;
-  const textToType = fullContactText.value;
-  typingContactInterval = setInterval(() => {
-    if (i < textToType.length) {
-      fairyContactText.value += textToType.charAt(i);
-      i++;
-    } else {
-      clearInterval(typingContactInterval);
-      fairyContactClickable.value = true;
-    }
-  }, 35);
-};
-
-const handleContactFairyTimeUpdate = () => {
-  if (!fairyContactVideoRef.value) return;
-  if (!fairyContactExiting.value && fairyContactVideoRef.value.currentTime >= 9) {
-    fairyContactVideoRef.value.pause();
-  }
-};
-
-watch(locale, () => {
-  if (fairyAboutText.value !== "") fairyAboutText.value = fullAboutText.value;
-  if (fairySkillsText.value !== "") fairySkillsText.value = fullSkillsText.value;
-  if (fairyContactText.value !== "") fairyContactText.value = fullContactText.value;
-});
-
-const handleContactFairyClick = () => {
-  if (!fairyContactClickable.value || fairyContactExiting.value || !fairyContactVideoRef.value) return;
-  fairyContactClickable.value = false;
-  showContactBox.value = false;
-  fairyContactVideoRef.value.currentTime = 0;
-  fairyContactVideoRef.value.play();
-
-  later(() => {
-    fairyContactExiting.value = true;
-  }, 800);
-};
-
+const { t } = useI18n();
 function handleDisplay(targetId) {
   const el = document.getElementById(targetId);
   if (el) {
@@ -250,6 +53,25 @@ function handleDisplay(targetId) {
     console.error("Element not found for ID:", targetId);
   }
 }
+
+const trackSections = {
+  about: ["aboutMe", "aboutMeMob"],
+  experience: ["experience", "experience"],
+  skills: ["skills", "skillsMob"],
+  projects: ["projects", "projectsMob"],
+  contact: ["contact", "contactMob"],
+};
+
+const goToTrack = (track) => {
+  isModalOpen.value = false;
+  handleDisplay(trackSections[track][desktop.value ? 0 : 1]);
+  // Hand keyboard focus to the track once the page has settled there
+  later(() => {
+    const current = document.activeElement;
+    if (current !== document.body && current?.id !== DOCK_ID) return; // the visitor moved on
+    document.querySelector(`[data-side-b-track="${track}"]`)?.focus({ preventScroll: true });
+  }, 1000);
+};
 
 const props = defineProps({
   isMobile: Boolean,
@@ -281,9 +103,6 @@ const updateScrollState = () => {
     const { top } = el.getBoundingClientRect();
     if (top <= 400 && top + el.offsetHeight > 400) {
       currentSection.value = id;
-      if (id === "aboutMe") playFairyVideo();
-      if (id === "skills" && fairyAboutExiting.value) playSkillsFairy();
-      if (id === "contact" && fairySkillsExiting.value) playContactFairy();
       found = true;
       break;
     }
@@ -293,29 +112,28 @@ const updateScrollState = () => {
   }
 };
 
-// --- Nightclub Logic ---
-const isNightclubOpen = ref(false);
+// --- Side B: the club ---
+const { activeTheme, isUnlocked } = useSideB();
+const isModalOpen = ref(false);
+const isModalLoaded = ref(false); // fetched on first open, then kept for its transitions
 const showWelcomeAnimation = ref(false);
-const activeTheme = ref(null);
 let savedUserTheme = null; // dark/light choice to restore after the club
 
-const isShortcutLocked = ref(true);
-
 const welcomeVideoRef = ref(null);
-
-
 const audioRef = ref(null);
 const glowIntensity = ref(0);
 const frequencyBars = ref(new Array(40).fill(0));
 
 let audioCtx = null;
 let analyser = null;
+let volume = null;
 let dataArray = null;
 let animationId = null;
 
-const triggerNightclubEasterEgg = () => {
-  if (isNightclubOpen.value || activeTheme.value) return;
-  isNightclubOpen.value = true;
+const openModal = () => {
+  if (activeTheme.value) return;
+  isModalLoaded.value = true;
+  isModalOpen.value = true;
 };
 
 const handleKeyboardShortcut = (e) => {
@@ -327,33 +145,45 @@ const handleKeyboardShortcut = (e) => {
 
   if (e.ctrlKey && e.shiftKey && e.code === "KeyD") {
     e.preventDefault();
-    triggerNightclubEasterEgg();
+    openModal();
   }
 };
 
-const closeNightclubModal = () => {
-  isNightclubOpen.value = false;
+// Runs inside the click handler: iOS only allows sound that starts from a gesture
+const enterClub = () => {
+  isModalOpen.value = false;
+  savedUserTheme = isDark.value;
+  activeTheme.value = "techno";
+  startAudio();
+  playWelcomeAnimation();
 };
 
-const handleThemeSelection = (theme) => {
-  isNightclubOpen.value = false;
-  savedUserTheme = isDark.value;
-  activeTheme.value = theme;
+const startAudio = () => {
+  const audio = audioRef.value;
+  if (!audio) return;
+  audio.src = `/audio/${activeTheme.value}.mp3`;
 
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     analyser = audioCtx.createAnalyser();
     analyser.fftSize = 256;
     dataArray = new Uint8Array(analyser.frequencyBinCount);
+    volume = audioCtx.createGain();
+    audioCtx.createMediaElementSource(audio).connect(analyser).connect(volume).connect(audioCtx.destination);
   }
 
-  playWelcomeAnimation();
+  audioCtx.resume();
+  setVolume(0.25); // quiet under the intro, full once the club opens
+  audio.play().catch(() => {}); // the visuals still work without sound
 };
 
-const playWelcomeAnimation = () => {
+const setVolume = (level) => volume.gain.setTargetAtTime(level, audioCtx.currentTime, 0.3);
+
+const playWelcomeAnimation = async () => {
   showWelcomeAnimation.value = true;
   window.scrollTo({ top: 0, behavior: scrollBehavior() });
 
+  await nextTick(); // the video gets its src with activeTheme
   const video = welcomeVideoRef.value;
   if (!video) return finishIntro();
   // A stalled download must not leave the overlay up
@@ -383,23 +213,7 @@ const stopIntro = () => {
 
 const startNightclubExperience = () => {
   isDark.value = true;
-  if (!audioRef.value) return;
-
-  audioRef.value.src = `/audio/${activeTheme.value}.mp3`;
-
-  if (audioCtx && !audioRef.value.dataset.connected) {
-    const source = audioCtx.createMediaElementSource(audioRef.value);
-    source.connect(analyser);
-    analyser.connect(audioCtx.destination);
-    audioRef.value.dataset.connected = "true";
-  }
-
-  if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume();
-  }
-
-  audioRef.value.play().catch(() => {}); // the visuals still work without sound
-
+  setVolume(1);
   visualizeAudio();
 };
 
@@ -443,6 +257,7 @@ const exitNightclub = () => {
   if (savedUserTheme !== null) isDark.value = savedUserTheme;
   savedUserTheme = null;
 
+  isSplashOn.value = false;
   activeTheme.value = null;
 };
 
@@ -451,10 +266,6 @@ onMounted(() => {
   desktopQuery.addEventListener("change", updateLayout);
   window.addEventListener("scroll", handleScroll, { passive: true });
   window.addEventListener("keydown", handleKeyboardShortcut);
-
-  later(() => {
-    isShortcutLocked.value = false;
-  }, 4000);
 });
 
 onUnmounted(() => {
@@ -463,7 +274,6 @@ onUnmounted(() => {
   exitNightclub();
   timers.forEach(clearTimeout);
   timers.clear();
-  [typingAboutInterval, typingSkillsInterval, typingContactInterval].forEach(clearInterval);
   if (scrollFrame) cancelAnimationFrame(scrollFrame);
   audioCtx?.close();
   desktopQuery.removeEventListener("change", updateLayout);
@@ -512,54 +322,7 @@ onUnmounted(() => {
       <TopSectionMob @handleDisplay="handleDisplay" />
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden mt-24 mb-28 playtable" id="aboutMe">
-      <div class="col-span-full">
-        <div class="flex justify-center">
-          <h2
-            id="aboutMeTitle"
-            :class="[
-              'uppercase py-3 px-16 text-xl font-semibold transition-all duration-500 relative',
-              activeTheme
-                ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-                : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
-            ]">
-            <Transition name="fade">
-              <div
-                v-if="isDark && !activeTheme && showAboutBox && !fairyAboutExiting"
-                class="absolute bottom-[7rem] left-[-17rem] w-60 bg-neutral-900 border border-purple-500 text-neutral-100 p-4 rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.6)] z-[60] font-mono text-xs leading-relaxed normal-case">
-                {{ fairyAboutText }}<span v-if="!fairyAboutClickable" class="animate-pulse">_</span>
-                <div class="absolute bottom-[-6px] right-8 w-3 h-3 bg-neutral-900 border-b border-r border-purple-500 transform rotate-45"></div>
-              </div>
-            </Transition>
-
-            <video
-              v-if="isDark && !activeTheme"
-              v-show="fairyAboutTriggered"
-              ref="fairyVideoRef"
-              src="/video/fairy.mp4"
-              muted
-              playsinline
-              controlsList="nodownload no-remote-playback noremoteplayback"
-              disablePictureInPicture
-              disableRemotePlayback
-              aria-hidden="true"
-              tabindex="-1"
-              data-idm-disabled="true"
-              idm-skip="true"
-              @contextmenu.prevent
-              @click="handleAboutFairyClick"
-              @timeupdate="handleAboutFairyTimeUpdate"
-              :class="[
-                'absolute z-50 w-28 top-[-2.5rem] left-[-9.5rem]',
-                fairyAboutClickable && !fairyAboutExiting ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none',
-                !fairyAboutLanded && !fairyAboutExiting ? '-translate-x-[100vw] translate-y-[90px] transition-all duration-[3500ms] ease-out' : '',
-                fairyAboutLanded && !fairyAboutExiting ? 'translate-x-0 translate-y-0 transition-all duration-[3500ms] ease-out' : '',
-                fairyAboutExiting ? '-translate-x-[100vw] translate-y-[90px] transition-all duration-[3500ms] ease-in-out' : '',
-              ]"></video>
-
-            {{ activeTheme ? t('aboutMe.sysTitle') : t('aboutMe.title') }}
-          </h2>
-        </div>
-      </div>
+      <SectionTitle track="about" :title="t('aboutMe.title')" :sys-title="t('aboutMe.sysTitle')" />
       <AboutMe :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
     <div v-if="!desktop" class="col-span-full lg:hidden block mt-24 playtable" id="aboutMeMob">
@@ -568,121 +331,21 @@ onUnmounted(() => {
 
     <Experience />
     <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="skills">
-      <div class="col-span-full flex justify-center">
-        <h2
-          id="skillsTitle"
-          :class="[
-            'uppercase px-16 py-3 text-xl font-semibold transition-all duration-500 relative',
-            activeTheme
-              ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-              : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
-          ]">
-          <Transition name="fade">
-            <div
-              v-if="isDark && !activeTheme && showSkillsBox && !fairySkillsExiting"
-              class="absolute bottom-[7rem] right-[-17rem] w-60 bg-neutral-900 border border-purple-500 text-neutral-100 p-4 rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.6)] z-[10] font-mono text-xs leading-relaxed normal-case">
-              {{ fairySkillsText }}<span v-if="!fairySkillsClickable" class="animate-pulse">_</span>
-              <div class="absolute bottom-[-6px] left-8 w-3 h-3 bg-neutral-900 border-b border-l border-purple-500 transform rotate-45"></div>
-            </div>
-          </Transition>
-
-          <video
-            v-if="isDark && !activeTheme"
-            v-show="fairySkillsTriggered"
-            ref="fairySkillsVideoRef"
-            src="/video/fairy.mp4"
-            muted
-            playsinline
-            controlsList="nodownload no-remote-playback noremoteplayback"
-            disablePictureInPicture
-            disableRemotePlayback
-            aria-hidden="true"
-            tabindex="-1"
-            data-idm-disabled="true"
-            idm-skip="true"
-            @contextmenu.prevent
-            @click="handleSkillsFairyClick"
-            @timeupdate="handleSkillsFairyTimeUpdate"
-            :class="[
-              'absolute z-50 w-28 top-[-2.5rem] right-[-9.5rem] -scale-x-100',
-              fairySkillsClickable && !fairySkillsExiting ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none',
-              !fairySkillsLanded && !fairySkillsExiting ? 'translate-x-[100vw] translate-y-[90px] transition-all duration-[3500ms] ease-out' : '',
-              fairySkillsLanded && !fairySkillsExiting ? 'translate-x-0 translate-y-0 transition-all duration-[3500ms] ease-out' : '',
-              fairySkillsExiting ? 'translate-x-[100vw] translate-y-[90px] transition-all duration-[3500ms] ease-in-out' : '',
-            ]"></video>
-
-          {{ activeTheme ? t('skills.sysTitle') : t('skills.title') }}
-        </h2>
-      </div>
+      <SectionTitle track="skills" :title="t('skills.title')" :sys-title="t('skills.sysTitle')" />
       <Skills :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
     <div v-if="!desktop" class="col-span-full lg:hidden block" id="skillsMob">
       <SkillsMob @handleDisplay="handleDisplay" />
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="projects">
-      <div class="col-span-full flex justify-center">
-        <h2
-          :class="[
-            'uppercase px-16 py-3 text-xl font-semibold transition-all duration-500',
-            activeTheme
-              ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-              : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
-          ]">
-          {{ activeTheme ? t('projects.sysTitle') : t('projects.title') }}
-        </h2>
-      </div>
+      <SectionTitle track="projects" :title="t('projects.title')" :sys-title="t('projects.sysTitle')" />
       <Projects :activeTheme="activeTheme" :glowIntensity="glowIntensity" />
     </div>
     <div v-if="!desktop" class="col-span-full lg:hidden block mb-28" id="projectsMob">
       <ProjectsMob :activeTheme="activeTheme" :glowIntensity="glowIntensity" />
     </div>
     <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="contact">
-      <div class="col-span-full flex justify-center">
-        <h2
-          id="contactTitle"
-          :class="[
-            'uppercase px-14 py-3 text-xl font-semibold transition-all duration-500 relative',
-            activeTheme
-              ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-              : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
-          ]">
-          <Transition name="fade">
-            <div
-              v-if="isDark && !activeTheme && showContactBox && !fairyContactExiting"
-              class="absolute bottom-[7rem] left-[-17rem] w-60 bg-neutral-900 border border-purple-500 text-neutral-100 p-4 rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.6)] z-[60] font-mono text-xs leading-relaxed normal-case">
-              {{ fairyContactText }}<span v-if="!fairyContactClickable" class="animate-pulse">_</span>
-              <div class="absolute bottom-[-6px] right-8 w-3 h-3 bg-neutral-900 border-b border-r border-purple-500 transform rotate-45"></div>
-            </div>
-          </Transition>
-
-          <video
-            v-if="isDark && !activeTheme"
-            v-show="fairyContactTriggered"
-            ref="fairyContactVideoRef"
-            src="/video/fairy.mp4"
-            muted
-            playsinline
-            controlsList="nodownload no-remote-playback noremoteplayback"
-            disablePictureInPicture
-            disableRemotePlayback
-            aria-hidden="true"
-            tabindex="-1"
-            data-idm-disabled="true"
-            idm-skip="true"
-            @contextmenu.prevent
-            @click="handleContactFairyClick"
-            @timeupdate="handleContactFairyTimeUpdate"
-            :class="[
-              'absolute z-50 w-28 top-[-2.5rem] left-[-9.5rem]',
-              fairyContactClickable && !fairyContactExiting ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none',
-              !fairyContactLanded && !fairyContactExiting ? '-translate-x-[100vw] translate-y-[90px] transition-all duration-[3500ms] ease-out' : '',
-              fairyContactLanded && !fairyContactExiting ? 'translate-x-0 translate-y-0 transition-all duration-[3500ms] ease-out' : '',
-              fairyContactExiting ? '-translate-x-[100vw] translate-y-[90px] transition-all duration-[3500ms] ease-in-out' : '',
-            ]"></video>
-
-          {{ activeTheme ? t('contact.sysTitle') : t('contact.title') }}
-        </h2>
-      </div>
+      <SectionTitle track="contact" :title="t('contact.title')" :sys-title="t('contact.sysTitle')" />
       <ContactMe :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
     <div v-if="!desktop" class="col-span-full lg:hidden block mb-28" id="contactMob">
@@ -703,14 +366,15 @@ onUnmounted(() => {
       <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
     </svg>
   </button>
-  <NightclubModal :isOpen="isNightclubOpen" :isLocked="isShortcutLocked" @close="closeNightclubModal" @selectTheme="handleThemeSelection" @unlock="isShortcutLocked = false" />
+  <SideBDock :glow-intensity="glowIntensity" :modal-open="isModalOpen" @open="openModal" @play="enterClub" @stop="exitNightclub" @goto="goToTrack" />
+  <SideBModal v-if="isModalLoaded" :open="isModalOpen" @close="isModalOpen = false" @play="enterClub" @goto="goToTrack" />
 
   <Teleport to="body">
     <Transition name="image-fade">
       <div v-show="showWelcomeAnimation" class="fixed inset-0 z-[200] flex items-center justify-center backdrop-blur-sm">
         <video
           ref="welcomeVideoRef"
-          :src="isNightclubOpen || activeTheme ? '/video/welcome2.mp4' : undefined"
+          :src="activeTheme || (isModalOpen && isUnlocked) ? '/video/welcome2.mp4' : undefined"
           muted
           playsinline
           preload="auto"

@@ -206,9 +206,9 @@ onUnmounted(() => {
           :ref="(el) => (sectionRefs[6] = el)"
           class="col-span-3 hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[6] }">
-          <svg class="size-16" fill="#000000" viewBox="-2.4 -2.4 28.80 28.80" role="img" xmlns="http://www.w3.org/2000/svg" stroke="#000000">
+          <svg class="size-16 text-black dark:text-white" fill="currentColor" viewBox="-2.4 -2.4 28.80 28.80" role="img" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
             <g id="SVGRepo_bgCarrier" stroke-width="0" transform="translate(1.92,1.92), scale(0.84)">
-              <rect x="-2.4" y="-2.4" width="28.80" height="28.80" rx="14.4" fill="#ffffff" strokewidth="0"></rect>
+              <rect x="-2.4" y="-2.4" width="28.80" height="28.80" rx="14.4" class="fill-white dark:fill-black" stroke="none"></rect>
             </g>
             <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="0.096"></g>
             <g id="SVGRepo_iconCarrier">

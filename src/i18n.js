@@ -7,9 +7,11 @@ const defaultLocale = 'en';
 
 // Try to get saved locale from localStorage
 const getSavedLocale = () => {
-  const saved = localStorage.getItem('user-locale');
-  if (saved && (saved === 'en' || saved === 'fa')) {
-    return saved;
+  try {
+    const saved = localStorage.getItem('user-locale');
+    if (saved === 'en' || saved === 'fa') return saved;
+  } catch {
+    // Storage is blocked: use the default
   }
   return defaultLocale;
 };

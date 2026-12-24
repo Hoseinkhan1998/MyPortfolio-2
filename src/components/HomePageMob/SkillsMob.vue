@@ -3,6 +3,7 @@ import SkillGroups from "../SkillGroups.vue";
 import { ref, onMounted, onUnmounted } from "vue";
 import { isDark } from "../../composables/useTheme";
 import Divider from "../Divider.vue";
+import SectionTitle from "../SectionTitle.vue";
 import { useI18n } from "vue-i18n";
 
 const emit = defineEmits(["handleDisplay"]);
@@ -44,9 +45,7 @@ onUnmounted(() => {
 
 <template>
   <div class="grid grid-cols-12">
-    <div class="col-span-full flex justify-center">
-      <h2 class="border-[6px] uppercase border-neutral-900 dark:border-neutral-100 border-solid px-16 py-3 text-xl font-semibold">{{ t('skills.title') }}</h2>
-    </div>
+    <SectionTitle track="skills" :title="t('skills.title')" />
     <!-- skils -->
     <div class="col-span-full flex mt-20 mb-16 justify-center">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 w-full max-w-sm md:max-w-2xl px-4">
@@ -160,9 +159,9 @@ onUnmounted(() => {
           :ref="(el) => (sectionRefs[6] = el)"
           class="hover:!scale-110 transition-all duration-300 gap-4 flex flex-col justify-center items-center animate-section"
           :class="{ visible: sectionVisibility[6] }">
-          <svg class="size-16" fill="#000000" viewBox="-2.4 -2.4 28.80 28.80" role="img" xmlns="http://www.w3.org/2000/svg" stroke="#000000">
+          <svg class="size-16 text-black dark:text-white" fill="currentColor" viewBox="-2.4 -2.4 28.80 28.80" role="img" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
             <g id="SVGRepo_bgCarrier" stroke-width="0" transform="translate(1.92,1.92), scale(0.84)">
-              <rect x="-2.4" y="-2.4" width="28.80" height="28.80" rx="14.4" fill="#ffffff" strokewidth="0"></rect>
+              <rect x="-2.4" y="-2.4" width="28.80" height="28.80" rx="14.4" class="fill-white dark:fill-black" stroke="none"></rect>
             </g>
             <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="0.096"></g>
             <g id="SVGRepo_iconCarrier">

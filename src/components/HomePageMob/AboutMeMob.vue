@@ -2,6 +2,8 @@
 import { ref, onMounted, onUnmounted } from "vue";
 import { isDark } from "../../composables/useTheme";
 import Divider from "../Divider.vue";
+import SplashSecret from "../SplashSecret.vue";
+import SectionTitle from "../SectionTitle.vue";
 import BorderGlow from "../BorderGlow.vue";
 import { useI18n } from "vue-i18n";
 
@@ -22,23 +24,6 @@ const { t } = useI18n();
 const sectionVisibility = ref([false, false, false, false, false, false, false]);
 const sectionRefs = ref([]);
 let observer;
-
-const easterEggWords = ["press", "ctrl", "shift", "F"];
-const activeWordIndex = ref(-1);
-
-const handleEasterEggMouseMove = (e) => {
-  const container = e.currentTarget;
-  if (!container) return;
-  const rect = container.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const wordCount = easterEggWords.length;
-  const index = Math.floor((x / rect.width) * wordCount);
-  activeWordIndex.value = Math.max(0, Math.min(wordCount - 1, index));
-};
-
-const handleEasterEggMouseLeave = () => {
-  activeWordIndex.value = -1;
-};
 
 onMounted(() => {
   observer = new IntersectionObserver(
@@ -67,19 +52,7 @@ onUnmounted(() => {
 <template>
   <div class="grid grid-cols-12">
     <!-- Header Title -->
-    <div class="col-span-full">
-      <div class="flex justify-center">
-        <h2
-          :class="[
-            'uppercase py-3 px-14 text-xl font-semibold transition-all duration-500',
-            activeTheme
-              ? 'border-2 border-current animate-neon-chroma font-mono tracking-widest text-white shadow-[0_0_20px_currentColor]'
-              : 'border-[6px] border-neutral-900 dark:border-neutral-100 border-solid',
-          ]">
-          {{ activeTheme ? t('aboutMe.sysTitle') : t('aboutMe.title') }}
-        </h2>
-      </div>
-    </div>
+    <SectionTitle track="about" :title="t('aboutMe.title')" :sys-title="t('aboutMe.sysTitle')" />
 
     <!-- Bio Section -->
     <div class="col-span-full mt-10">
@@ -304,25 +277,7 @@ onUnmounted(() => {
                 {{ t('aboutMe.aiDescDesktop') }}
               </p>
 
-              <!-- Nightclub Mode Easter Egg for Mobile -->
-              <div
-                v-if="activeTheme"
-                class="mt-6 pt-3 pb-1 w-full flex items-center justify-center gap-2 select-none cursor-pointer min-h-[44px] rounded-lg transition-all duration-500 hover:bg-purple-950/20"
-                @mousemove="handleEasterEggMouseMove"
-                @mouseleave="handleEasterEggMouseLeave">
-                <div
-                  v-for="(word, index) in easterEggWords"
-                  :key="index"
-                  @touchstart="activeWordIndex = index"
-                  class="transition-all duration-700 ease-out font-mono text-xs font-bold tracking-widest px-2 py-0.5 rounded-md"
-                  :class="[
-                    activeWordIndex === index
-                      ? 'opacity-100 scale-110 text-purple-300 drop-shadow-[0_0_12px_rgba(192,132,252,0.95)] bg-purple-900/40 border border-purple-500/50'
-                      : 'opacity-40 text-purple-400/30 border border-transparent'
-                  ]">
-                  {{ word }}
-                </div>
-              </div>
+              <SplashSecret v-if="activeTheme" />
             </div>
           </BorderGlow>
         </div>

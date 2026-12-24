@@ -27,7 +27,7 @@ const { t, locale } = useI18n();
         </div>
       </div>
       <div class="bg-information relative col-span-full h-[50vh] -mt-[50vh] z-10">
-        <div class="bottom-5 absolute flex items-end justify-between gap-5 w-full px-5">
+        <div class="bottom-5 [@media(max-height:620px)]:bottom-10 absolute flex items-end justify-between gap-5 w-full px-5">
           <div :class="['flex flex-col text-neutral-100', locale === 'fa' ? 'text-right items-end' : 'text-left items-start']">
             <p class="font-semibold text-xl">{{ t('topSection.hi') }}</p>
             <h1 class="text-2xl sm:text-3xl font-semibold">{{ t('topSection.name') }}</h1>

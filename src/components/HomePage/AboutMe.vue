@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from "vue";
 import { isDark } from "../../composables/useTheme";
 import Divider from "../Divider.vue";
+import SplashSecret from "../SplashSecret.vue";
 import BorderGlow from "../BorderGlow.vue";
 import { defineAsyncComponent } from "vue";
 const MagicRings = defineAsyncComponent(() => import("../MagicRings.vue"));
@@ -25,23 +26,6 @@ const lastCard = ref(null);
 const ringOpacity = ref(0);
 const sectionVisibility = ref([false, false, false, false, false, false, false]);
 const { t } = useI18n();
-
-const easterEggWords = ["press", "ctrl", "shift", "F"];
-const activeWordIndex = ref(-1);
-
-const handleEasterEggMouseMove = (e) => {
-  const container = e.currentTarget;
-  if (!container) return;
-  const rect = container.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const wordCount = easterEggWords.length;
-  const index = Math.floor((x / rect.width) * wordCount);
-  activeWordIndex.value = Math.max(0, Math.min(wordCount - 1, index));
-};
-
-const handleEasterEggMouseLeave = () => {
-  activeWordIndex.value = -1;
-};
 
 const FADE_DISTANCE = 360;
 let scrollFrame = 0;
@@ -387,25 +371,7 @@ onUnmounted(() => {
               </p>
             </div>
 
-            <!-- Nightclub Mode Easter Egg -->
-            <div
-              v-if="activeTheme"
-              class="mt-8 pt-4 pb-2 w-full flex items-center justify-center gap-2 md:gap-3 select-none cursor-pointer min-h-[48px] rounded-lg transition-all duration-500 hover:bg-purple-950/20"
-              @mousemove="handleEasterEggMouseMove"
-              @mouseleave="handleEasterEggMouseLeave">
-              <div
-                v-for="(word, index) in easterEggWords"
-                :key="index"
-                @mouseenter="activeWordIndex = index"
-                class="transition-all duration-700 ease-out font-mono text-xs md:text-sm font-bold tracking-widest px-2.5 py-1 rounded-md"
-                :class="[
-                  activeWordIndex === index
-                    ? 'opacity-100 scale-110 text-purple-300 drop-shadow-[0_0_15px_rgba(192,132,252,0.95)] bg-purple-900/40 border border-purple-500/50'
-                    : 'opacity-0 scale-90 text-purple-500/0 border border-transparent'
-                ]">
-                {{ word }}
-              </div>
-            </div>
+            <SplashSecret v-if="activeTheme" />
           </div>
           </BorderGlow>
         </div>

@@ -1,30 +1,34 @@
 <script setup>
-import { ref, onMounted, onUnmounted, watch } from "vue";
+import { onMounted, onUnmounted, watch } from "vue";
 import { defineAsyncComponent } from "vue";
 const SplashCursor = defineAsyncComponent(() => import("./components/SplashCursor.vue"));
 import { useI18n } from 'vue-i18n';
+import { isSplashOn } from './composables/useSplash.js';
 import { setDocumentDirection } from './i18n.js';
 
-const showSplashCursor = ref(false);
 const { locale, t } = useI18n();
 
 watch(locale, (newLocale) => {
   setDocumentDirection(newLocale);
   document.title = t('topSection.name') + ' | ' + t('topSection.role');
   document.querySelector('meta[name=description]')?.setAttribute('content', t('aboutMe.bio').split('\n')[0]);
-  localStorage.setItem('user-locale', newLocale);
+  try {
+    localStorage.setItem('user-locale', newLocale);
+  } catch {
+    // Storage is blocked: the choice lasts for this visit
+  }
 }, { immediate: true });
 
 const handleKeyDown = (e) => {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.code === "KeyF" || e.key === "F" || e.key === "f")) {
     e.preventDefault();
-    showSplashCursor.value = !showSplashCursor.value;
+    isSplashOn.value = !isSplashOn.value;
     return;
   }
 
-  if (e.code === "Escape" && showSplashCursor.value) {
+  if (e.code === "Escape" && isSplashOn.value) {
     e.preventDefault();
-    showSplashCursor.value = false;
+    isSplashOn.value = false;
   }
 };
 
@@ -42,7 +46,7 @@ onUnmounted(() => {
     <div class="col-span-full">
       <router-view></router-view>
     </div>
-    <SplashCursor v-if="showSplashCursor" />
+    <SplashCursor v-if="isSplashOn" />
   </div>
 </template>
 
