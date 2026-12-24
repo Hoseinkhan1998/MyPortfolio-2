@@ -1,23 +1,26 @@
 <script setup>
-import { ref, onMounted, onUnmounted, computed, watch } from "vue";
+import { defineAsyncComponent, ref, onMounted, onUnmounted, computed, watch } from "vue";
 import { isDark } from "../../composables/useTheme";
 import { useI18n } from "vue-i18n";
 import TopSection from "./TopSection.vue";
 import Header from "./Header.vue";
 import AboutMe from "./AboutMe.vue";
 import Experience from "../Experience.vue";
-import Skills from "./Skills.vue";
-import Projects from "./Projects.vue";
-import ContactMe from "./ContactMe.vue";
+const Skills = defineAsyncComponent(() => import("./Skills.vue"));
+const Projects = defineAsyncComponent(() => import("./Projects.vue"));
+const ContactMe = defineAsyncComponent(() => import("./ContactMe.vue"));
 import Footer from "./Footer.vue";
 import HeaderMob from "../HomePageMob/HeaderMob.vue";
 import TopSectionMob from "../HomePageMob/TopSectionMob.vue";
 import AboutMeMob from "../HomePageMob/AboutMeMob.vue";
-import SkillsMob from "../HomePageMob/SkillsMob.vue";
-import ProjectsMob from "../HomePageMob/ProjectsMob.vue";
-import ContactMeMob from "../HomePageMob/ContactMeMob.vue";
+const SkillsMob = defineAsyncComponent(() => import("../HomePageMob/SkillsMob.vue"));
+const ProjectsMob = defineAsyncComponent(() => import("../HomePageMob/ProjectsMob.vue"));
+const ContactMeMob = defineAsyncComponent(() => import("../HomePageMob/ContactMeMob.vue"));
 import NightclubModal from "../NightclubModal.vue";
 
+const desktopQuery = window.matchMedia("(min-width: 1024px)");
+const desktop = ref(desktopQuery.matches);
+const updateLayout = () => { desktop.value = desktopQuery.matches; };
 const currentSection = ref("");
 
 const { t, locale } = useI18n();
@@ -229,7 +232,7 @@ function handleDisplay(targetId) {
     setTimeout(() => {
       const top = el.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({ top: top - 110, behavior: "smooth" });
-    }, 300);
+    }, desktop.value ? 300 : 0);
   } else {
     console.error("Element not found for ID:", targetId);
   }
@@ -247,7 +250,7 @@ const scrollToTop = () => {
 
 const sectionIds = ["aboutMe", "experience", "skills", "projects", "contact", "aboutMeMob", "skillsMob", "projectsMob", "contactMob"];
 const handleScroll = () => {
-  const playtableElement = document.querySelector(".playtable");
+  const playtableElement = document.getElementById(desktop.value ? "aboutMe" : "aboutMeMob");
   if (playtableElement) {
     const { top } = playtableElement.getBoundingClientRect();
     showScrollToTop.value = window.scrollY > top;
@@ -278,9 +281,9 @@ const activeTheme = ref(null);
 const savedUserTheme = ref(false);
 
 const isShortcutLocked = ref(true);
-const welcomeVideoSrc = ref("");
+
 const welcomeVideoRef = ref(null);
-const fairyVideoSrc = ref("");
+
 
 const audioRef = ref(null);
 const glowIntensity = ref(0);
@@ -405,25 +408,10 @@ const exitNightclub = () => {
 };
 
 // --- Lifecycle Hooks ---
-onMounted(async () => {
+onMounted(() => {
+  desktopQuery.addEventListener("change", updateLayout);
   window.addEventListener("scroll", handleScroll);
   window.addEventListener("keydown", handleKeyboardShortcut);
-
-  try {
-    const fairyRes = await fetch("/video/fairy.mp4");
-    const fairyBlob = await fairyRes.blob();
-    fairyVideoSrc.value = URL.createObjectURL(fairyBlob);
-  } catch (e) {
-    fairyVideoSrc.value = "/video/fairy.mp4";
-  }
-
-  try {
-    const welcomeRes = await fetch("/video/welcome2.mp4");
-    const welcomeBlob = await welcomeRes.blob();
-    welcomeVideoSrc.value = URL.createObjectURL(welcomeBlob);
-  } catch (e) {
-    welcomeVideoSrc.value = "/video/welcome2.mp4";
-  }
 
   setTimeout(() => {
     isShortcutLocked.value = false;
@@ -436,12 +424,7 @@ onUnmounted(() => {
   if (animationId) cancelAnimationFrame(animationId);
   if (audioCtx) audioCtx.close();
 
-  if (fairyVideoSrc.value && fairyVideoSrc.value.startsWith("blob:")) {
-    URL.revokeObjectURL(fairyVideoSrc.value);
-  }
-  if (welcomeVideoSrc.value && welcomeVideoSrc.value.startsWith("blob:")) {
-    URL.revokeObjectURL(welcomeVideoSrc.value);
-  }
+  desktopQuery.removeEventListener("change", updateLayout);
 });
 </script>
 
@@ -470,23 +453,23 @@ onUnmounted(() => {
       'grid grid-cols-12 transition-colors duration-1000 relative z-20 overflow-x-clip',
       activeTheme ? 'bg-black/90 text-white' : 'bg-neutral-200 text-neutral-900 dark:text-neutral-100 dark:bg-black',
     ]">
-    <div class="col-span-full z-20 sticky top-0 lg:block hidden">
+    <div v-if="desktop" class="col-span-full z-20 sticky top-0 lg:block hidden">
       <div class="bg-black/65 text-white px-5 py-4 backdrop-blur-sm">
         <Header :currentSection="currentSection" :activeTheme="activeTheme" :frequencyBars="frequencyBars" @handleDisplay="handleDisplay" />
       </div>
     </div>
-    <div class="col-span-full z-20 sticky top-0 lg:hidden block">
+    <div v-if="!desktop" class="col-span-full z-20 sticky top-0 lg:hidden block">
       <div class="bg-neutral-100/95 dark:bg-neutral-900/95 text-white px-5 py-4">
         <HeaderMob :currentSection="currentSection" @handleDisplay="handleDisplay" />
       </div>
     </div>
-    <div class="col-span-full lg:block hidden -mt-24">
+    <div v-if="desktop" class="col-span-full lg:block hidden -mt-24">
       <TopSection :activeTheme="activeTheme" :showWelcomeAnimation="showWelcomeAnimation" @handleDisplay="handleDisplay" />
     </div>
-    <div class="col-span-full lg:hidden block -mt-[12vh]" style="height: 80vh">
+    <div v-if="!desktop" class="col-span-full lg:hidden block -mt-[12vh]" style="height: 80vh">
       <TopSectionMob @handleDisplay="handleDisplay" />
     </div>
-    <div class="col-span-full lg:block hidden mt-24 mb-28 playtable" id="aboutMe">
+    <div v-if="desktop" class="col-span-full lg:block hidden mt-24 mb-28 playtable" id="aboutMe">
       <div class="col-span-full">
         <div class="flex justify-center">
           <div
@@ -510,7 +493,7 @@ onUnmounted(() => {
               v-if="isDark && !activeTheme"
               v-show="fairyAboutTriggered"
               ref="fairyVideoRef"
-              :src="fairyVideoSrc"
+              src="/video/fairy.mp4"
               muted
               playsinline
               controlsList="nodownload no-remote-playback noremoteplayback"
@@ -537,12 +520,12 @@ onUnmounted(() => {
       </div>
       <AboutMe :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
-    <div class="col-span-full lg:hidden block mt-24 playtable" id="aboutMeMob">
+    <div v-if="!desktop" class="col-span-full lg:hidden block mt-24 playtable" id="aboutMeMob">
       <AboutMeMob :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
 
     <Experience />
-    <div class="col-span-full lg:block hidden mb-28" id="skills">
+    <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="skills">
       <div class="col-span-full flex justify-center">
         <div
           id="skillsTitle"
@@ -565,7 +548,7 @@ onUnmounted(() => {
             v-if="isDark && !activeTheme"
             v-show="fairySkillsTriggered"
             ref="fairySkillsVideoRef"
-            :src="fairyVideoSrc"
+            src="/video/fairy.mp4"
             muted
             playsinline
             controlsList="nodownload no-remote-playback noremoteplayback"
@@ -591,10 +574,10 @@ onUnmounted(() => {
       </div>
       <Skills :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
-    <div class="col-span-full lg:hidden block" id="skillsMob">
+    <div v-if="!desktop" class="col-span-full lg:hidden block" id="skillsMob">
       <SkillsMob @handleDisplay="handleDisplay" />
     </div>
-    <div class="col-span-full lg:block hidden mb-28" id="projects">
+    <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="projects">
       <div class="col-span-full flex justify-center">
         <div
           :class="[
@@ -608,10 +591,10 @@ onUnmounted(() => {
       </div>
       <Projects :activeTheme="activeTheme" :glowIntensity="glowIntensity" />
     </div>
-    <div class="col-span-full lg:hidden block mb-28" id="projectsMob">
+    <div v-if="!desktop" class="col-span-full lg:hidden block mb-28" id="projectsMob">
       <ProjectsMob :activeTheme="activeTheme" :glowIntensity="glowIntensity" />
     </div>
-    <div class="col-span-full lg:block hidden mb-28" id="contact">
+    <div v-if="desktop" class="col-span-full lg:block hidden mb-28" id="contact">
       <div class="col-span-full flex justify-center">
         <div
           id="contactTitle"
@@ -634,7 +617,7 @@ onUnmounted(() => {
             v-if="isDark && !activeTheme"
             v-show="fairyContactTriggered"
             ref="fairyContactVideoRef"
-            :src="fairyVideoSrc"
+            src="/video/fairy.mp4"
             muted
             playsinline
             controlsList="nodownload no-remote-playback noremoteplayback"
@@ -660,15 +643,15 @@ onUnmounted(() => {
       </div>
       <ContactMe :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
-    <div class="col-span-full lg:hidden block mb-28" id="contactMob">
+    <div v-if="!desktop" class="col-span-full lg:hidden block mb-28" id="contactMob">
       <ContactMeMob @handleDisplay="handleDisplay" />
     </div>
-    <div class="col-span-full">
+    <div class="col-span-full pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
       <Footer :currentSection="currentSection" :activeTheme="activeTheme" :glowIntensity="glowIntensity" @handleDisplay="handleDisplay" />
     </div>
   </div>
 
-  <button v-if="showScrollToTop" @click="scrollToTop" class="fixed bottom-4 z-30 left-4">
+  <button v-if="showScrollToTop" @click="scrollToTop" class="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-4 z-30 left-4">
     <div class="bg-neutral-700 text-white p-1">
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
         <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
@@ -682,7 +665,7 @@ onUnmounted(() => {
       <div v-show="showWelcomeAnimation" class="fixed inset-0 z-[200] flex items-center justify-center backdrop-blur-sm">
         <video
           ref="welcomeVideoRef"
-          :src="welcomeVideoSrc"
+          :src="isNightclubOpen || activeTheme ? '/video/welcome2.mp4' : undefined"
           muted
           playsinline
           preload="auto"

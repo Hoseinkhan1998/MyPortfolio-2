@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, onMounted, onUnmounted } from "vue";
+import { ref, watch } from "vue";
 import { isDark } from "../../composables/useTheme";
 import ParticleText from "../ParticleText.vue";
 import { useI18n } from "vue-i18n";
@@ -17,24 +17,6 @@ const props = defineProps({
 });
 
 const djVideoRef = ref(null);
-const djVideoSrc = ref("");
-
-onMounted(async () => {
-  try {
-    const res = await fetch("/video/hoseindj.mp4");
-    const blob = await res.blob();
-    djVideoSrc.value = URL.createObjectURL(blob);
-  } catch (err) {
-    djVideoSrc.value = "/video/hoseindj.mp4";
-  }
-});
-
-onUnmounted(() => {
-  if (djVideoSrc.value && djVideoSrc.value.startsWith("blob:")) {
-    URL.revokeObjectURL(djVideoSrc.value);
-  }
-});
-
 watch(
   () => props.showWelcomeAnimation,
   (newVal) => {
@@ -127,7 +109,7 @@ const { t, locale } = useI18n();
         <div class="col-span-6 ps-20 relative">
           <video
             ref="djVideoRef"
-            :src="djVideoSrc"
+            :src="activeTheme ? '/video/hoseindj.mp4' : undefined"
             muted
             playsinline
             preload="auto"

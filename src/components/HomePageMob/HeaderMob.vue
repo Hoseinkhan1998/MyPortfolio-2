@@ -1,5 +1,4 @@
 <script setup>
-import { ref, onMounted, onUnmounted, watch } from "vue";
 import { isDark, toggleDark } from "../../composables/useTheme";
 import { useI18n } from "vue-i18n";
 
@@ -13,38 +12,19 @@ const props = defineProps({
   currentSection: String,
 });
 
-const isMenuOpen = ref(false);
-function toggleMenu() {
-  isMenuOpen.value = !isMenuOpen.value;
-}
-
-const menuRef = ref(null); // Ref برای منوی دراپ‌دون
-const buttonRef = ref(null); // Ref برای دکمه همبرگر
+const links = [
+  ["aboutMeMob", "aboutMe", "M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"],
+  ["experience", "experience", "M9 6V3h6v3M2 6h20v14H2zM2 11l10 3 10-3M12 13v3"],
+  ["skillsMob", "skills", "M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"],
+  ["projectsMob", "projects", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
+  ["contactMob", "contact", "M2 5h20v14H2zM2 6l10 8L22 6"],
+];
 const { t, locale } = useI18n();
 
 const toggleLanguage = () => {
   locale.value = locale.value === 'en' ? 'fa' : 'en';
 };
 
-function handleClickOutside(event) {
-  if (menuRef.value && !menuRef.value.contains(event.target) && buttonRef.value && !buttonRef.value.contains(event.target)) {
-    isMenuOpen.value = false;
-  }
-}
-
-// اضافه کردن و حذف event listener هنگام باز/بسته شدن منو
-watch(isMenuOpen, (isOpen) => {
-  if (isOpen) {
-    document.addEventListener("click", handleClickOutside);
-  } else {
-    document.removeEventListener("click", handleClickOutside);
-  }
-});
-
-// حذف event listener هنگام unmount شدن کامپوننت
-onUnmounted(() => {
-  document.removeEventListener("click", handleClickOutside);
-});
 </script>
 
 <template>
@@ -80,97 +60,30 @@ onUnmounted(() => {
         </div>
       </div>
     </div>
-    <div class="col-span-6 flex justify-end">
-      <div class="relative">
-        <!-- تغییر در دکمه همبرگر -->
-        <button ref="buttonRef" class="mt-2 z-30 text-neutral-900 dark:text-neutral-100 swap swap-rotate" @click="toggleMenu">
-          <input type="checkbox" :checked="isMenuOpen" />
-          <!-- آیکون همبرگر -->
-          <svg class="swap-off fill-current" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 512 512">
-            <path d="M64,384H448V341.33H64Zm0-106.67H448V234.67H64ZM64,128v42.67H448V128Z" />
-          </svg>
-          <!-- آیکون بستن -->
-          <svg class="swap-on fill-current" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 512 512">
-            <polygon points="400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49" />
-          </svg>
-        </button>
-
-        <!-- منوی دراپ‌دون -->
-        <Transition name="menu">
-          <div
-            v-if="isMenuOpen"
-            ref="menuRef"
-            class="fixed top-0 left-0 right-0 text-neutral-900 dark:text-neutral-100 bg-neutral-100 text-center flex justify-center dark:bg-neutral-800 shadow-lg ring-1 ring-black ring-opacity-5 transition-all duration-300 ease-out z-10">
-            <div class="pt-20 pb-5 text-2xl text-center flex flex-col justify-center">
-              <button
-                @click="
-                  handleDisplay('aboutMeMob');
-                  toggleMenu();
-                "
-                :class="['rounded-xl w-36', props.currentSection === 'aboutMeMob' ? 'bg-neutral-100 text-neutral-900' : '']"
-                class="block text-center w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-neutral-700">
-                {{ t('header.aboutMe') }}
-              </button>
-              <button
-                @click="
-                  handleDisplay('experience');
-                  toggleMenu();
-                "
-                :class="['rounded-xl w-36', props.currentSection === 'experience' ? 'bg-neutral-100 text-neutral-900' : '']"
-                class="block w-full text-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-neutral-700">
-                {{ t('header.experience') }}
-              </button>
-              <button
-                @click="
-                  handleDisplay('skillsMob');
-                  toggleMenu();
-                "
-                :class="['rounded-xl w-36', props.currentSection === 'skillsMob' ? 'bg-neutral-100 text-neutral-900' : '']"
-                class="block w-full text-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-neutral-700">
-                {{ t('header.skills') }}
-              </button>
-              <button
-                @click="
-                  handleDisplay('projectsMob');
-                  toggleMenu();
-                "
-                :class="['rounded-xl w-36', props.currentSection === 'projectsMob' ? 'bg-neutral-100 text-neutral-900' : '']"
-                class="block w-full text-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-neutral-700">
-                {{ t('header.projects') }}
-              </button>
-              <button
-                @click="
-                  handleDisplay('contactMob');
-                  toggleMenu();
-                "
-                :class="['rounded-xl w-36', props.currentSection === 'contactMob' ? 'bg-neutral-100 text-neutral-900' : '']"
-                class="block w-full text-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-neutral-700">
-                {{ t('header.contact') }}
-              </button>
-            </div>
-          </div>
-        </Transition>
-      </div>
-    </div>
   </div>
+  <Teleport to="body">
+    <nav class="dock-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-neutral-300/50 bg-white/95 text-neutral-700 backdrop-blur-md dark:border-white/10 dark:bg-neutral-950/95 dark:text-neutral-300"
+      :dir="locale === 'fa' ? 'rtl' : 'ltr'" :aria-label="locale === 'fa' ? 'بخش‌های سایت' : 'Sections'">
+      <button v-for="[id, key, icon] in links" :key="id" type="button"
+        :aria-current="props.currentSection === id ? 'location' : undefined"
+        :aria-label="t('header.' + key)"
+        class="flex flex-col items-center justify-center gap-1 rounded-xl py-2 transition-colors"
+        :class="props.currentSection === id && 'bg-cyan-500/10 text-cyan-800 dark:text-cyan-300'"
+        @click="handleDisplay(id)">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path :d="icon" />
+        </svg>
+        {{ key === 'experience' ? (locale === 'fa' ? 'سوابق' : 'work') : t('header.' + key) }}
+      </button>
+    </nav>
+  </Teleport>
 </template>
 
 <style scoped>
-/* انیمیشن باز شدن منو */
-.menu-enter-active,
-.menu-leave-active {
-  transition: transform 0.3s ease-out, opacity 0.2s ease-out;
-}
-
-.menu-enter-from,
-.menu-leave-to {
-  transform: translateY(-70px);
-  opacity: 0;
-}
-
-.menu-enter-to,
-.menu-leave-from {
-  transform: translateY(0);
-  opacity: 1;
+.dock-nav {
+  padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+  font-size: clamp(10px, 3vw, 13px);
+  box-shadow: 0 -4px 20px rgb(0 0 0 / 8%);
 }
 </style>

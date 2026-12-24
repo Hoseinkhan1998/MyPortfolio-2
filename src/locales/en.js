@@ -7,7 +7,7 @@ export default {
     experience: "experience"
   },
   topSection: {
-    hi: "Hi, I am",
+    hi: "Hi, I’m",
     name: "Hosein Mazinani",
     role: "Full-Stack Developer · Frontend Focus"
   },
@@ -16,25 +16,25 @@ export default {
     sysTitle: "SYSTEM_OVERRIDE // ABOUT_ME",
     explore: "explore",
     sysExplore: ">> FETCH_MORE",
-    bio: "I’m Hosein Mazinani, a full-stack developer based in Tehran. For over four years I’ve focused on frontend engineering with TypeScript, React, Next.js, Vue.js and Nuxt.\n\nAt Faranama, I build dashboards for teams working in Persian. In my own projects, I work across the stack. For Syntelos, I made custom task statuses work consistently across the Kanban board, filters and menus, down to the PostgreSQL functions that keep them in sync.",
+    bio: "I’m Hosein, a full-stack developer based in Tehran. For over four years, most of my work has been on the frontend with TypeScript, React, Next.js, Vue.js and Nuxt.\n\nAt Faranama, I work on a dashboard for about 300 people. One part of the job I enjoy is tracing a small change on screen all the way back to the database. Take Syntelos. Rename a task status and the new name needs to show up on the Kanban board, in filters and in menus right away.",
     archTitle: "Frontend architecture",
     sysArchTitle: "[SYS_PRTCL_01] >> Architecture",
-    archDesc: "I split dashboards into modules, share state with Pinia and load each feature on demand to keep the initial bundle small.",
+    archDesc: "Each dashboard module loads when you open it. Pinia keeps shared data in sync across modules.",
     pixelTitle: "Responsive interfaces",
     sysPixelTitle: "[SYS_PRTCL_02] >> PIXEL_PERFECT",
-    pixelDescDesktop: "I build layouts that adapt to small screens, long labels and right-to-left text. My portfolio supports both Persian and English.",
+    pixelDescDesktop: "Long labels, small screens and a change in reading direction all affect a layout. Try switching between English and Persian here to see how the page adapts.",
     jsTitle: "Full-stack development",
     sysJsTitle: "[SYS_PRTCL_03] >> JS_ECOSYSTEM",
-    jsDesc: "In Syntelos, I connected a Next.js interface to Supabase Realtime and used PostgreSQL row-level security to separate workspace data.",
+    jsDesc: "In Syntelos, Supabase Realtime sends updates to the Next.js interface. PostgreSQL row-level security keeps each workspace’s data separate.",
     tailwindTitle: "Reusable components",
     sysTailwindTitle: "[SYS_PRTCL_04] >> DESIGN_SYSTEMS",
-    tailwindDesc: "At CanGrow, I used Vuetify and Tailwind CSS to build components that multiple ERP modules could share.",
+    tailwindDesc: "At CanGrow, several Octopus ERP modules shared the same components. We built them with Vuetify and Tailwind CSS.",
     debugTitle: "Testing and validation",
     sysDebugTitle: "[SYS_PRTCL_05] >> CORE_DEBUGGING",
-    debugDesc: "I use Vitest and React Testing Library to check behavior, and Zod to validate form data before it reaches the API.",
+    debugDesc: "Vitest and React Testing Library help me check how the interface behaves. Zod catches invalid form data before it reaches the API.",
     aiTitle: "AI and integrations",
     sysAiTitle: "[SYNAPSE_AI] >> ASSISTED_DEV",
-    aiDescDesktop: "I built a copilot for Syntelos that turns plain-language requests into project and task actions. Teams can also check work from a Telegram group."
+    aiDescDesktop: "In Syntelos, you can tell the copilot what task to add and which project it belongs to. You can also check on tasks from your team’s Telegram group."
   },
   career: {
     title: "Experience",
@@ -45,21 +45,21 @@ export default {
       location: "Tehran · Full-time · On-site",
       start: "May 2025",
       end: "Present",
-      detail: "I build a modular dashboard for about 300 users with Vue 3, Quasar and Pinia. Socket.IO streams updates to the dashboard, while ECharts and Vue Tree Chart show trends and reporting lines. I also built a Persian reporting workflow with rich text, image cropping, Jalali dates and PDF export."
+      detail: "My main project is a modular Vue 3 dashboard for about 300 people, built with Quasar and Pinia. Socket.IO delivers live updates, while ECharts and Vue Tree Chart show trends and reporting lines. The Persian report editor lets people format text, crop images, pick Jalali dates and export PDFs."
     },
     canGrow: {
       company: "CanGrow",
       location: "Tehran · Full-time · On-site",
       start: "Jun 2023",
       end: "Apr 2025",
-      detail: "I developed shared components for Octopus ERP with Vue 3, Vuetify, Inertia.js and Tailwind CSS. I worked with backend engineers to connect modules to REST APIs, added multilingual support with Vue I18n and built scheduling and reporting views with FullCalendar and Chart.js."
+      detail: "My role on Octopus ERP covered shared components in Vue 3, Vuetify, Inertia.js and Tailwind CSS. I worked with backend engineers to connect modules to REST APIs. We used Vue I18n for translations, FullCalendar for scheduling and Chart.js for reports."
     },
     freelance: {
       company: "Freelance",
       location: "Tehran · Remote",
       start: "Jun 2022",
       end: "May 2023",
-      detail: "I launched two mobile-first portfolios and built responsive web apps with React, Next.js and Tailwind CSS. My work included a Vue film discovery interface with advanced filters and a React video browser with dynamic routes and API-driven content."
+      detail: "Freelance work ranged from launching two mobile-first portfolios to building responsive apps with React, Next.js and Tailwind CSS. Two examples are a Vue film finder with advanced filters and a React video browser with dynamic routes."
     },
     education: "Education",
     degree: "BSc in Economics · Kharazmi University, Tehran · 2016–2020"
@@ -78,65 +78,65 @@ export default {
     sysTitle: "DATABASE // ARCHIVES",
     visit: "Visit",
     developing: "In development",
-    more: "These six projects are a selection of my work.",
-    repos: "Browse 21 public repositories on GitHub",
+    more: "Here are six projects I’ve worked on.",
+    repos: "Explore all 21 public repositories on GitHub",
     items: {
-      syntelos: "Teams define and reorder task statuses across five project views. I built live collaboration, workspace permissions, a Telegram integration and an AI copilot for task management.",
-      snapcyte: "I’m developing a microscopy image viewer. Researchers can organize experiments, inspect segmentation masks and compare cell counts across selected regions.",
-      clone: "A video browser with dynamic routes for each video. Axios loads content from REST APIs into a Material UI interface.",
-      history: "Presenters scan a QR code to pair a phone with a Persian research display, then control it in real time using MQTT and PeerJS.",
-      mazinshop: "A Persian storefront built with Nuxt 4. I connected product search and category filters to Supabase and used Pinia to share state across views.",
-      botoffice: "I’m building a Windows app where an AI project manager delegates tasks to a team of agents. A live 3D office shows who is working on each task."
+      syntelos: "Teams can define and reorder task statuses across five views, work together in real time and manage access. A Telegram integration and an AI copilot help everyone keep up with tasks.",
+      snapcyte: "I’m working on a microscopy viewer that lets researchers organize experiments, inspect segmentation masks and compare cell counts across regions they select.",
+      clone: "Each video has its own URL, so you can share a link straight to it. Axios fetches content from REST APIs for the Material UI interface.",
+      history: "Scan a QR code and your phone becomes a remote for a Persian history presentation. MQTT and PeerJS keep the display in sync as you present.",
+      mazinshop: "A Persian storefront built with Nuxt 4. Supabase powers product search and category filters, while Pinia shares data across pages.",
+      botoffice: "In this Windows app, an AI project manager assigns tasks to a team of agents. A live 3D office lets you see who’s working on what."
     }
   },
   contact: {
     title: "Contact",
     sysTitle: "SECURE_COMMLINK // CONTACT",
-    desc1: "Have a role or a project in mind?",
-    desc2: " Send me a message.",
+    desc1: "Looking for a teammate or have a project in mind?",
+    desc2: " I’d love to hear from you.",
     name: "Name",
     email: "Email",
     phone: "Phone",
     message: "Message",
     send: "Send Message",
     sysSend: "TRANSMIT_DATA",
-    thanks: "Thanks for your message",
+    thanks: "Thanks for getting in touch!",
     sysThanks: "DATA_RECEIVED_//_END_TRANSMISSION",
-    empty: "Thanks for your empty message"
+    empty: "Your message came through without any text."
   },
   footer: {
     copyright: "© {year} Hosein Mazinani. All rights reserved.",
     sysCopyright: "[END_OF_LINE] // © {year} HOSEIN_MAZINANI"
   },
   fairy: {
-    about: "Psst! ✨ You found me! CLICK on me to set me free, then keep scrolling down... I have an intriguing secret waiting for you below!",
-    skills: "Aha, you're on my trail! 🔮 CLICK me again, then rush down to the Contact section... The ultimate magic is about to unfold!",
-    contact: "You reached the end! 🌟 Here's the grand reveal: Press Ctrl + Shift + D to ignite Nightclub Mode! 🪩 Now CLICK me for my final farewell!"
+    about: "You found me! ✨ Click to set me free, then scroll down a little. I’ve got a secret for you!",
+    skills: "We meet again! 🔮 Click me once more, then head down to Contact. See you there!",
+    contact: "Here’s my secret! 🌟 Press Ctrl + Shift + D to open Nightclub Mode. 🪩 Click me one last time to say goodbye!"
   },
   nightclub: {
     systemPrompt: "[SYSTEM_PROMPT] >> NIGHTCLUB_ACCESS",
     titleMain: "Ready to Drop the Beat?",
-    descMain: "Initiate full cyberpunk audiovisual experience",
+    descMain: "Lights, music and a little cyberpunk. Shall we?",
     hintTitle: "SURPRISE_HINT // HIDDEN_SECRETS",
-    hintDesc: "Keep your eyes peeled across every corner of the site! Search card margins and secret keyboard combinations... multiple hidden easter eggs are waiting to be uncovered! 👁️✨",
+    hintDesc: "Take a closer look at the edges of the cards. A few surprises are hiding behind keyboard shortcuts, too! 👁️✨",
     enter: "ENTER NIGHTCLUB",
     notYet: "NOT YET",
     systemAlert: "[SYSTEM_ALERT] >> EARLY_ACCESS_ATTEMPT",
-    titleSneaky: "WOAH, SNEAKY DEV! 👁️",
-    descSneaky: "You already know the secret shortcut?",
-    msgSneaky: "Hold tight! The matrix engines & video streams are currently initializing in the background... Do you actually know what happens in here? 😏",
+    titleSneaky: "THAT WAS QUICK! 👁️",
+    descSneaky: "Did you already know the shortcut?",
+    msgSneaky: "Give me a second to get things ready. Do you know what’s in here? 😏",
     yesKnow: "YES, I KNOW THE SECRET! 🔥",
-    noTesting: "NO, JUST TESTING",
+    noTesting: "JUST CURIOUS",
     systemAck: "[SYSTEM_STATUS] >> ACCESS_ACKNOWLEDGED",
     titleBravo: "BRAVO, AGENT! 🚀",
     descBravo: "Impressive memory!",
-    msgBravo: "The background video streams are finalizing right now. You can force-unlock access right now or wait a second and hit Ctrl + Shift + D again!",
-    forceUnlock: "FORCE UNLOCK & ENTER 🎧",
-    standBy: "STAND BY (CLOSE)",
+    msgBravo: "You can head in now or wait a few seconds and press Ctrl + Shift + D again.",
+    forceUnlock: "LET ME IN 🎧",
+    standBy: "I’LL WAIT",
     systemStandDown: "[SYSTEM_STATUS] >> STANDING_DOWN",
-    titleAdios: "ADIOS, AMIGO! 👋",
-    descAdios: "See you around the matrix",
-    msgAdios: "No problem! Take your time exploring the portfolio. The full nightclub experience will be waiting for you once initialization finishes!",
+    titleAdios: "SEE YOU AROUND! 👋",
+    descAdios: "Catch you in the Matrix.",
+    msgAdios: "Take a look around the site. When you’re ready, use the same shortcut to come back.",
     back: "BACK TO PORTFOLIO"
-  },
+  }
 };

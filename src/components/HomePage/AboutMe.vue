@@ -3,7 +3,8 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { isDark } from "../../composables/useTheme";
 import Divider from "../Divider.vue";
 import BorderGlow from "../BorderGlow.vue";
-import MagicRings from "../MagicRings.vue";
+import { defineAsyncComponent } from "vue";
+const MagicRings = defineAsyncComponent(() => import("../MagicRings.vue"));
 import { useI18n } from "vue-i18n";
 
 const emit = defineEmits(["handleDisplay"]);

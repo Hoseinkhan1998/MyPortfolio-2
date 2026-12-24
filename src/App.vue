@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from "vue";
-import SplashCursor from "./components/SplashCursor.vue";
+import { defineAsyncComponent } from "vue";
+const SplashCursor = defineAsyncComponent(() => import("./components/SplashCursor.vue"));
 import { useI18n } from 'vue-i18n';
 import { setDocumentDirection } from './i18n.js';
 
