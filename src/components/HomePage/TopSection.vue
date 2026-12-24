@@ -45,6 +45,7 @@ const { t, locale } = useI18n();
                 :repelRadius="120"
                 :idleDrift="0.6"
                 trigger="mount"
+                :align="locale === 'fa' ? 'right' : 'left'"
                 fontSize="3rem"
                 fontWeight="800"
                 fontFamily="inherit"
@@ -86,28 +87,30 @@ const { t, locale } = useI18n();
           </div>
         </div>
         <div class="col-span-6 ps-20 relative">
-          <video
-            ref="djVideo"
-            :src="activeTheme ? '/video/hoseindj.mp4' : undefined"
-            muted
-            playsinline
-            preload="auto"
-            controlsList="nodownload no-remote-playback noremoteplayback"
-            disablePictureInPicture
-            disableRemotePlayback
-            aria-hidden="true"
-            tabindex="-1"
-            data-idm-disabled="true"
-            idm-skip="true"
-            @contextmenu.prevent
-            @loadedmetadata="onDjLoaded"
-            @seeked="onDjSeeked"
-            @ended="onDjEnded"
-            @error="onDjError"
-            :class="[
-              'h-[85vh] absolute bottom-0 transition-opacity duration-1000 ease-in-out pointer-events-none',
-              isDjOn ? 'opacity-100' : 'opacity-0',
-            ]"></video>
+          <div class="dj-stage" aria-hidden="true">
+            <video
+              ref="djVideo"
+              :src="activeTheme ? '/video/hoseindj.mp4' : undefined"
+              muted
+              playsinline
+              preload="auto"
+              controlsList="nodownload no-remote-playback noremoteplayback"
+              disablePictureInPicture
+              disableRemotePlayback
+              aria-hidden="true"
+              tabindex="-1"
+              data-idm-disabled="true"
+              idm-skip="true"
+              @contextmenu.prevent
+              @loadedmetadata="onDjLoaded"
+              @seeked="onDjSeeked"
+              @ended="onDjEnded"
+              @error="onDjError"
+              :class="[
+                'dj-hero absolute bottom-0 max-w-none transition-opacity duration-1000 ease-in-out pointer-events-none',
+                isDjOn ? 'opacity-100' : 'opacity-0',
+              ]"></video>
+          </div>
 
           <img
             v-if="isDark"
@@ -139,5 +142,29 @@ const { t, locale } = useI18n();
 
 .bg-toplight.is-club {
   background: linear-gradient(105deg, #0b0d24, #161238 calc(50% - 2px), #22d3ee calc(50% - 1px), #7c3aed calc(50% + 1px), #000 calc(50% + 2px));
+}
+
+/* As wide as the hero, cut along its diagonal (105deg across 103vh) */
+.dj-stage {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 200%;
+  clip-path: polygon(calc(50% + 13.8vh + 3px) 0, 100% 0, 100% 100%, calc(50% - 13.8vh + 3px) 100%);
+  pointer-events: none;
+}
+
+/* The deck fills the space between the diagonal and the Stop control. The mask
+   fades the frame out and the contrast turns its dark grey wall black. */
+.dj-hero {
+  --deck: calc(50vw + 13.8vh - 165px);
+  --frame: min(calc(var(--deck) / 0.73), 145vh);
+  right: calc(165px - var(--frame) * 0.14);
+  width: var(--frame);
+  height: auto;
+  filter: contrast(1.12);
+  -webkit-mask-image: linear-gradient(90deg, transparent 9%, #000 24%, #000 76%, transparent 89%), linear-gradient(transparent, #000 5%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 9%, #000 24%, #000 76%, transparent 89%), linear-gradient(transparent, #000 5%, #000 96%, transparent);
+  mask-composite: intersect;
 }
 </style>

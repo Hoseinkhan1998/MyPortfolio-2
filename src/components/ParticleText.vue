@@ -27,6 +27,7 @@ const props = defineProps({
   repelRadius: { type: Number, default: 120 },
   idleDrift: { type: Number, default: 0.7 },
   trigger: { type: String, default: 'hover' },
+  align: { type: String, default: 'center' }, // left | center | right
   fontSize: { type: [Number, String], default: 'clamp(3rem, 12vw, 8rem)' },
   fontWeight: { type: [Number, String], default: 800 },
   fontFamily: { type: String, default: 'inherit' },
@@ -104,6 +105,7 @@ const initParticleText = () => {
 
   let particles = [];
   let animationFrame = null;
+  let onScreen = true;
   let resizeFrame = null;
   let buildId = 0;
   let gathering = false;
@@ -166,7 +168,10 @@ const initParticleText = () => {
     ctx.fill();
   };
 
+  const canRender = () => onScreen && !document.hidden;
+
   const render = (now) => {
+    animationFrame = null;
     ctx.clearRect(0, 0, width, height);
 
     if (props.glow && !reducedMotion) {
@@ -225,13 +230,20 @@ const initParticleText = () => {
       gathering = false;
     }
 
-    animationFrame = reducedMotion ? null : window.requestAnimationFrame(render);
+    if (!reducedMotion) ensureRenderLoop();
   };
 
   const ensureRenderLoop = () => {
-    if (animationFrame === null) {
+    if (animationFrame === null && canRender()) {
       animationFrame = window.requestAnimationFrame(render);
     }
+  };
+
+  // Nothing to draw while the text is scrolled away or the tab is hidden
+  const updateRenderLoop = () => {
+    if (canRender()) return ensureRenderLoop();
+    if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+    animationFrame = null;
   };
 
   const sampleText = async () => {
@@ -307,6 +319,13 @@ const initParticleText = () => {
           });
         }
       }
+    }
+
+    // Line up the ink itself, so the font's side bearings don't show
+    if (props.align !== 'center' && targets.length) {
+      const xs = targets.map((target) => target.x);
+      const shift = props.align === 'left' ? padding - Math.min(...xs) : width - padding - Math.max(...xs);
+      targets.forEach((target) => (target.x += shift));
     }
 
     const maxParticles = Math.max(900, Math.min(5200, Math.floor((width * height) / 90)));
@@ -400,11 +419,19 @@ const initParticleText = () => {
 
   const resizeObserver = new ResizeObserver(queueSample);
   resizeObserver.observe(container);
+  const screenObserver = new IntersectionObserver((entries) => {
+    onScreen = entries.at(-1).isIntersecting;
+    updateRenderLoop();
+  });
+  screenObserver.observe(container);
+  document.addEventListener('visibilitychange', updateRenderLoop);
   sampleText();
 
   cleanup = () => {
     buildId += 1;
     resizeObserver.disconnect();
+    screenObserver.disconnect();
+    document.removeEventListener('visibilitychange', updateRenderLoop);
     reduceMotionQuery?.removeEventListener('change', handleReduceMotionChange);
     canvas.removeEventListener('pointerenter', handlePointerEnter);
     canvas.removeEventListener('pointermove', handlePointerMove);
@@ -425,7 +452,7 @@ onUnmounted(() => {
 });
 
 watch(
-  () => [props.text, props.color, props.highlightColor, props.fontSize, props.fontWeight, props.fontFamily, props.density, props.particleSize],
+  () => [props.text, props.color, props.highlightColor, props.fontSize, props.fontWeight, props.fontFamily, props.density, props.particleSize, props.align],
   () => {
     initParticleText();
   }
